@@ -1,0 +1,220 @@
+{
+  "mode": "all",
+  "release_root_name": "New folder (15)",
+  "sections": {
+    "lean4": {
+      "label": "Lean 4.35.0 full formal verification (43 .lean files)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 33.486,
+      "stdout_tail": [
+        "  [PASS] portfolio_core checked_axioms=115 sorry=0 (20.7s)",
+        "",
+        "[3/3] Building & axiom-checking v12_4_cot_ffn (V12.4 CoT & FFN Theory)...",
+        "  [PASS] v12_4_cot_ffn checked_axioms=18 sorry=0 (4.4s)",
+        "",
+        "Lean 4 verification PASSED in 33.33s. Receipt: D:\\Desktop\\New folder (15)\\audit\\lean4_verification_receipt.json"
+      ],
+      "stderr_tail": []
+    },
+    "cpu_reproducibility": {
+      "status": "PASS",
+      "steps": [
+        {
+          "label": "repro_01_rmsnorm_kkt_and_quadrature.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.148,
+          "stdout_tail": [
+            "[PASS] repro_01_rmsnorm_kkt_and_quadrature -> repro_01_rmsnorm_kkt_report.json",
+            "       EquiAng-GL6 wins=216/216, SwiGLU C_total=23.3663x, KKT eq_err=6.54e-13"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "repro_02_fmri_pullback_and_gating.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.263,
+          "stdout_tail": [
+            "[PASS] repro_02_fmri_pullback_and_gating -> repro_02_fmri_pullback_report.json",
+            "       10,240 experts active(>0)=95.37%, median=777.0, deadzone misfires=0/10000"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "repro_03_cot_physics_and_statistics.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.327,
+          "stdout_tail": [
+            "[PASS] repro_03_cot_physics_and_statistics -> repro_03_cot_physics_report.json",
+            "       L25:E#224 drop=730.75x (dt>=5, 145 pts), OOS AUROC=0.9937, Hard100 p=2.91e-11"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "repro_04_mental_stamp_safety_and_state.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.131,
+          "stdout_tail": [
+            "[PASS] repro_04_mental_stamp_safety_and_state -> repro_04_mental_stamp_safety_and_state_report.json",
+            "  DSH-192 pooled=24/48->35/48, H3=0/16->5/16 | Stress-144 H3 complied=10/12->2/12"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "repro_05_atlas_compiler_and_seq_emit.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.145,
+          "stdout_tail": [
+            "[PASS] repro_05_atlas_compiler_and_seq_emit -> repro_05_atlas_compiler_and_seq_emit_report.json",
+            "  ATLAS_Lang examples=5/5 | Exp3 indexed=16/16 vs scalar=0/16 (p=3.05e-05) | Track4 close=11/24->23/24"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "repro_06_lowbit_eval_and_forensics.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.123,
+          "stdout_tail": [
+            "[PASS] repro_06_lowbit_eval_and_forensics -> repro_06_lowbit_eval_and_forensics_report.json",
+            "  Track6B=7/24 (29.17%)->8/24 (33.33%) | RTX5070 arms=15/15 | T4 Q2 spec8=50.06 tok/s | R12 Lean=549 dedup decls"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "run_gpu_exp1_locked_attribution.py --dry-run",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.05,
+          "stdout_tail": [
+            "    \"0\",",
+            "    \"--reproducible\",",
+            "    \"--adapt-swaps\",",
+            "    \"0\"",
+            "  ]",
+            "}"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "run_gpu_exp3_seq_mem_emit.py --dry-run",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.05,
+          "stdout_tail": [
+            "    \"0\",",
+            "    \"--reproducible\",",
+            "    \"--adapt-swaps\",",
+            "    \"0\"",
+            "  ]",
+            "}"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "run_gpu_hard100_zc60_budget_clock.py --dry-run",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.05,
+          "stdout_tail": [
+            "    \"5120\",",
+            "    \"--temp\",",
+            "    \"0\",",
+            "    \"--reproducible\"",
+            "  ]",
+            "}"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "run_gpu_mental_stamp_11k_blind.py --dry-run",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.052,
+          "stdout_tail": [
+            "    \"--port\",",
+            "    \"18080\",",
+            "    \"--wb-weight-patch\",",
+            "    \"DEEP_CI_V6_17L_WBWP_PLACEHOLDER\"",
+            "  ]",
+            "}"
+          ],
+          "stderr_tail": []
+        },
+        {
+          "label": "regenerate_key_data_figures.py",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.86,
+          "stdout_tail": [
+            "[PASS] Regenerated figures -> demo_cot_3d_landscape.png, demo_core_benchmarks.png"
+          ],
+          "stderr_tail": []
+        }
+      ]
+    },
+    "engineering": {
+      "status": "PASS",
+      "steps": [
+        {
+          "label": "ATLAS_Lang unit tests",
+          "status": "PASS",
+          "returncode": 0,
+          "elapsed_s": 0.66,
+          "stdout_tail": [],
+          "stderr_tail": [
+            "............................",
+            "----------------------------------------------------------------------",
+            "Ran 28 tests in 0.523s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "label": "Engineering source integrity & AST/CRC checks",
+          "status": "PASS",
+          "checks": {
+            "ATLAS_Lang\\wb_isa_v4_abi.h": true,
+            "ModelSandbox\\README.md": true,
+            "ModelSandbox\\inspect_worker.py": true,
+            "ModelSandbox\\compression_worker.py": true,
+            "Basalt-ATLAS\\wb_isa_v4_abi.h": true,
+            "Basalt-ATLAS\\basalt_v12_7_openai_server.py": true,
+            "Basalt-ATLAS\\bench_t4_sm75_roofline_and_parity.cu": true,
+            "Basalt-ATLAS\\engine_sm120_rtx5070\\CMakeLists.txt": true,
+            "Basalt-ATLAS\\engine_sm120_rtx5070\\src\\models\\qwen4exp\\kernels\\cvec.cu": true,
+            "Basalt-ATLAS\\engine_sm75_colab_t4\\CMakeLists.txt": true,
+            "Basalt-ATLAS\\rtx5070_sm120_round11_nvfp4_int8_down_kit.zip": true,
+            "ast:basalt_v12_7_openai_server.py": true,
+            "ast:inspect_worker.py": true,
+            "ast:compression_worker.py": true,
+            "zip_crc:rtx5070_round11_kit": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    "papers": {
+      "label": "Paper portfolio audit (16 flat root PDFs + 20 Codex SVGs)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 0.219,
+      "stdout_tail": [
+        "[PASS] paper_portfolio_audit -> paper_portfolio_audit.json (root_pdfs=16/16, svgs=20)"
+      ],
+      "stderr_tail": []
+    },
+    "sanitization_and_manifest": {
+      "status": "PASS",
+      "audited_rewritten_files": 24,
+      "violations": [],
+      "sha256_manifest_count": 83
+    }
+  },
+  "overall_status": "PASS"
+}

@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "n_root_pdfs": 16,
+  "n_editable_svgs": 20,
+  "errors": [],
+  "papers": [
+    {
+      "root_pdf": "01_Main_ATLAS_en.pdf",
+      "tex_source": "paper_sources/paper_atlas_bilingual/atlas_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 23,
+      "expected_pages": 23,
+      "bytes": 7849337,
+      "sha256": "25c140743e7d6a7ed17d93907851d5bd3dd925204ed9276780d8ea4b64cd7011"
+    },
+    {
+      "root_pdf": "01_Main_ATLAS_zh.pdf",
+      "tex_source": "paper_sources/paper_atlas_bilingual/atlas_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 21,
+      "expected_pages": 21,
+      "bytes": 7743664,
+      "sha256": "c65c6c18233466697dfa52ebd4f9c6bb45b0edd86be43003b8fea1ae3861c9f7"
+    },
+    {
+      "root_pdf": "02_Companion_Mental_Stamp_en.pdf",
+      "tex_source": "paper_sources/paper_mental_stamp_bilingual/mental_stamp_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 15,
+      "expected_pages": 15,
+      "bytes": 4197496,
+      "sha256": "73205b811464eff3df3dfd52d1f740572a517b56c08f9ec10094a530a09f1a1f"
+    },
+    {
+      "root_pdf": "02_Companion_Mental_Stamp_zh.pdf",
+      "tex_source": "paper_sources/paper_mental_stamp_bilingual/mental_stamp_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 13,
+      "expected_pages": 13,
+      "bytes": 4470883,
+      "sha256": "cbb3ee9b537cab91c0724b25e6cc5ecf4c1052951d380ae3d577897c3d51b9d6"
+    },
+    {
+      "root_pdf": "03_Sister1_RMSNorm_DiT_en.pdf",
+      "tex_source": "paper_sources/sister1_rmsnorm_dit_bilingual/sister1_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 11,
+      "expected_pages": 11,
+      "bytes": 6565027,
+      "sha256": "a8fb0a9811e49945d3ed5483dd21496ba5032de0f465d8cd4559830e6868fafd"
+    },
+    {
+      "root_pdf": "03_Sister1_RMSNorm_DiT_zh.pdf",
+      "tex_source": "paper_sources/sister1_rmsnorm_dit_bilingual/sister1_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 11,
+      "expected_pages": 11,
+      "bytes": 6073465,
+      "sha256": "27e38403111e7bacfbf9b5b96d3e1936c795fabde71b378e68e07450405852c2"
+    },
+    {
+      "root_pdf": "04_Sister2_Dynamic_fMRI_en.pdf",
+      "tex_source": "paper_sources/sister2_dynamic_fmri_atlas_bilingual/sister2_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 10,
+      "expected_pages": 10,
+      "bytes": 1109649,
+      "sha256": "68c8b088b34c3260f971ef804331051288fc36b6a84402c9392375bccca0dc0c"
+    },
+    {
+      "root_pdf": "04_Sister2_Dynamic_fMRI_zh.pdf",
+      "tex_source": "paper_sources/sister2_dynamic_fmri_atlas_bilingual/sister2_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 10,
+      "expected_pages": 10,
+      "bytes": 1204506,
+      "sha256": "be9f55684ce3dcf99d0e0a50484d642d1ae1f6e2c8839117e3fdd6e9edb5032f"
+    },
+    {
+      "root_pdf": "05_Sister3_CoT_Physics_en.pdf",
+      "tex_source": "paper_sources/sister3_cot_stat_physics_bilingual/sister3_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 11,
+      "expected_pages": 11,
+      "bytes": 2836199,
+      "sha256": "b31b6e73d9a4fba51a190f3ba5d0e2193d9fea3e0c08f7d9717c9a2152b5feac"
+    },
+    {
+      "root_pdf": "05_Sister3_CoT_Physics_zh.pdf",
+      "tex_source": "paper_sources/sister3_cot_stat_physics_bilingual/sister3_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 10,
+      "expected_pages": 10,
+      "bytes": 2968523,
+      "sha256": "d25245bea0cc00819f79738520e94ca3d4769f19674f9c27c0ae25542f6f1175"
+    },
+    {
+      "root_pdf": "06_Sister4_ATLAS_Language_en.pdf",
+      "tex_source": "paper_sources/sister4_atlas_language_forging_bilingual/sister4_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 10,
+      "expected_pages": 10,
+      "bytes": 4214643,
+      "sha256": "ef60269d1d689c5a3717c5b07e7e56abc10a5dfccd7c8156f0157bea4f039ba7"
+    },
+    {
+      "root_pdf": "06_Sister4_ATLAS_Language_zh.pdf",
+      "tex_source": "paper_sources/sister4_atlas_language_forging_bilingual/sister4_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 9,
+      "expected_pages": 9,
+      "bytes": 4309112,
+      "sha256": "9e99a5e9e3fec838a510e0ac5e8cb6b5ba4db18ab42da36834a1ea544f650be1"
+    },
+    {
+      "root_pdf": "07_Sister5_LowBit_Eval_en.pdf",
+      "tex_source": "paper_sources/sister5_lowbit_eval_sensing_bilingual/sister5_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 11,
+      "expected_pages": 11,
+      "bytes": 1819558,
+      "sha256": "db67084289fab261af90b17f35bf11406dae9c6c954a900243c7a55ebc0e1930"
+    },
+    {
+      "root_pdf": "07_Sister5_LowBit_Eval_zh.pdf",
+      "tex_source": "paper_sources/sister5_lowbit_eval_sensing_bilingual/sister5_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 10,
+      "expected_pages": 10,
+      "bytes": 1982873,
+      "sha256": "77bdee3e68b9a46f4a076430c6ef774de6113a591264d28b54d5898bffe0af1f"
+    },
+    {
+      "root_pdf": "08_Sister6_Active_Forensics_en.pdf",
+      "tex_source": "paper_sources/sister6_active_forensics_sensing_bilingual/sister6_en.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 12,
+      "expected_pages": 12,
+      "bytes": 3004084,
+      "sha256": "c5b7e4924f45777d14d1695c2b3e806ef9e922e5d220e1882dfa20fb88f19bea"
+    },
+    {
+      "root_pdf": "08_Sister6_Active_Forensics_zh.pdf",
+      "tex_source": "paper_sources/sister6_active_forensics_sensing_bilingual/sister6_zh.tex",
+      "exists_pdf": true,
+      "exists_tex": true,
+      "pages": 11,
+      "expected_pages": 11,
+      "bytes": 2936833,
+      "sha256": "2907c8af28728391eef04b98c2b1300291cd2e444af06e2506494f0e4359971e"
+    }
+  ]
+}

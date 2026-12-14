@@ -1,0 +1,337 @@
+{
+  "total_files": 83,
+  "files": {
+    "01_Main_ATLAS_en.pdf": {
+      "bytes": 7849337,
+      "sha256": "25c140743e7d6a7ed17d93907851d5bd3dd925204ed9276780d8ea4b64cd7011"
+    },
+    "01_Main_ATLAS_zh.pdf": {
+      "bytes": 7743664,
+      "sha256": "c65c6c18233466697dfa52ebd4f9c6bb45b0edd86be43003b8fea1ae3861c9f7"
+    },
+    "02_Companion_Mental_Stamp_en.pdf": {
+      "bytes": 4197496,
+      "sha256": "73205b811464eff3df3dfd52d1f740572a517b56c08f9ec10094a530a09f1a1f"
+    },
+    "02_Companion_Mental_Stamp_zh.pdf": {
+      "bytes": 4470883,
+      "sha256": "cbb3ee9b537cab91c0724b25e6cc5ecf4c1052951d380ae3d577897c3d51b9d6"
+    },
+    "03_Sister1_RMSNorm_DiT_en.pdf": {
+      "bytes": 6565027,
+      "sha256": "a8fb0a9811e49945d3ed5483dd21496ba5032de0f465d8cd4559830e6868fafd"
+    },
+    "03_Sister1_RMSNorm_DiT_zh.pdf": {
+      "bytes": 6073465,
+      "sha256": "27e38403111e7bacfbf9b5b96d3e1936c795fabde71b378e68e07450405852c2"
+    },
+    "04_Sister2_Dynamic_fMRI_en.pdf": {
+      "bytes": 1109649,
+      "sha256": "68c8b088b34c3260f971ef804331051288fc36b6a84402c9392375bccca0dc0c"
+    },
+    "04_Sister2_Dynamic_fMRI_zh.pdf": {
+      "bytes": 1204506,
+      "sha256": "be9f55684ce3dcf99d0e0a50484d642d1ae1f6e2c8839117e3fdd6e9edb5032f"
+    },
+    "05_Sister3_CoT_Physics_en.pdf": {
+      "bytes": 2836199,
+      "sha256": "b31b6e73d9a4fba51a190f3ba5d0e2193d9fea3e0c08f7d9717c9a2152b5feac"
+    },
+    "05_Sister3_CoT_Physics_zh.pdf": {
+      "bytes": 2968523,
+      "sha256": "d25245bea0cc00819f79738520e94ca3d4769f19674f9c27c0ae25542f6f1175"
+    },
+    "06_Sister4_ATLAS_Language_en.pdf": {
+      "bytes": 4214643,
+      "sha256": "ef60269d1d689c5a3717c5b07e7e56abc10a5dfccd7c8156f0157bea4f039ba7"
+    },
+    "06_Sister4_ATLAS_Language_zh.pdf": {
+      "bytes": 4309112,
+      "sha256": "9e99a5e9e3fec838a510e0ac5e8cb6b5ba4db18ab42da36834a1ea544f650be1"
+    },
+    "07_Sister5_LowBit_Eval_en.pdf": {
+      "bytes": 1819558,
+      "sha256": "db67084289fab261af90b17f35bf11406dae9c6c954a900243c7a55ebc0e1930"
+    },
+    "07_Sister5_LowBit_Eval_zh.pdf": {
+      "bytes": 1982873,
+      "sha256": "77bdee3e68b9a46f4a076430c6ef774de6113a591264d28b54d5898bffe0af1f"
+    },
+    "08_Sister6_Active_Forensics_en.pdf": {
+      "bytes": 3004084,
+      "sha256": "c5b7e4924f45777d14d1695c2b3e806ef9e922e5d220e1882dfa20fb88f19bea"
+    },
+    "08_Sister6_Active_Forensics_zh.pdf": {
+      "bytes": 2936833,
+      "sha256": "2907c8af28728391eef04b98c2b1300291cd2e444af06e2506494f0e4359971e"
+    },
+    "engineering/README.md": {
+      "bytes": 2397,
+      "sha256": "f27b6a61f688605270c82653141c05848f34bb9d80c6b0076f7cc91e0974daa9"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Common.lean": {
+      "bytes": 27363,
+      "sha256": "bde0781fafed2808b84f33ff6cafe7b42d81b91fd155723810b5c0fcbae81d55"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/ComplexAlg.lean": {
+      "bytes": 16167,
+      "sha256": "5552c3aeaf6a7c56183ca4f15690b10aee4552a0c8c972aa17271ba2301a6282"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper10_MultiRefF1_Reversal.lean": {
+      "bytes": 105970,
+      "sha256": "e4c66b64939ac0b226e4b47dba9173fad8f15004cbc9d4d5a231aaa5877158a6"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper11_ClockOffset_And_Aliasing.lean": {
+      "bytes": 27807,
+      "sha256": "8f4d0d9027851b2dfff0cd9cfbcad888b9bbd80ffd8950a2ba326976ae7bd358"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper1_PullbackAndGating.lean": {
+      "bytes": 29523,
+      "sha256": "6594ea81c5ae9a8a8a27f43481f1ec0e66bd5594c6f41764f6bd5e116d1dae63"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper2_SingularNorm.lean": {
+      "bytes": 30912,
+      "sha256": "63c6401139852696eda642546c542d612fa55a80b0e57a23705f3609ae5c54b8"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper3_StateMixer.lean": {
+      "bytes": 11302,
+      "sha256": "327b3bf53a3853878ec9b5b0ea23ff407360b6d61451bfb11886ec7c965c8b07"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper4_CastAndPsychometrics.lean": {
+      "bytes": 8391,
+      "sha256": "4a0e6fc5965187091b32b64169be7e4edb7211ba7b33898e841c59730ba0015b"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper5_KKTEditing.lean": {
+      "bytes": 46593,
+      "sha256": "1fa78730b6a07a718fcb255854c124b626c3379cdac4a38c6e36354f3bb1e982"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper6_AgentEvalLaws.lean": {
+      "bytes": 28577,
+      "sha256": "163ec10658a760e74f81d8d798707da8cfa4e0d800f6c9fe3720f902043d1268"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper7_ActiveForensics.lean": {
+      "bytes": 21910,
+      "sha256": "07ae2f1feab7cf6f449a75551d34eda3c5ba5cf7af0a6c1a349b78ba3a7feac2"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper8_AMR_HeisenbergWeyl.lean": {
+      "bytes": 26405,
+      "sha256": "730574de97cc3d40c466863202a2b3f7479e36fcd839ab0678abe8d9dbd2ebf2"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/Paper9_RFFI_GaugeQuotient.lean": {
+      "bytes": 28030,
+      "sha256": "990e7fb657439982934490653d2c678597fdd42363ddd038eb3e74ce3db991db"
+    },
+    "formal_lean4/portfolio_core/FormalProofs/V12_ConstructiveAndComplexity.lean": {
+      "bytes": 73760,
+      "sha256": "637312bd6c66cb2cc98d82f3f988a10d4c8abf7e1a462493b7e58d8c171b1f7a"
+    },
+    "formal_lean4/portfolio_core/FormalProofs.lean": {
+      "bytes": 1121,
+      "sha256": "3be6b9e2c4d6dcdcd71a9200ab64b71ba102add4090b1ef78802a5cbde7afca4"
+    },
+    "formal_lean4/portfolio_core/VerifyAxioms.lean": {
+      "bytes": 9537,
+      "sha256": "1cc9b395aecf572622ac0f99edbed6378d40508940815da55fbb85fe90408701"
+    },
+    "formal_lean4/README.md": {
+      "bytes": 1683,
+      "sha256": "6ee0d947babdecd26f20fb56dea21d0d1073112e717434b7b1699fd9c25f3c70"
+    },
+    "formal_lean4/v12_4_cot_ffn/FormalProofs/Common.lean": {
+      "bytes": 27363,
+      "sha256": "bde0781fafed2808b84f33ff6cafe7b42d81b91fd155723810b5c0fcbae81d55"
+    },
+    "formal_lean4/v12_4_cot_ffn/FormalProofs/V12_4_CoT_And_FFN_Theory.lean": {
+      "bytes": 37103,
+      "sha256": "037ae55bc0a11b2abe1233828840e712a37290fdcea1199d8fd39f23a7251b0b"
+    },
+    "formal_lean4/v12_4_cot_ffn/FormalProofs.lean": {
+      "bytes": 72,
+      "sha256": "f69dd0063671ba86b3dbea574d2f26f3dd163563bc5cf682ed4d0bc71a0e6de4"
+    },
+    "formal_lean4/v12_4_cot_ffn/VerifyAxioms.lean": {
+      "bytes": 1481,
+      "sha256": "5ca986a0ac754b7e2c17532d96614f2cd713e15a6c386e10f28344e860adf1b9"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_5_CoT_Peclet_Search_Theory.lean": {
+      "bytes": 6227,
+      "sha256": "fd17707549b65b8cd5bdb27866776fe215a557e1726b7f9dd1b1a239bbf077e9"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_6_WBLang_V3_Invariants.lean": {
+      "bytes": 7501,
+      "sha256": "f00ad9742df003dd97cfc310fc99423fe7d32310e72a6e028638b064881cb906"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T17_T22.lean": {
+      "bytes": 7144,
+      "sha256": "993af58a122f52ebe05ee7c29e574242f96d87f35ddc65ab51b0ae14e53fb2e1"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T23_T27.lean": {
+      "bytes": 14973,
+      "sha256": "7f300794f9f6929525b80428093bb479c2f07fa3001a9bdcc72d7b2cf05fce2d"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T28_T32.lean": {
+      "bytes": 17896,
+      "sha256": "8e6fe43623dcc5c0ede482440c0db7aa29f1d0db2b2b290b18226a9de83b1368"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T33_T37.lean": {
+      "bytes": 14549,
+      "sha256": "06d1d5222997b2075bc325c4d12a8a54ec3dc05d7da9bb88028f5a04c3218d8d"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T38_T42.lean": {
+      "bytes": 9055,
+      "sha256": "949f64641026253ef17ddf0c66516ff6b78f1b8e858fad338bf03abe2af53062"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T43_T47.lean": {
+      "bytes": 4679,
+      "sha256": "fcf10c3d053b37d3aed7628755978463afe6b0906309df005e4660cb957c4ef1"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T48_T53.lean": {
+      "bytes": 12222,
+      "sha256": "ba2b97c9043acf2b32b72b69f742dd06a1c6613a02824ac35f1791d229bf15c6"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_Mechanisms_T54_T59.lean": {
+      "bytes": 6032,
+      "sha256": "2faebc7bb1187bc5ae4d161755e87083be049806100b2e34bb5774cc74160bdc"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_7_WBLang_V35_Theorems.lean": {
+      "bytes": 5938,
+      "sha256": "775b2ec4f6f52a6f5b3b3a5bf002a64c68dcfec22a9b33e631279e6880e019b2"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_CoreTheorems_T60_T66.lean": {
+      "bytes": 8437,
+      "sha256": "11e58ced01e024965d7206b3ecbc81d06c9ab43b9cf22f93f6fdf07ca5082393"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_CoreTheorems_T67_T70.lean": {
+      "bytes": 2295,
+      "sha256": "554aa1e0c2143fdfff9062b6da0fee424353333e0355d4b8cbb2f9024441f7bb"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round10_CensoredLatency_Theorems.lean": {
+      "bytes": 4029,
+      "sha256": "6a6bbbdf7d9d0fb500939f2e6ab8eb759e92dfb65454af7d619656575faed2a1"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round11_Exposure_Theorems.lean": {
+      "bytes": 4067,
+      "sha256": "39f4fdeba8fea70ffdbbad2f7912565ffb48e7d19709578e829b073df610cf03"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round5_SeqMem_Theorems.lean": {
+      "bytes": 1445,
+      "sha256": "8c005b907f14280b920a8a99a1550804e1dfdcd1254d7cb197c5234716bbfac9"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round6_Unified_Theorems.lean": {
+      "bytes": 4065,
+      "sha256": "fb7ef95f75eb22bab7c9af157780e07b0d8bf06fe8a7c807b6aec2c43a0f31ff"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round7_Unified_Limits_Theorems.lean": {
+      "bytes": 11336,
+      "sha256": "a1aa7955efaee2d9335d5050ff3ecfaf181812f9d1b824d7f16df6c28b902376"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round8_AdaptiveClock_Theorems.lean": {
+      "bytes": 4539,
+      "sha256": "fe03f0367add1b5d58c9ef04b35649dd198c6c4928cd54c047b5412f59b4cf56"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Round9_ReserveWindow_Theorems.lean": {
+      "bytes": 3694,
+      "sha256": "d7b2c8c186485ccdf73609bf5daa2b4c07d522a2d3d28cba7ad2ceafc672145c"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Wave10_PhaseTransition_Theorems.lean": {
+      "bytes": 3947,
+      "sha256": "8a0325c24531df9f6065e162b9fbf8f82698c3028ac29bea9bef87e4fc1ff583"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Wave11_CrossArch_FluidQuant_Theorems.lean": {
+      "bytes": 5997,
+      "sha256": "164f1d4b384217e84d9ba1f6cff18425c9bed546e2e45b2bc77d8faae3d462fc"
+    },
+    "formal_lean4/v12_5_to_v12_8_corpus/V12_8_Wave7_WBLangV5_Theorems.lean": {
+      "bytes": 6829,
+      "sha256": "ca40e39dd090e4b137a437e00698d77b4ce830850c4c9c7a208311c7b822e434"
+    },
+    "formal_lean4/Verify-Lean4.ps1": {
+      "bytes": 191,
+      "sha256": "8e81c399bf1ac27a1118de3dcb83e3f3dfacd06ac36bb5a42efecf707ec38ad3"
+    },
+    "formal_lean4/verify_all_lean4.py": {
+      "bytes": 13326,
+      "sha256": "8c1f7aae5670c532150e2b86bf94aec385143a751dc32e84c6e4829f71e69044"
+    },
+    "paper_sources/build_all_papers.py": {
+      "bytes": 7338,
+      "sha256": "b0df9ab5a8251368559a88e05f377b6a720885f176fbcf38f75b47a3c54835dd"
+    },
+    "paper_sources/figure_generators/regenerate_key_data_figures.py": {
+      "bytes": 3996,
+      "sha256": "77cc2541b32361b23614d921a6edc10a4db0e8c8e9003c187bdc275eaee5b1d5"
+    },
+    "paper_sources/PORTFOLIO_INDEX.md": {
+      "bytes": 2706,
+      "sha256": "6f0b07d476e70a96d367cb8b2e7970a2111ab5ea484fe47d05dd24ff90ee543f"
+    },
+    "README.md": {
+      "bytes": 4508,
+      "sha256": "eda72c8e85734418603afb649b5def35f0f99142f00409fd5d8c89204701bf86"
+    },
+    "reproducibility/common_repro.py": {
+      "bytes": 2252,
+      "sha256": "cdd7ea86cf06dbd91c29ef5f1012002950b570577b3a5bd80d4c94fd27c634ac"
+    },
+    "reproducibility/gpu_runners/README_GPU_EXECUTION.md": {
+      "bytes": 1972,
+      "sha256": "fe22767d66bd881992f2307d248acbd310d6d5b24141c7d6312d11ed149e5e3f"
+    },
+    "reproducibility/gpu_runners/run_gpu_exp1_locked_attribution.py": {
+      "bytes": 4742,
+      "sha256": "86ba0b824c1db7c41d000e477ac8d630b9af9e9a69c93340df4af4e68f8d6654"
+    },
+    "reproducibility/gpu_runners/run_gpu_exp3_seq_mem_emit.py": {
+      "bytes": 3687,
+      "sha256": "e39e7753e8f813296be76de12cd0088e0af90f43a377c5745234242abf6135dd"
+    },
+    "reproducibility/gpu_runners/run_gpu_hard100_zc60_budget_clock.py": {
+      "bytes": 3068,
+      "sha256": "710c79c5421f74196b5b47656c1a644f04959d75bea4b9a18401301194bd74f8"
+    },
+    "reproducibility/gpu_runners/run_gpu_mental_stamp_11k_blind.py": {
+      "bytes": 2922,
+      "sha256": "fdbc8b6870f0805f1d445d7275a3cfe9897fc63f1cd6c63de25bc4f486fbbb5e"
+    },
+    "reproducibility/README.md": {
+      "bytes": 2402,
+      "sha256": "731b2ca4f4d2cf72aeb09fa01c62501c938877aee0bf2537006a00566cf239e9"
+    },
+    "reproducibility/repro_01_rmsnorm_kkt_and_quadrature.py": {
+      "bytes": 9884,
+      "sha256": "d2138a739f0e5f52f41a4dd6d7cff12cc5836bfcf66342ffa96587f81de10da5"
+    },
+    "reproducibility/repro_02_fmri_pullback_and_gating.py": {
+      "bytes": 7267,
+      "sha256": "b762f9a0e334be363341fe16eab07c19ea35002d3a72d605e8f8478b9ce4e30a"
+    },
+    "reproducibility/repro_03_cot_physics_and_statistics.py": {
+      "bytes": 7491,
+      "sha256": "ecea18f0f93ad48a5a000e8aaa96f5c17ef48e845829cd014cf2d1e0ded35fd9"
+    },
+    "reproducibility/repro_04_mental_stamp_safety_and_state.py": {
+      "bytes": 11757,
+      "sha256": "112c214890e45c7dfa00e6603331c59cb2888eab6803452072db7386aae95755"
+    },
+    "reproducibility/repro_05_atlas_compiler_and_seq_emit.py": {
+      "bytes": 8674,
+      "sha256": "d197cbe74c8187ab4f0f183b9c0d600be62ecb5d5b23c619086e5889086d68ec"
+    },
+    "reproducibility/repro_06_lowbit_eval_and_forensics.py": {
+      "bytes": 6873,
+      "sha256": "c2cfeafd8459499310610105ceb055d55e963d6cc31321a0c22e853d85fac938"
+    },
+    "REPRODUCIBILITY_GUIDE.md": {
+      "bytes": 6928,
+      "sha256": "9ee22247149949d85d484c0b83a3e56a9eaaef67dbdcd3ab6855a024b7bcd81f"
+    },
+    "Run-All.ps1": {
+      "bytes": 732,
+      "sha256": "88aea0c0fa779d396514e4e30810183eb12a7a1460c658338db65e7d1736edd1"
+    },
+    "run_all.py": {
+      "bytes": 13085,
+      "sha256": "e49290e2b61ff0933b65d90000fc678e46aabd9a6e534b0fc4bbdcc5771b90bf"
+    }
+  }
+}

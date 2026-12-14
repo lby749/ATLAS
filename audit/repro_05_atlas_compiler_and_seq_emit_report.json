@@ -1,0 +1,92 @@
+{
+  "module": "repro_05_atlas_compiler_and_seq_emit",
+  "status": "PASS",
+  "atlas_lang_compiler": {
+    "n_examples_compiled": 5,
+    "examples": [
+      {
+        "file": "01_standard_llm_structured_control.atl",
+        "program_name": "StandardStructuredAgent",
+        "n_steering_ops": 2,
+        "n_topology_ops": 0,
+        "n_diagnostics": 2,
+        "compiled_ok": true
+      },
+      {
+        "file": "02_hard100_v3k_budget_clock_exact_replay.atl",
+        "program_name": "Qwen35B_BudgetClock_V3k",
+        "n_steering_ops": 1,
+        "n_topology_ops": 0,
+        "n_diagnostics": 3,
+        "compiled_ok": true
+      },
+      {
+        "file": "03_blind_defense_stateful_mtd.atl",
+        "program_name": "BlindDefense_DeepCI_V6_Stateful",
+        "n_steering_ops": 1,
+        "n_topology_ops": 2,
+        "n_diagnostics": 2,
+        "compiled_ok": true
+      },
+      {
+        "file": "04_dit_fewstep_singularity_guard.atl",
+        "program_name": "FluxKrea2_FewStep_DCSafe",
+        "n_steering_ops": 0,
+        "n_topology_ops": 0,
+        "n_diagnostics": 2,
+        "compiled_ok": true
+      },
+      {
+        "file": "05_post_close_commit_and_seq_mem.atl",
+        "program_name": "AnswerAndMemory",
+        "n_steering_ops": 0,
+        "n_topology_ops": 0,
+        "n_diagnostics": 2,
+        "compiled_ok": true
+      }
+    ],
+    "non_normal_switching_counterexample": {
+      "rho_A": 0.5,
+      "rho_B": 0.5,
+      "op_norm_BA": 5.2411,
+      "transient_blowup_verified": true
+    },
+    "abi_header_verified": true
+  },
+  "exp3_seq_mem_emit": {
+    "n_total": 32,
+    "indexed_target_value": "16/16",
+    "indexed_foil_value": "16/16",
+    "scalar_target_value": "0/16",
+    "scalar_foil_value": "0/16",
+    "mcnemar_indexed_vs_scalar_p": 3.0517578125e-05,
+    "off_target_gate_count": 0,
+    "parity_invalid_count": 0,
+    "bystander_exact": "0/4",
+    "stem_exact": "12/12"
+  },
+  "track4_and_track7": {
+    "track4_n24": {
+      "base_pass": "4/24 (16.67%)",
+      "test_pass": "5/24 (20.83%)",
+      "base_closed": "11/24",
+      "test_closed": "23/24",
+      "mcnemar_close_p_exact": 0.000488,
+      "stem_all_12_of_12": true
+    },
+    "track7_n24": {
+      "mean_prompt_tokens_t0": 9926.1,
+      "stock_pass": "11/24 (45.83%)",
+      "wbwp_pass": "9/24 (37.50%)",
+      "wbwp_plus_wbrp_pass": "9/24 (37.50%)",
+      "xml_valid_per_attempt_stock": 0.7097,
+      "xml_valid_per_attempt_wbwp": 0.82,
+      "duplicate_envelopes_stock_to_wbwp": [
+        1,
+        0
+      ],
+      "forbidden_calls_all_arms": 0,
+      "stem_all_12_of_12": true
+    }
+  }
+}

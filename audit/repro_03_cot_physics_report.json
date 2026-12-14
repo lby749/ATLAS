@@ -1,0 +1,85 @@
+{
+  "module": "repro_03_cot_physics_and_statistics",
+  "closure_wave_145pt": {
+    "n_points": 145,
+    "peak_dt": -1,
+    "peak_routing_weight": 0.517595,
+    "post_all_dt_gt_0_mean": 0.00229676,
+    "post_all_drop_ratio": 225.3588,
+    "post_settled_dt_ge_5_mean": 0.00070831,
+    "post_settled_drop_ratio": 730.7496,
+    "post_window_8_32_drop_ratio": 891.6233
+  },
+  "exp2_oos_permutation": {
+    "n_trajectories": 180,
+    "n_closed": 144,
+    "n_stalled": 36,
+    "mean_oos_auroc_post_vs_pre": 0.9937,
+    "mean_oos_cohens_d": 3.8656,
+    "mean_prospective_auroc_neg_e2": 0.8339,
+    "l39_peak_at_close": 0.9615,
+    "p_l39_velocity_200perm": 0.004975,
+    "p_oos_barrier_40perm_honest_null": 0.268293,
+    "kde_barrier_5_splits": [
+      0.344212,
+      0.70891,
+      0.601841,
+      0.6495,
+      0.360377
+    ]
+  },
+  "hard100_zc60_l8_stats": {
+    "hard100_base_vs_v3k": {
+      "base": "21/100 (21.00%)",
+      "test": "57/100 (57.00%)",
+      "discordant": [
+        36,
+        0
+      ],
+      "exact_mcnemar_p": 2.9103830456733704e-11,
+      "wilson_95_test_pct": [
+        47.22,
+        66.27
+      ]
+    },
+    "hard100_dual_strata": {
+      "stock_unclosed_wins_losses": [
+        21,
+        0
+      ],
+      "stock_unclosed_p": 9.5367431640625e-07,
+      "stock_closed_wins_losses": [
+        15,
+        0
+      ],
+      "stock_closed_p": 6.103515625e-05
+    },
+    "hard100_2x2_connect_vs_v3k_connect": {
+      "base": "7/40 (17.50%)",
+      "test": "21/40 (52.50%)",
+      "discordant": [
+        14,
+        0
+      ]
+    },
+    "zc60_v3k": {
+      "correct": "59/60",
+      "closed": "60/60",
+      "exact_acc_p_16_1": 0.000274658203125,
+      "exact_cls_p_13_0": 0.000244140625,
+      "mean_tok_per_s": 162.14
+    },
+    "frontier_l8_negative_bound": {
+      "base_acc": "0/40 (0.00%)",
+      "test_acc": "0/40 (0.00%)",
+      "mcnemar_p": 1.0
+    },
+    "holm_primary_family": [
+      0.00048828125,
+      0.00048828125,
+      8.731149137020111e-11
+    ],
+    "t81_proportional_gate_step": 2869
+  },
+  "passed": true
+}

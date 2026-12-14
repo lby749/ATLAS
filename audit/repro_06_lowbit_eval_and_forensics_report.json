@@ -1,0 +1,57 @@
+{
+  "module": "repro_06_lowbit_eval_and_forensics",
+  "status": "PASS",
+  "track6b_step_fluid_q8": {
+    "n": 24,
+    "nvfp4_acc": "7/24 (29.17%)",
+    "nvfp4_tok_s": 152.55,
+    "fluidq8_acc": "8/24 (33.33%)",
+    "fluidq8_tok_s": 126.91,
+    "fluid_telemetry_rows": 24,
+    "recorded_expert_upgrades_sum": 0,
+    "mcnemar_w_l": [
+      2,
+      1
+    ],
+    "mcnemar_p_exact": 1.0
+  },
+  "hardware_speed_and_parity": {
+    "rtx5070_sm120": {
+      "n_arms_complete": 15,
+      "toggles_off_vs_v12_6_ratio": 1.2853,
+      "dflash2_fork0_vs_scalar_ratio": 4.4632,
+      "stream_gu_ratio": 1.0238,
+      "stream_both_ratio": 1.0471,
+      "strict_cross_build_parity_gate_all_exact": false
+    },
+    "colab_t4_sm75_round2": {
+      "n_benchmarks": 8,
+      "q2_k_xl_spec0_tok_s": 39.59,
+      "q2_k_xl_dflash2_spec8_tok_s": 50.06,
+      "iq4_xs_spec0_tok_s": 30.03,
+      "iq4_xs_dflash2_spec8_tok_s": 41.08,
+      "q2_wbwp17L_dflash2_spec8_tok_s": 57.42
+    }
+  },
+  "active_forensics_and_gates": {
+    "r12_gate_status": "CONDITIONAL_SEALED",
+    "r12_lean_summary": {
+      "late_init_files": 23,
+      "deduplicated_decls": 549,
+      "physical_decls": 622,
+      "sorryAx_files": 0
+    },
+    "round2_forensics_verified_links": 117,
+    "protocol_lock_model_sha256_prefix": "82d6bdee6ec49ecf",
+    "active_forensics_probe_sim": {
+      "n_probes": 64,
+      "threshold": 0.06,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.9434,
+        1.0
+      ]
+    }
+  }
+}

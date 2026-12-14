@@ -1,0 +1,56 @@
+{
+  "module": "repro_02_fmri_pullback_and_gating",
+  "expert_atlas_10240": {
+    "total_experts": 10240,
+    "layers": 40,
+    "experts_per_layer": 256,
+    "v12_4_clean_gt0_pct": 95.37,
+    "v12_4_clean_ge50_pct": 79.91,
+    "global_median_clean_top1": 777.0,
+    "mean_layer_gini": 0.7759,
+    "l25_e224_clean_top1": 15379.0,
+    "l39_e068_clean_top1": 76963.0
+  },
+  "wdown_pullback_box": {
+    "d_model": 256,
+    "d_ff": 2048,
+    "box_optimal_k": 64,
+    "random_competitors_beating_opt": 0,
+    "isotropic_efficiency_k64": 0.0535,
+    "isotropic_efficiency_full_dff": 0.0175,
+    "specialist_directional_snr_k64": 33.0788,
+    "specialist_directional_snr_full_dff": 8.2578,
+    "sparse_beats_dense_efficiency_and_snr": true
+  },
+  "two_axis_deadzone": {
+    "canonical_cases": {
+      "target_query": {
+        "g1": 1.0,
+        "g2": 1.0,
+        "product": 1.0,
+        "g_dyn": 1.0
+      },
+      "wcap_16_water_math_code": {
+        "g1": 0.87,
+        "g2": 0.01,
+        "product": 0.0087,
+        "g_dyn": 0.0
+      },
+      "unrelated_daily_query": {
+        "g1": 0.01,
+        "g2": 0.92,
+        "product": 0.0092,
+        "g_dyn": 0.0
+      },
+      "legacy_0_8b_trivia_transfer": {
+        "g1": 0.01,
+        "g2": 0.02,
+        "product": 0.0002,
+        "g_dyn": 0.0
+      }
+    },
+    "single_axis_decoys_tested": 10000,
+    "single_axis_deadzone_misfires": 0
+  },
+  "passed": true
+}
