@@ -1,0 +1,237 @@
+% paper_common_2col_zh.sty -- Refined Two-Column Simplified Chinese Academic Style (XeLaTeX)
+% Harmonious serif-to-serif CJK typography (SimSun body + STZhongsong bold + YaHei headings).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{paper_common_2col_zh}[2026/12/04 Refined Two-Column Chinese Academic Style]
+
+\RequirePackage{amsmath,amssymb,bm}
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{url}
+
+% Harmonious Windows fonts: SimSun body + STZhongsong bold (no heavy black YaHei blobs!)
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.82]{Consolas}
+\setCJKmainfont[BoldFont=STZhongsong,ItalicFont=STKaiti,BoldItalicFont=STZhongsong]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{STFangsong}
+\xeCJKsetup{
+  CJKecglue={\hskip 0.14em plus 0.05em minus 0.03em},
+  PunctStyle=quanjiao
+}
+
+% Classic ICML / CVPR 2-column US Letter geometry (matches English paper_common_2col.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\textwidth}{7.06in}
+\setlength{\textheight}{9.35in}
+\setlength{\oddsidemargin}{-0.28in}
+\setlength{\evensidemargin}{-0.28in}
+\setlength{\topmargin}{-0.62in}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{14pt}
+\setlength{\columnsep}{0.26in}
+\linespread{1.22}\selectfont
+
+% Even justification without ugly loose gaps
+\fussy
+\tolerance=650
+\emergencystretch=1.25em
+\hyphenpenalty=50
+\exhyphenpenalty=50
+\setlength{\parskip}{3.2pt plus 1pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+% Clean sans-serif ragged-right Chinese section headings
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-10pt plus -2pt minus -2pt}%
+  {4pt plus 1pt}%
+  {\normalfont\sffamily\large\bfseries\color{inknavy}\raggedright\hyphenpenalty=10000}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-7.5pt plus -1.5pt minus -1.5pt}%
+  {2.8pt plus 0.8pt}%
+  {\normalfont\sffamily\normalsize\bfseries\color{inknavy}\raggedright\hyphenpenalty=10000}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-5pt plus -1pt minus -1pt}%
+  {2pt plus 0.5pt}%
+  {\normalfont\sffamily\small\bfseries\color{inknavy}\raggedright\hyphenpenalty=10000}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {5pt plus 1.5pt minus 1pt}%
+  {-0.55em}%
+  {\normalfont\bfseries\color{inknavy}}}
+\def\@listi{\leftmargin\leftmargini
+  \parsep 1.5\p@ \@plus 0.8\p@ \@minus 0.5\p@
+  \topsep 3.0\p@ \@plus 1.0\p@ \@minus 1.0\p@
+  \itemsep 1.8\p@ \@plus 0.8\p@ \@minus 0.5\p@}
+\let\@listI\@listi
+
+% Consistent flush-left captions for both 1-line and multi-line titles
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  {\small\noindent\textbf{#1：}#2\par}%
+  \vskip\belowcaptionskip}
+
+% Top-align dedicated float pages (eliminate giant vertical centering voids)
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@fpsep}{24pt plus 4pt minus 2pt}
+\setlength{\@dblfpsep}{24pt plus 4pt minus 2pt}
+
+% Clean dedicated-page ragged-right bibliography without stretched word rivers
+\let\tyt@oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{%
+  \clearpage
+  \tyt@oldthebibliography{#1}%
+  \footnotesize
+  \raggedright
+  \sloppy
+  \setlength{\itemsep}{3.2pt plus 1pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+  \interlinepenalty=1000
+}
+
+% Clean dedicated single-column appendix after references
+\let\tyt@oldappendix\appendix
+\renewcommand\appendix{%
+  \clearpage
+  \onecolumn
+  \tyt@oldappendix
+}
+\makeatother
+
+% Chinese academic localization
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\contentsname}{目录}
+
+% Booktabs-equivalent crisp rules + comfortable table row padding
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\toprule}{\hline\noalign{\vskip 2.6pt}}
+\newcommand{\midrule}{\noalign{\vskip 2.2pt}\hline\noalign{\vskip 2.6pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2.2pt}\hline}
+
+% Restrained unified editorial palette
+\definecolor{inknavy}{RGB}{15,23,42}
+\definecolor{accentblue}{RGB}{27,94,158}
+\definecolor{accentgreen}{RGB}{27,94,158}
+\definecolor{accentred}{RGB}{27,94,158}
+\definecolor{accentamber}{RGB}{148,104,24}
+\definecolor{cardbg}{RGB}{246,248,251}
+\definecolor{cardrule}{RGB}{203,213,225}
+\definecolor{mutedslate}{RGB}{71,85,105}
+\definecolor{noteblue}{RGB}{27,94,158}
+\newcommand{\verified}[1]{\textcolor{noteblue}{#1}}
+
+% Clean upright Chinese theorem / proposition environments (no mixed KaiTi + italic clash!)
+\newcounter{thmcounter}
+\newenvironment{theorem}[1][]{%
+  \refstepcounter{thmcounter}%
+  \par\vspace{4pt}\noindent\textbf{定理~\thethmcounter\if\relax\detokenize{#1}\relax\else（#1）\fi}\;\normalfont
+}{%
+  \par\vspace{4pt}\normalfont
+}
+\newenvironment{proposition}[1][]{%
+  \refstepcounter{thmcounter}%
+  \par\vspace{4pt}\noindent\textbf{命题~\thethmcounter\if\relax\detokenize{#1}\relax\else（#1）\fi}\;\normalfont
+}{%
+  \par\vspace{4pt}\normalfont
+}
+\newenvironment{remark}[1][]{%
+  \par\vspace{2.5pt}\noindent\textbf{注\if\relax\detokenize{#1}\relax\else（#1）\fi}\;\normalfont
+}{%
+  \par\vspace{2.5pt}
+}
+\newenvironment{proof}[1][证明]{%
+  \par\vspace{2.5pt}\noindent\textbf{#1：}\;\normalfont
+}{%
+  \hfill$\square$\par\vspace{4pt}
+}
+
+% Float placement tuning: strictly max 1 wide float per text page, healthy breathing room
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\topfraction}{0.75}
+\renewcommand{\bottomfraction}{0.45}
+\renewcommand{\textfraction}{0.18}
+\renewcommand{\floatpagefraction}{0.65}
+\renewcommand{\dbltopfraction}{0.72}
+\renewcommand{\dblfloatpagefraction}{0.65}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\dblfloatsep}{14pt plus 3pt minus 2pt}
+
+% Spanning title + abstract block for 2-column Chinese documents
+\newcommand{\makepreprinttitletwo}[5]{%
+  \twocolumn[{%
+    \begin{center}
+      {\color{accentblue}\rule{\textwidth}{1.6pt}}\\[7pt]
+      {\sffamily\LARGE\bfseries\linespread{1.26}\selectfont\color{inknavy} #1\par}
+      \vspace{5pt}
+      {\color{cardrule}\rule{\textwidth}{0.7pt}}\\[7pt]
+      {\normalsize\bfseries #2\par}
+      \vspace{2pt}
+      {\small\color{mutedslate} #3\par}
+      \vspace{2pt}
+      {\footnotesize\color{mutedslate} #4\par}
+    \end{center}
+    \vspace{4pt}
+    \begin{center}
+      \begin{minipage}{0.93\textwidth}
+        \small
+        \noindent\textbf{摘要。}\;#5
+      \end{minipage}
+    \end{center}
+    \vspace{10pt}
+  }]%
+}
+
+% Refined, calm, single-palette 4-field Chinese Dialogue Exhibit Box (ragged-right inside!)
+\newcommand{\dialogueboxzh}[6][accentblue]{%
+  \par\vspace{4.5pt}\noindent%
+  \begingroup
+  \renewcommand{\arraystretch}{1.0}%
+  \setlength{\fboxsep}{0pt}%
+  \colorbox{cardbg}{%
+    \begin{tabular}{@{}!{\color{accentblue}\vrule width 2.0pt}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-13pt\relax}@{\hspace{4.5pt}}@{}}
+      \noalign{\vskip 4.5pt}
+      {\sffamily\footnotesize\bfseries\color{inknavy}#2}\\[2.2pt]
+      {\scriptsize\textcolor{mutedslate}{\textbf{位点：}}#3}\\[1.6pt]
+      {\scriptsize\textcolor{mutedslate}{\textbf{提问：}}#4}\\[1.6pt]
+      {\scriptsize\textcolor{mutedslate}{\textbf{改前：}}#5}\\[1.6pt]
+      {\scriptsize\textcolor{accentblue}{\textbf{改后：}}#6}\\[4pt]
+    \end{tabular}%
+  }%
+  \endgroup
+  \par\vspace{4.5pt}%
+}
+
+% Highlight Takeaway Box for open questions / roadmap
+\newcommand{\takeawayboxzh}[3][accentamber]{%
+  \par\vspace{5pt}\noindent%
+  \begingroup
+  \renewcommand{\arraystretch}{1.0}%
+  \setlength{\fboxsep}{0pt}%
+  \colorbox{cardbg}{%
+    \begin{tabular}{@{}!{\color{#1}\vrule width 2.2pt}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-13.5pt\relax}@{\hspace{4.5pt}}@{}}
+      \noalign{\vskip 4.5pt}
+      {\sffamily\footnotesize\bfseries\color{inknavy}#2}\\[2.5pt]
+      {\footnotesize #3}\\[4pt]
+    \end{tabular}%
+  }%
+  \endgroup
+  \par\vspace{5pt}%
+}

@@ -1,0 +1,336 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col_zh}
+
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.84}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\makepreprinttitletwo
+  {ATLAS：七层统一白盒编程语言、零膨胀原位权重锻造与运行期编译语义}
+  {匿名作者}
+  {ATLAS 主论文垂直姊妹篇四 --- 扩展研究稿 v2.0，2026-12-11}
+  {七层语言中间表示、G1--G7 静态门禁、零膨胀原位权重锻造、线性虚拟机与真机 SEQ\_MEM\_EMIT}
+  {ATLAS v1.1 将白盒控制组织为七层带类型的运行操作，用七项静态门检查跨层契约。精确 KKT 推导联系受限条件数、等参架构的深宽拥挤和 Softmax 商空间漂移。有限样本定理刻画秩约束下可达的最小保护漂移。静态工具链通过 28 项测试，按后端能力导出原生、API 与 PyTorch 计划。1.56 MiB 程序库对应的 13 寄存器 VM 基准为每词元 0.51--1.58 微秒。冻结 Qwen4-35B-A3B 的原生 BF16 锻造在受测范围内将 L25:E255 的 Top-8 入选率由 $0\%$ 提至 $100\%$，805,830,656 个元素不变，保护漂移实测 0.000000。CONNECT 将 L25:E224 读数拉高 $6.36\times$。RTX 5070 的 32 题对照中，索引发射正确值、对照值分别为 16/16，各静态标量臂为 0/16，16 个旁观提示跨七臂逐词元一致。}
+
+\section{从静态编译到运行期契约}
+
+
+给冻结模型编程要明确写入内容、位置和持续时长。静态权重修改在每次命中相应键时生效，动态程序还能读出解码步、当前残差、激活专家及是否已经交卷。ATLAS 把这些控制写成作用于原推理流的带类型操作，保证范围由具体算子、重放配置和验证集决定。这个区别在小模型里已经出现：某个残差目标可以精确写入，但若后续注意力绕过被写词位，输出就没有变化。
+
+激活加法、表征工程及条件转向提供推理期控制方法 \cite{turner2023actadd,panickssery2024caa,zou2023repe,lee2025cast,wu2024reft,zheng2024pride}。ROME、MEMIT 提供低秩键值编辑基线 \cite{meng2022rome,meng2023memit}，定位与子空间修补研究则提示要检查实际传输和旁观输出 \cite{hase2023localizationediting,makelov2024subspaceillusion,zhang2024activationpatching,hewitt2019controltasks,hanna2024eapig}。教学小模型、预训练稠密模型和混合专家模型呈现不同的输运与数值边界 \cite{qwen2025qwen25,yang2025qwen3,deepseek2024deepseekv2,deepseek2024deepseekv3,dao2024mamba2,yang2025gateddeltanet}。这里考虑的 D-RASP 静态展开，每层显式枚举 $H$ 个注意力头和一条残差路，故 $N_{\ell+1}=(H+1)N_\ell$，$N_0=1$。树叶数为 $(H+1)^L$，当 $H=4,L=40$ 时达 $5^{40}=9.095\times10^{27}$。该规模对应显式展开，共享表达式可复用部分路径，而 ATLAS 将依赖内容的控制推迟到实际执行时。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../paper_atlas_bilingual/figures/fig6_atlas_cvpr_zh.pdf}
+\caption{ATLAS v1.1 语言栈、静态门与后端降级路径。编译成功后还要核验原生运行反馈。预算和重放遥测用来定位写入最早可影响的词元。}
+\label{fig:stack}
+\end{figure*}
+
+\section{静态解析编辑及其几何边界}
+
+\begin{theorem}[度量加权的精确编辑]\label{thm:kkt}
+设 $W$ 为 MLP 输出投影，矩阵 $K$ 与 $D$ 分别逐行存目标键与残差增量。令
+$G=\beta K_b^\top K_b+\lambda_{\rm lang} C_{\rm lang}+\lambda I\succ0$，
+其中 $K_b$ 堆叠保护键，$C_{\rm lang}$ 是通用键协方差。在 $\Delta W K^\top=D^\top$ 可行时，$\|\Delta W G^{1/2}\|_F^2/2$ 有唯一极小点。记 $\widetilde K=KG^{-1/2}$、$M=\widetilde K\widetilde K^\top$，则
+\begin{equation}
+  \Delta W^\star=D^\top M^\dagger K G^{-1}.
+  \label{eq:kkt_sol}
+\end{equation}
+相容条件为 $\operatorname{rank}K=\operatorname{rank}[K,D]$。满行秩保证相容，并有 $M^\dagger=M^{-1}$。用 $\sigma_{\min}^+$ 表示最小非零奇异值，对非零 $K$，
+\begin{align}
+ \|\Delta W^\star\|_F
+ &\le \frac{\|D\|_F}
+ {\sigma_{\min}(G^{1/2})\sigma_{\min}^+(\widetilde K)}, \\
+ \|\Delta W^\star\|_F
+ &\ge \frac{\|D\|_F}
+ {\sigma_{\max}(G^{1/2})\sigma_{\max}(\widetilde K)} .
+ \label{eq:kkt_bounds}
+\end{align}
+\end{theorem}
+单目标键 $k$ 且 $G=I+\beta K_b^\top K_b$ 时，令 $B=\operatorname{row}(K_b)$，则 $\beta\to\infty$ 时 $G^{-1}\to P_{B^\perp}$。若 $P_{B^\perp}k\ne0$，极限下 $\|\Delta W^\star\|_F/\|d\|=1/\|P_{B^\perp}k\|$。若 $k\in B$，非零目标增量与严格零保护漂移冲突，有限 $\beta$ 下仍可付出连带代价实现目标。新键 $x$ 的实数读数恰为 $D^\top M^\dagger KG^{-1}x$。目标与近邻的普通余弦差是加权重叠的经验指标。相同键上的矛盾目标不可行，半正定度量可令未惩罚坐标自由，不定度量则可让可行驻点失去最优性。
+
+实用特例是秩一更新 $d q^\top$。令 $q=P_{B^\perp}k/\|P_{B^\perp}k\|^2$ 保护实测邻居，则更新在目标键 $k$ 处精确给出 $d$，在 $B$ 上为零。若通用输入键 $g$ 的协方差为 $\sigma_g^2I$，经反嵌入后的期望对比能量为
+\begin{equation}
+ \mathbb E\|P_V W_U d\,q^\top g\|^2
+   =\frac{\sigma_g^2\|P_VW_U d\|^2}{\|P_{B^\perp}k\|^2},
+ \label{eq:quotient}
+\end{equation}
+其中 $P_V=I-\mathbf1\mathbf1^\top/V$。
+等式来自 $\mathbb E|q^\top g|^2=\sigma_g^2\|q\|^2$。$P_V$ 恰好去掉词表常量方向，因为 Softmax 分子和分母同时除以 $\exp(c)$ 后保持不变。实测 $98.33\%$ 对应所审计的反嵌入均值模态，$30\times$ 是存活键范数的萎缩倍数，同期全词表 TV 约翻倍。式~\eqref{eq:quotient} 给对比能量的比例关系。概率微分还需乘 $J_{\rm softmax}=\mathrm{diag}(p)-pp^\top$，其谱随 $p$ 变化，相同对比振幅在不同上下文可对应不同 TV。
+
+固定非嵌入参数 $P\simeq cLW^2$ 与扩张比，则 $d_{\rm ff}\propto L^{-1/2}$。所以 9.97M 等参族变深时，可写键维数会缩小。$K_tG^{-1/2}$ 的小奇异值控制编辑范数膨胀。全局相干性界既不识别目标邻居，也不决定受限 Gram 的条件数，即使所有键都放得进空间，任一近共线目标对仍可能病态。图~\ref{fig:migration}--\ref{fig:collateral} 从因果词位、条件数到通用输入漂移逐项核验。中层 MLP 的自然供体替换得到 $0/16$ 答案翻转，说明自然检索在所测任务绕过这些词位。放大离流形写入即使改变输出，也不足以重建自然输运路径。
+
+设未见键 $x$ 不在校准矩阵 $A$ 的行空间，令 $u=(I-A^\dagger A)x$，则 $Au=0$，而 $u^\top x=\|u\|^2>0$。于是 $q$ 与 $q+u/\|u\|^2$ 在所有锚点一致，未见键的边际却差一单位。这解释了为什么校准成功与稳定跨模型迁移是两个条件。\texttt{self\_state} 直写和 502M 扩展试验遇到读出边界，自状态遥测让选中动作改变 $40.5$--$41.1\%$，准确率仅变化 $+0.16/-0.63$ 个百分点。
+
+
+原生构造的模型阶梯提供了两个可检验的正对照。15,968 参数的十进制加法器采用显式位值表示，训练词元为零，留出求和 $637/637$，154 词元长链 $24/24$，均正常发出 EOS。工具检索的语法能编通，则仍须验证符号是否送达。固定线性头在未见键集为 $0/144$，连续值注意力在单盒检索为 $130/144$、双盒查询求和为 $75/144$。它先用来源向量与词表库产生概率，再根据逐词位注意力加权，为未预先对齐的键增加一条读出路径。在错绑、分布移位或更长组合中仍有失败。可微解析元写入在熟悉结构上由零步 $14/576$ 至 $47/576$，未见岛屿释义只有 $6/288$。这些数值支持将地址命中、载荷传输与完整值发射拆成三项验收。
+
+Qwen2.5-0.5B-Instruct 的实机审计覆盖完整 151,936 词表。显式加入共同偏移 $5\mathbf1$，原始范数为 1948.95，TV 与 KL 精确为零。最贴近均值的真实残差方向，原始与中心化范数分别为 25.78、3.33，去除的能量占比 $1-(3.33/25.78)^2\simeq98.33\%$。其 TV 为 0.00482。相同残差范数下，取中心化反嵌入的首奇异方向时 TV 为 0.0954。存活键缩小约 $30\times$ 属于另一项保护实验，经过的是多实体的同模板约束与独立通用提示。两个比值所量方向和总体不同。
+
+此外，冻结小模型的单一训练目标无法保证组合端点。短对话微调使可读性从 $0/72$ 到 $40/72$，独立事实问答仍 $0/72$。两位进位在每种子严格双世界判分下 $0/96$，即便对齐到指定个位数的探针能恢复部分案例。类似地，\texttt{self\_state} 的动作翻转比例给出了模型确实读取遥测的一手证据，准确率仍要与同重算率的置信门比较。对 502M 归档试验，应把缺失的有效对话基准作为归档边界，避免用零训练加法电路的成功来填补该验证缺口。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_p5_iso_depth_migration_wave_zh_caption_clean.pdf}
+\caption{冻结的等参数深度比较。实体信息随深度跨词位迁移。供体修补分别检验实体残差、实体 MLP 与实体后读出。}
+\label{fig:migration}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_p5_kkt_phase_surface_3d_zh.pdf}
+\caption{存活键范数与受限条件数变化时的解析编辑放大。曲面表示理论界，标记结果来自受审计的模型族。}
+\label{fig:kkt}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_p5_multifact_depth_width_paradox_zh.pdf}
+\caption{固定参数量同时编辑多条事实。总参数量提供规模匹配，宽度和保护子空间维数则改变具体写入的几何条件。}
+\label{fig:depth}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_p5_qwen05b_collateral_transfer_zh.pdf}
+\caption{Qwen2.5-0.5B 残差与词表空间连带漂移。同模板保护降低近邻干扰，同时可能放大通用输入的 TV。有限锚点对齐保留未约束方向。}
+\label{fig:collateral}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{静态编辑前提的冻结实证。}
+\label{tab:static}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+\textbf{设计} & \textbf{量} & \textbf{结果} & \textbf{含义} \\
+\midrule
+深度迁移 & $L=2,4,8$ & $W=512,384,288$ & 同为 9.97M 时可写键变窄 \\
+实体位 MLP 供体 & 分布内替换 & 0/16 & 受测中层位置旁路 \\
+多事实工具读出 & $L=8,\ \kappa=5{,}569$ & 0/5 & 目标子矩阵病态 \\
+同主题保护 & 投影键范数 & $30\times$ smaller & 通用词表 TV 翻倍 \\
+反嵌入审计 & 均值模态 & $98.33\%$ & 在 Softmax 商空间审计 \\
+读出迁移 & \texttt{self\_state}, 502M & 静态直写失败 & 键一致性限于有限锚点 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{七层语言与可执行语义}
+
+
+表层语法为声明式，以命名块和带类型字段表达控制。其核心块可写成 EBNF 骨架
+\begin{align*}
+ \textit{Program}&=\texttt{program}\ \textit{Id}\ \texttt{\{}\ \textit{Decl}^*\ \texttt{\}},\\
+ \textit{Decl}&=\textit{Target}\mid \textit{QualifiedName}\ \textit{Block},\\
+ \textit{Block}&=\texttt{\{}\ (\textit{Id}\ \texttt{=}\ \textit{Value}\ \texttt{;})^*\ \texttt{\}}.
+\end{align*}
+实现先解析值、数组和嵌套元数据，再正规化为结构计划。目标声明指定架构，提供层位读写和运行能力检查的环境。规范化操作 $\langle\textit{hook},\textit{guard},\textit{scope},\textit{write},\textit{expiry}\rangle$ 要在明确类型与相位下解释。例如精确重放约束采样、投机和缓存来源，受保护的算子须通过维数、合法层号和数值证书检查。计划中的主机元数据与设备写入各有作用，后端只接收其能力可覆盖的字段。
+
+表~\ref{tab:language} 的七层给出控制手段，表~\ref{tab:gates} 的七门跨层检查，两套编号都与模型层号无关。运行 ABI 用缓冲区和状态字段避免每词元主机同步，设备调度和流顺序依旧生效。执行计划登记字节码所有权、不可变配置及会话私有状态。记录中的 C++20 ABI 使用 MSVC \texttt{/W4 /WX}，核验 arena、view、status 分别为 512、192、64 字节。它给出实测构建配置下的布局契约，吞吐仍需独立测量。
+
+原生、API 与 PyTorch 输出代表三种降级路径。CUDA 原生计划可指定内部张量读写点；PyTorch 计划将层号与对象类型交给负责安装和拆卸的钩子适配器；OpenAI 兼容载荷只投影采样和支持的请求字段。IR 的统一性来自共用语义，具体后端能力则要逐项确认。运行门是否真的动作，仍由实机回执证明。
+
+
+\begin{table*}[t]
+\centering
+\caption{ATLAS v1.1 七层及其操作边界。}
+\label{tab:language}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.07\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+\textbf{层} & \textbf{规范块} & \textbf{典型动作} & \textbf{边界或不变量} \\
+\midrule
+1 & \texttt{decode} & 温度、top-p、投机 & 种子与采样状态 \\
+2 & \texttt{logit.*} & 词元掩码、语法、CFG & 支持集非空 \\
+3 & \texttt{context.*} & KV 钉住、工具策略 & 版本与会话状态 \\
+4 & \texttt{steer.*} & 保范残差、激活写入 & 死区内精确为零 \\
+5 & \texttt{topo.*} & CONNECT、STATE\_FILTER & 路由键与循环状态 \\
+6 & \texttt{weight.*}, \texttt{precision.*} & 锻造、挂载、升精 & 存储布局与裕量 \\
+7 & \texttt{runtime.*} & 时钟、提交、索引发射 & 相位与槽位所有权 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{静态门及可核验的数值条件。}
+\label{tab:gates}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.07\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+\textbf{门} & \textbf{检查} & \textbf{拒绝条件或证书} \\
+\midrule
+G1 & 奇点保护 & 将写入受保护层或张量 \\
+G2 & 次临界增益 & 默认增益上限 $0.085$，死区和盒界须为正 \\
+G3 & 预算留白 & $T\le j+3$ 且 $j+3+L+O\le B$ \\
+G4 & 状态滤波 & $0<\rho_{\rm cap}<1$，$0<\gamma\le1$，固定与擦除正交 \\
+G5 & 量化裕量 & 全体 $m_j>F_j$，零误差约束直接判定 \\
+G6 & 干扰审计 & 掩码、重放、槽位冲突与矩阵组合 \\
+G7 & 后端降级 & 原生、API 请求与 PyTorch 钩子计划 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{实录 1．示例 05 静态语法原文摘录}
+{\footnotesize
+\begin{verbatim}
+program AnswerAndMemory {
+    target "Qwen4-35B-A3B" arch="hybrid-gdn";
+\end{verbatim}
+}
+
+
+\subsection{局部代价、切换与相互干扰}
+
+
+固定一份已编译稀疏库，在 $L_{\rm edit}$ 个读写点各执行 $K$ 条输出宽度 $d$ 的秩一方向，每词元的算术量为 $O(L_{\rm edit}Kd)$。边界针对稀疏编辑部分，底模推理、规划与验证器费用另计。记录的库大小为 1.56\,MiB，13 寄存器多项式 VM 的对应基准为 $0.51$--$1.58\,\mu$s/词元。指令派发和权重加载、缓存缺失、验证请求应分别计时。列向量先过 $A$ 后过 $B$ 对应 $BA$，仅当交换子在声明容差内消失，才允许不改效果地调整顺序。
+
+每个模式的谱稳定不提供共同的一步范数界。例如取 $A=\left(\begin{smallmatrix}1/2&2\\0&1/2\end{smallmatrix}\right)$，$B=A^\top$，两者谱半径均为 $1/2$。而 $BA=\left(\begin{smallmatrix}0.25&1\\1&4.25\end{smallmatrix}\right)$ 最大特征值为 $(4.5+\sqrt{20})/2=4.486\ldots$，交替作用可沿共同方向增长。只有存在同一范数使每个 $\|A_i\|_P\le\gamma<1$，才由次乘性得到 $\|A_t\cdots A_1\|_P\le\gamma^t$。G6 数值检查因而核对每个前缀的受保护读出。若各正交因子均满足 $A_i v=v$，任意前缀都保留 $v$，并对任意输入保留 $v^\top x$。当实际矩阵不可查时，正交标记只是一项外部声明。
+
+
+\section{原生锻造、索引发射与工具轨迹}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=2.75in,keepaspectratio]{figures/fig6_s4_forging_seq_zh.pdf}
+\caption{操作示意。权重锻造复用冻结张量槽，索引发射则使用运行状态与词元游标。各自的设备实测见表~\ref{tab:native} 和表~\ref{tab:seq}。}
+\label{fig:forge}
+\end{figure*}
+
+
+V12.6 的四类原语分别是权重、路由连接、残差和激活。锻造先在专家原生张量布局中构造带符号更新，舍入回 BF16 后再验证。审计分配包含 805,830,656 个元素，写入前后元素数不变，也不增加参数槽。这里的原位指参数拓扑，封装仍可携带元数据、回滚记录或独立程序库。L25:E255 的目标 Top-8 入选率从 $0\%$ 到 $100\%$，实测保护漂移 $0.000000$。表~\ref{tab:native} 中 A1 是已知事实替换，核对标准、释义与工具问法及旁观输入。Track B5 使用陌生代码串，显式多跳脚手架有用，但标准、释义、工具三类都只有 $0/4$。与其他特征和记忆编辑方法的可比性受存储假设约束 \cite{dunefsky2024transcoders,templeton2024scaling,shazeer2020swiglu,zhang2019rmsnorm}。
+
+CONNECT 在原生路由偏置下将 L25:E224 拉高 $6.36\times$，Top-1 为 $9.30\times$，L39:E068 下降 7.80 个百分点。四类原语并用保留 $6/6$ STEM 答题，当时速度为 148.16 词元/秒。并发结论适用于本次操作和已经核验的域。路由大幅改变后仍可能发射失败，所以地址命中与完整值传输要独立检验。
+
+SEQ\_MEM\_EMIT 把键抓取、查表与写出拆成三步。读键选中一个有界序列，运行态保存地址，游标在每个解码步注入下一个词元 ID，到尾即停。设地址 $a$，序列 $s_a=(w_1,\ldots,w_m)$，游标为 $i$，成功转移就发射 $w_i$ 并令游标自增。只要逐步通过词元门且引擎确实执行写入，即可归纳得到精确前缀 $(w_1,\ldots,w_i)$。守卫不通过或无键时沿原路径执行。标量对照可反复调高同一方向，却没有逐位置选择态。反事实臂在同一实体下更换序列值，检验实际发射内容是否受表项而非实体名称决定。
+
+实机干净批次中共有 16 条地址提示及 16 条旁观提示，运行七个臂。正确值和反事实使用同一批地址 ID，属于配对结局。两组索引发射均 $16/16$ 精确且正常终止，两组标量对照均前缀失败，$0/16$。任一索引对标量的双侧精确配对值为 $p=2^{1-16}=3.05\times10^{-5}$。旁观在各臂的词元 ID 与长度完全一致。表~\ref{tab:seq} 另列 $32/32$ 重放奇偶审计。主动改写的目标串按设计与原输出不同，重放或旁观的逐词元一致性不能套到该目标上。
+
+Track 7 在约 10K 词元下测试请求语法与工具预算，XML 合法性、重复调用分别计数。合法率由 $71.0\%$ 到 $82.0\%$，重复调用由 1 到 0，同轮整题通过为 $11/24$ 对 $9/24$，WBWP 的 $p=0.50$。WBWP+WBRP 错误恢复 $6/6$，整题通过仍为 $9/24$，其对基线 $p=0.625$。这个小队列没有检出整题通过的差异，多跳和弃答均为零。协议行为的改善有本身的可测价值。
+
+
+\begin{table*}[t]
+\centering
+\caption{原生写入与实测任务迁移边界。}
+\label{tab:native}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\toprule
+\textbf{实验} & \textbf{读数} & \textbf{实测} & \textbf{范围} \\
+\midrule
+L25:E255 & 元素、Top-8 & $805{,}830{,}656$, $0\%\to100\%$ & 原生 BF16，保护漂移 0.000000 \\
+A1 & 标准／工具／释义 & $4/4$, $4/4$, $9/12$ & 已知替换，STEM $8/8$ \\
+Track B5 & 多跳／其他问法 & $4/4$ / $0/4$ each & 陌生串边界 \\
+CONNECT & L25:E224 & $6.36\times$ & Top-1 $9.30	imes$，无关对照 0.0\% \\
+四原语 & STEM／冲突 & $6/6$ / $0$ & 并发实机臂，148.16 词元/秒 \\
+Track 7 & XML／重复／通过 & $71\%\to82\%$ / $1\to0$ / $11\to9$ & WBWP 对原版，$N=24$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{实验三 RTX 5070 同题目标与旁观对照。}
+\label{tab:seq}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\toprule
+\textbf{实验臂或对照} & \textbf{目标} & \textbf{旁观} & \textbf{读数} \\
+\midrule
+索引正确值 & 16/16 & 16/16 & 精确序列／休眠一致 \\
+索引对照值 & 16/16 & 16/16 & 反事实对照／休眠一致 \\
+静态标量正确值 & 0/16 & 16/16 & 前缀不符／休眠一致 \\
+静态标量对照值 & 0/16 & 16/16 & 前缀不符／休眠一致 \\
+原版、重复、零向量 & 32/32 & 16/16 & 逐题基线控制奇偶 \\
+索引对标量 & $16{:}0$ & $p=3.05\times10^{-5}$ & 目标精确配对检验 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{实录 2．第 9 题索引目标词元 ID}
+{\footnotesize
+\begin{verbatim}
+"tokens": [18232, 12, 22, 18, 16, 248046]
+\end{verbatim}
+}
+
+
+\paragraph{实录 3．第 9 题静态标量词元 ID}
+{\footnotesize
+\begin{verbatim}
+"tokens": [40, 4021]
+\end{verbatim}
+}
+
+
+\section{有限样本容量与自动编译}
+
+
+容量要求能在多条规则及其释义间独立赋值。固定键矩阵 $X$，每列由规则和释义索引，目标输出增量为 $Y$，保护子空间为 $B$，秩预算为 $r$。令 $S=\operatorname{col}X$、$I=S\cap B$。保护空间最小漂移为
+\begin{equation}
+ \min_{\substack{WX=Y\\\operatorname{rank}W\le r}}\|W|_B\|=
+ \|(YX^\dagger)|_I\|.
+ \label{eq:capacity}
+\end{equation}
+条件是 $\ker X\subseteq\ker Y$ 且 $\operatorname{rank}Y\le r$，无解时取 $+\infty$。证明从 $S$ 上定义 $A(Xu)=Yu$ 开始，核包含保证定义单值。任何可行解在 $I$ 上都必须与 $A$ 一致，给出下界。在 $B$ 上用 $b\mapsto A\Pi_Ib$，它与交集上的定义相容，范数恰是 $\|A|_I\|$。两映射线性粘合到 $S+B$，再把补空间映为零，像空间包含于 $A$ 的像，秩恰为 $\operatorname{rank}Y$。这里用的是保护子空间上的谱范数漂移，无写入范数限制。BF16 部署还需检查舍入、键条件数、下游可观测性与路由改变。
+
+零漂移时可把 $X$ 换成 $P_{B^\perp}X$。若各条规则须能独立获得任意目标向量，同一规则内的每个释义共享赋值，则投影键的任一线性关系在按规则合并系数后都必须消失，秩预算还须容纳目标矩阵。若 $KP$ 个连续随机键在 $d-\dim B$ 维可用空间中为一般位置，则 $KP\le d-\dim B$ 时投影键几乎必满列秩。超过该点，一般位置的关系通常破坏至少一组独立赋值。这个推导描述指定模型下的样本内插值。未见释义还有自己的条件分布，也可能被路由至另一专家。只有路由、保护约束与独立读出真正可分时，各专家容量才能相加，地址数本身不足以推出可写语义规则数。
+
+A11 自动化了流程中的两部分。CPU AutoCompile 用 256 与 2048 维合成案例的保护旋转裕量选到 L27，审计裕量分别为 1.493916、1.443690，实证端点是候选选择。MemCompile 挂载可卸载覆盖层。256 条事实落入 2240 个位置中的 246 个，最大桶长为 2，留出别名 $768/768$ 命中，最小余弦 0.992277876714。卸载后残差为零。占据分布取决于合成构造中的散列与别名，因而该结果提供可测的显式存储基线，可用于真机陌生别名与冲突的验证。
+
+A04 SCOPE\_RECALL 将 Hard100 的 $100/100$、L8 的 $40/40$ 编到 L15 候选点，保护投影后保留比中位 $0.963715$、$0.958225$。后续保范缩放仍可能改变保护读出，应在 L15 后核对路由。A09 CUE\_REINSTATE 在合成旧关联读出上从 $3/40$ 到 $40/40$，等范随机正交 $3/40$，错误来源 $6/40$。归因审计记录到第 60 个生成索引已有提前分叉，该真机探针无法归因。A12 REWIND\_EQUALITY 在四个归档分组 $44,9,40,9$ 各自前 1024 生成词元内未发现合格整数等式，故暂缓上卡。记录触发率和条件，后续可直接复核是否值得执行。
+
+
+循环后端的回滚还有时间语义。撤下原位张量补丁能恢复参数，但有状态控制器可能已经推进游标或写了中间态。程序契约须明确最后一枚已提交词元、投机后缀的接收和拒绝记录，以及会话私有的暂存区。重置和快照恢复是两种操作。重置在声明边界开始干净控制态，快照恢复则要求相容的检查点与缓存配置，才能重建原运行态。因此不具可写状态的 API 投影不能替代原生序列器。ABI 审计检查结构体大小和顺序假设，遇重启、异常中断或错序时的设备端影响需要重放实测。
+
+\appendix
+
+\section{方法与复现}
+
+
+\textbf{静态入口。} 在 \path{ATLAS_Lang} 中运行 \texttt{python -B -m atlas\_lang validate examples} 和 \texttt{python -B -m unittest}\linebreak[1] \texttt{discover -s tests}。归档 v1.1 套件通过 $28/28$。用 \texttt{python -B -m atlas\_lang compile} 接示例 05 路径生成计划，留存规范结果、后端能力与证书。数值裕量既查符号也查大小。重放配置写入计划，空操作一致性则逐生成词元核查。
+
+\textbf{运行期审计。} 保留原生载荷、编译回执、模型及词元器 ID、生效偏移、缓存策略、接收 ID、作用域与重置条件。实验三的原始配对及逐题提交在 \path{round5_runs/round5_gpu_clean}。完整序列与正常停机、前缀不符、休眠奇偶单独打分。七臂原始回执包含原版、原版重复、零向量以及标量和索引各自的目标值与对照值。已知、留出别名都应覆盖。原生 BF16 锻造记录张量元素总数与独立的概率或保护读出，报告求解精度及舍入后的残差。形式证明必须结合 Lean 定义的作用范围 \cite{moura2021lean4}，任务迁移另外测 \cite{tan2024steeringreliability,wu2025axbench}。
+
+
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+
+\section*{定理证明简录}
+{\small
+以下按正文出现顺序列出全部定理与命题的精简证明要点。\par\smallskip
+\noindent\textbf{定理 1（度量加权的精确编辑）。}\;令拉格朗日导数 $\Delta WG-\Lambda K=0$ 得 $\Delta W=\Lambda KG^{-1}$ 与 $\Lambda M=D^\top$；由严格凸性取唯一驻点 $\Lambda=D^\top M^\dagger$，再经 $\Delta W^\star=D^\top(\widetilde K^\dagger)^\top G^{-1/2}$ 取算子范数即得上下界与 $\kappa(M)=\kappa(\widetilde K)^2$。\par\smallskip
+}
+
+\end{document}

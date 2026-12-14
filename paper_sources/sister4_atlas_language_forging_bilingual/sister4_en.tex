@@ -1,0 +1,336 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col}
+
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.84}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\makepreprinttitletwo
+  {ATLAS: A Seven-Layer White-Box Programming Language, Zero-Bloat In-Place Weight Forging, and Runtime Compilation Semantics}
+  {Anonymous Authors}
+  {Vertical Sister Paper 4 to ATLAS --- Expanded Research Draft v2.0, 2026-12-11}
+  {Seven-Layer Language IR, Static Verification Gates G1--G7, Zero-Bloat Weight Forging, Linear-Time VM, and Live SEQ\_MEM\_EMIT}
+  {ATLAS v1.1 specifies seven layers of white-box controls with typed runtime operations and seven static gates. An exact KKT derivation connects write conditioning to depth--width crowding and Softmax-quotient collateral drift. A finite-sample theorem characterizes the minimum protected drift of rank-constrained writes. The static toolchain passes 28 tests and emits native, API and PyTorch plans subject to backend capability. A 13-register VM benchmark records 0.51--1.58 microseconds per token for the 1.56 MiB program bank. On frozen Qwen4-35B-A3B, native BF16 forging raises L25:E255 Top-8 membership from $0\%$ to $100\%$ in its measured scope while retaining 805,830,656 elements and measured protected drift 0.000000. CONNECT lifts L25:E224 $6.36\times$ in its routed assay. In a 32-item RTX 5070 audit, indexed sequence emission yields 16/16 exact values and 16/16 exact foils, against 0/16 per static scalar arm, with 16/16 bystanders bit-exact across all seven arms. We distinguish compile-time feasibility, observed writes and transfer to novel aliases.}
+
+\section{From static compilation to runtime contracts}
+
+
+Programming a frozen model requires specifying what is written, where it is written, and how long it persists. A static output edit affects each visit to its key. A dynamic intervention can additionally read the decode step, the current residual, the active expert, and whether an answer has already closed. ATLAS represents these controls as typed operations on an otherwise unchanged inference process. Its useful guarantee is scoped to the operation, replay profile and tests that support it. The distinction appears even in tiny models, where an exact target residual can be parametrically feasible while a downstream attention path ignores the modified slot.
+
+Prior work on activation addition, representation engineering and conditional steering motivates interventions at inference time \cite{turner2023actadd,panickssery2024caa,zou2023repe,lee2025cast,wu2024reft,zheng2024pride}. ROME and MEMIT motivate low-rank key-value edits \cite{meng2022rome,meng2023memit}, while localization and subspace patching audits motivate measuring actual transport and collateral outputs \cite{hase2023localizationediting,makelov2024subspaceillusion,zhang2024activationpatching,hewitt2019controltasks,hanna2024eapig}. Larger tutorial models, pretrained dense models, and routed hybrid models expose distinct transport and numeric limits \cite{qwen2025qwen25,yang2025qwen3,deepseek2024deepseekv2,deepseek2024deepseekv3,dao2024mamba2,yang2025gateddeltanet}. In the static D-RASP expansion considered here, a state expression is expanded into $H$ head choices and one residual path per layer, so $N_{\ell+1}=(H+1)N_\ell$ and $N_0=1$. The explicit tree has $(H+1)^L$ leaves, giving $5^{40}=9.095\times10^{27}$ at $H=4,L=40$. This is the size of that enumeration. Memoized representations may share paths, and ATLAS instead defers content-dependent controls to the original execution.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../paper_atlas_bilingual/figures/fig6_atlas_cvpr_en.pdf}
+\caption{ATLAS v1.1 language stack, static gates and lowering paths. Native runtime feedback is an additional obligation beyond successful lowering. Budget and replay telemetry identify when a write can first affect a token.}
+\label{fig:stack}
+\end{figure*}
+
+\section{Static analytic edits and their geometric limits}
+
+\begin{theorem}[Metric-weighted exact editing]\label{thm:kkt}
+Let $W$ be an MLP output projection. Stack target keys and residual shifts in the rows of $K$ and $D$, respectively. Let
+$G=\beta K_b^\top K_b+\lambda_{\rm lang} C_{\rm lang}+\lambda I\succ0$,
+where $K_b$ stacks protected keys and $C_{\rm lang}$ is the general-key covariance. Among matrices $\Delta W$ satisfying $\Delta W K^\top=D^\top$, the minimum of $\|\Delta W G^{1/2}\|_F^2/2$ is unique whenever the constraints are consistent. Define $\widetilde K=K G^{-1/2}$ and $M=\widetilde K\widetilde K^\top$. Then
+\begin{equation}
+  \Delta W^\star=D^\top M^\dagger K G^{-1}.
+  \label{eq:kkt_sol}
+\end{equation}
+Consistency is $\operatorname{rank}K=\operatorname{rank}[K,D]$. Full row rank guarantees it and yields $M^\dagger=M^{-1}$. With $\sigma_{\min}^+$ the least positive singular value and nonzero $K$, 
+\begin{align}
+ \|\Delta W^\star\|_F
+ &\le \frac{\|D\|_F}
+ {\sigma_{\min}(G^{1/2})\sigma_{\min}^+(\widetilde K)}, \\
+ \|\Delta W^\star\|_F
+ &\ge \frac{\|D\|_F}
+ {\sigma_{\max}(G^{1/2})\sigma_{\max}(\widetilde K)} .
+ \label{eq:kkt_bounds}
+\end{align}
+\end{theorem}
+For one key $k$ and $G=I+\beta K_b^\top K_b$, $G^{-1}\to P_{B^\perp}$ as $\beta\to\infty$, where $B=\operatorname{row}(K_b)$. If $P_{B^\perp}k\ne0$, then $\|\Delta W^\star\|_F/\|d\|=1/\|P_{B^\perp}k\|$ in the limit. If $k\in B$, a nonzero target shift conflicts with exact null drift on $B$. At finite $\beta$ it can still be fitted with collateral cost. A new key $x$ sees exactly $D^\top M^\dagger K G^{-1}x$. An ordinary cosine gap to target and neighbors is an empirical diagnostic of this weighted overlap. Duplicate keys with incompatible shifts make the system infeasible. A semidefinite metric may admit several solutions, for instance a fixed first coordinate with an unpenalized second. An indefinite metric can make a feasible stationary point non-optimal.
+
+A practical special case is a rank-one update $d q^\top$ with $q$ chosen to preserve measured neighbors, $q=P_{B^\perp}k/\|P_{B^\perp}k\|^2$. Its target shift is exactly $d$ at key $k$ and zero on $B$. For a general key $g$ with covariance $\sigma_g^2I$, the expected squared contrast after unembedding is
+\begin{equation}
+ \mathbb E\|P_V W_U d\,q^\top g\|^2
+   =\frac{\sigma_g^2\|P_VW_U d\|^2}{\|P_{B^\perp}k\|^2},
+ \label{eq:quotient}
+\end{equation}
+Here $P_V=I-\mathbf1\mathbf1^\top/V$.
+Indeed $\mathbb E|q^\top g|^2=\sigma_g^2\|q\|^2$. The projection $P_V$ removes precisely the constant-logit direction: dividing the softmax numerator and denominator by the same $\exp(c)$ proves invariance. The empirical $98.33\%$ mean-mode example is measured on the audited unembedding condition, and the $30\times$ value is the shrinkage of surviving key norm, accompanying a roughly two-fold increase in full-vocabulary TV. Equation~\eqref{eq:quotient} relates contrast energy, rather than asserting a linear law for TV at arbitrary logit scale. Locally, $J_{\rm softmax}=\mathrm{diag}(p)-pp^\top$ pushes contrast into probability space. Its spectrum depends on $p$, so the same contrast can give different TV in different contexts.
+
+At equal non-embedding parameter count $P\simeq cLW^2$, a fixed expansion ratio gives $d_{\rm ff}\propto L^{-1/2}$. The matched 9.97M family therefore narrows its writable keys at depth. The small singular value of $K_tG^{-1/2}$ controls norm inflation. A global packing bound on coherence neither identifies the target neighbors nor determines the restricted Gram condition number. A single near-collinear chosen pair can be ill-conditioned even when the set fits inside the ambient space. Figures~\ref{fig:migration}--\ref{fig:collateral} trace these failures from causal position through conditioning to deployment drift. In the mid-MLP donor test, replacing natural entity-slot MLPs causes $0/16$ answer flips. The measured mechanism routes around those slots for these tasks. A larger edit could force an off-manifold change and would not establish the hypothesized natural transport.
+
+For an unseen key $x$ outside the row span of the calibration matrix $A$, write $u=(I-A^\dagger A)x$. Then $Au=0$ and $u^\top x=\|u\|^2>0$. Thus $q$ and $q+u/\|u\|^2$ agree on anchors while shifting the unseen output margin by one. This finite-anchor argument helps explain why successful calibration and consistent cross-model transfer are distinct. In particular, direct edits for \texttt{self\_state} and the 502M scale trial expose readout limits. The self-state telemetry changes selected actions by $40.5$--$41.1\%$ while accuracy shifts only $+0.16/-0.63$ pp.
+
+
+The native-construction ladder supplies two positive controls for program transport. A 15,968-parameter decimal adder uses a declared place-value representation and zero training tokens. It gives 637/637 held-out additions and 24/24 long 154-token chains with natural EOS. For tool lookup the same type of syntax success does not guarantee symbol transport. The fixed linear head scores 0/144 on untrained keys; continuous-value attention scores 130/144 on one-box retrieval and 75/144 on two-box query-and-sum. The attention readout compares source vectors with a shared vocabulary bank, then mixes the resulting distributions with token-level attention. It supplies a data path for unexpected keys. Misbound, shifted or compositional contexts still generate failures. In the differentiable meta-write trial, familiar-structure accuracy rises from 14/576 at zero steps to 47/576, while unseen island paraphrases remain 6/288. This is one reason to specify tests for address, transport and complete emitted value independently.
+
+A controlled audit of Qwen2.5-0.5B-Instruct uses the complete 151,936-token vocabulary. An explicitly added common offset $5\mathbf1$ yields raw norm 1948.95 with exact zero TV and KL. The best mean-aligned residual shift yields raw and centered norms 25.78 and 3.33; the removed energy share is $1-(3.33/25.78)^2\simeq98.33\%$. Its TV is 0.00482, whereas the top centered singular direction gives 0.0954 at the same residual norm. The $30\times$ key-collapse control is a different test, involving protections fitted across entities and general prompts. Neither ratio should be used as a global multiplier for vocabulary drift.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_p5_iso_depth_migration_wave_caption_clean.pdf}
+\caption{Frozen equal-parameter depth comparison. Entity information moves across positions with depth. Donor patching contrasts entity-token residual, entity MLP and post-entity readout locations.}
+\label{fig:migration}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_p5_kkt_phase_surface_3d.pdf}
+\caption{Analytic edit amplification as surviving key norm and restricted conditioning vary. The surface represents a bound and the marked outcomes come from the audited model family.}
+\label{fig:kkt}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_p5_multifact_depth_width_paradox.pdf}
+\caption{Simultaneous fact editing at fixed parameter count. Matching model size controls gross capacity while width and protected subspace dimension affect the geometry of the actual write.}
+\label{fig:depth}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_p5_qwen05b_collateral_transfer.pdf}
+\caption{Qwen2.5-0.5B residual and vocabulary-space collateral audits. Same-template protection can lower adjacent-topic interference while amplifying general-input TV. Finite-anchor alignment leaves null directions.}
+\label{fig:collateral}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Frozen premise checks for static editing.}
+\label{tab:static}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+\textbf{Design} & \textbf{Quantity} & \textbf{Outcome} & \textbf{Implication} \\
+\midrule
+Depth migration & $L=2,4,8$ & $W=512,384,288$ & Narrower editable features at fixed 9.97M \\
+Entity-slot MLP donor & In-distribution swap & 0/16 & Mid-layer bypass on tested slots \\
+Multi-fact tool readout & $L=8,\ \kappa=5{,}569$ & 0/5 & Ill-conditioned target submatrix \\
+Topic protection & Projected key norm & $30\times$ smaller & General vocabulary TV doubles \\
+Unembedding audit & Mean mode & $98.33\%$ & Audit in Softmax quotient \\
+Readout transfer & \texttt{self\_state}, 502M & Static write failure & Key agreement is finite and local \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Seven-layer language and executable semantics}
+
+
+The surface grammar is declarative, with named blocks and typed properties. A minimal EBNF skeleton for these blocks is
+\begin{align*}
+ \textit{Program}&=\texttt{program}\ \textit{Id}\ \texttt{\{}\ \textit{Decl}^*\ \texttt{\}},\\
+ \textit{Decl}&=\textit{Target}\mid \textit{QualifiedName}\ \textit{Block},\\
+ \textit{Block}&=\texttt{\{}\ (\textit{Id}\ \texttt{=}\ \textit{Value}\ \texttt{;})^*\ \texttt{\}}.
+\end{align*}
+The implementation parses values, arrays, and nested metadata before normalizing the declarations into a structured plan. The target declares an architecture and supplies the capability checks for taps and runtime features. Each normalized operation $\langle\textit{hook},\textit{guard},\textit{scope},\textit{write},\textit{expiry}\rangle$ is meaningful in a type and phase environment. For example, an exact replay policy constrains sampling, speculation and cache provenance. A protected operator requires compatible dimensionality, legal layer indices and numerical certificates. The structured plan can distinguish host metadata from device operations, and backends can project only supported portions.
+
+The seven layers in Table~\ref{tab:language} classify user controls. The seven gates in Table~\ref{tab:gates} classify checks and cut across the layers. Neither numbering is a model layer number. The compiler uses an ABI to encode buffers and status without a host synchronization at every token, while accelerator work and stream ordering still apply. A runnable plan records owned bytecode, immutable configuration and writable per-session state. The C++20 ABI checks arena 512, view 192 and status 64 bytes in the recorded MSVC build with \texttt{/W4 /WX}. That layout is an implementation contract for the audited build profile, not a device runtime benchmark.
+
+Current native, API and PyTorch outputs are three different lowerings. A CUDA-native program can name internal tensor taps. A PyTorch plan expresses hooks pairing layer and object type, and needs an adapter that installs and removes them. An OpenAI-compatible request can carry sampling and certain request-level controls, not general internal tensors. The compiler's capability distinction prevents interpreting the common IR as universal backend parity. Runtime guard decisions still need a live receipt showing the actual action took effect.
+
+
+\begin{table*}[t]
+\centering
+\caption{ATLAS v1.1 layers and operational boundaries.}
+\label{tab:language}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.07\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+\textbf{Layer} & \textbf{Canonical block} & \textbf{Example action} & \textbf{Boundary or invariant} \\
+\midrule
+1 & \texttt{decode} & Temperature, top-p, spec & Seed and sampler state \\
+2 & \texttt{logit.*} & Token masks, grammar, CFG & Nonempty support \\
+3 & \texttt{context.*} & KV pinning, tools & Version and session state \\
+4 & \texttt{steer.*} & Norm-aware residual, activation & Exact zero inside gate deadzone \\
+5 & \texttt{topo.*} & CONNECT, STATE\_FILTER & Routing keys and recurrent state \\
+6 & \texttt{weight.*}, \texttt{precision.*} & Forge, mount, upcast & Storage layout and margins \\
+7 & \texttt{runtime.*} & Clock, commit, indexed emission & Phase and slot ownership \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Static obligations and available numeric checks.}
+\label{tab:gates}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.07\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+\textbf{Gate} & \textbf{Check} & \textbf{Recorded rejection condition or certificate} \\
+\midrule
+G1 & Singularity shield & Protected layer or tensor would be written \\
+G2 & Subcritical gain & Default gain cap $0.085$, positive deadzone and box bound \\
+G3 & Budget reserve & $T\le j+3$ and $j+3+L+O\le B$ \\
+G4 & State filter & $0<\rho_{\rm cap}<1$, $0<\gamma\le1$, pin/erase orthogonality \\
+G5 & Quantization margins & All $m_j>F_j$, zero-error constraint handled directly \\
+G6 & Interference & Mask/replay/slot conflicts and matrix composition \\
+G7 & Backend lowering & Native, API payload and PyTorch hook plan \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Exhibit 1. Verbatim static syntax excerpt, example 05}
+{\footnotesize
+\begin{verbatim}
+program AnswerAndMemory {
+    target "Qwen4-35B-A3B" arch="hybrid-gdn";
+\end{verbatim}
+}
+
+
+\subsection{Local cost, switching and interference}
+
+
+For a fixed compiled sparse bank, applying $K$ rank-one directions of output width $d$ across $L_{\rm edit}$ taps costs $O(L_{\rm edit}Kd)$ arithmetic per token. The bound concerns the sparse edits, excluding base-model inference, planning and verifier work. The recorded bank size is 1.56\,MiB. The 13-register polynomial VM records $0.51$--$1.58\,\mu$s/token in the corresponding benchmark. Distinguish instruction dispatch from weight loading, cache misses and verifier requests. When composing operators, semantics depend on order: column-vector effects $A$ then $B$ produce $BA$, and the compiler can reorder only if the relevant commutator vanishes within the declared tolerance.
+
+A stable spectrum for each mode gives no common one-step norm bound. For example set $A=\left(\begin{smallmatrix}1/2&2\\0&1/2\end{smallmatrix}\right)$ and $B=A^\top$. Each has $\rho=1/2$. But $BA=\left(\begin{smallmatrix}0.25&1\\1&4.25\end{smallmatrix}\right)$ has top eigenvalue $(4.5+\sqrt{20})/2=4.486\ldots$, so alternating grows in a common expanding direction. If all maps satisfy $\|A_i\|_P\le\gamma<1$ in one norm, submultiplicativity yields $\|A_t\cdots A_1\|_P\le\gamma^t$. A G6 numeric composition check therefore tests the protected projection at each prefix. For an actually lossless protected direction $v$, requiring $A_i v=v$ for every orthogonal factor preserves $v$ under all prefixes and preserves $v^\top x$ on every input. A flag attesting orthogonality is recorded as a declaration when the matrices cannot be inspected.
+
+
+\section{Native forging, indexed emission and tool traces}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=2.75in,keepaspectratio]{figures/fig6_s4_forging_seq_en.pdf}
+\caption{Operations schematic. Weight forging reuses frozen tensor slots, whereas indexed emission uses runtime state and a token cursor. Tables~\ref{tab:native} and~\ref{tab:seq} give the separate device results.}
+\label{fig:forge}
+\end{figure*}
+
+
+
+V12.6 supplies four primitive types, weight, route connectivity, residual and activation. Weight forging constructs a signed update in the expert's native tensor layout and rounds to BF16 before the validation pass. Its tensor elements stay fixed at 805,830,656 in the audited allocation, with zero added parameter slots. In-place here concerns parameter topology. The file or program packaging can still use metadata, rollback records, or an external bank. In L25:E255 the intervention moves target Top-8 membership from $0\%$ to $100\%$ with measured protected drift $0.000000$. As shown in Table~\ref{tab:native}, task A1 is a known fact substitution under canonical, paraphrase and tool views, with protected bystanders. Track B5 uses unseen strings: multihop recall can succeed under its explicit scaffold while canonical, paraphrase and tool views remain at $0/4$. REFT and direct memory editing offer points of comparison under different storage assumptions \cite{dunefsky2024transcoders,templeton2024scaling,shazeer2020swiglu,zhang2019rmsnorm}.
+
+CONNECT lifts L25:E224 $6.36\times$ under the native routing-bias experiment, with Top-1 $9.30\times$ and L39:E068 down 7.80 percentage points. The four combined primitives keep $6/6$ STEM probes and run at 148.16 tok/s in that setup. These measurements inform interference checks on the exercised domains. Strong routing effects can coexist with missed value emission, which motivates separating address specificity from the value transport contract.
+
+SEQ\_MEM\_EMIT separates key capture, table lookup and emission. A read selects a bounded sequence, the runtime retains that sequence's index, and a cursor injects the next id at each decode step until completion. If $a$ is the address, $s_a=(w_1,\ldots,w_m)$ and $i$ the cursor, a successful transition emits $w_i$ and advances to $i+1$. Induction gives the exact prefix $(w_1,\ldots,w_i)$ when every next-token gate accepts and the inference path delivers the write. A guard or missing key leaves the original path dormant. The scalar comparator can raise a direction repeatedly but has no per-position selection state. The foil changes the assigned sequence for the same entity, testing whether the table entry affects the content.
+
+The clean GPU round contains 16 addressed prompts and 16 bystanders across seven arms. The value and foil count the same addressed IDs twice, so they are paired outcomes. Each indexed arm gives 16/16 exact sequences and clean stops. Both scalar arms are 0/16 by prefix acceptance. For one indexed-versus-scalar comparison, the exact paired two-sided $p=2^{1-16}=3.05\times10^{-5}$. All bystanders match generated token IDs and length across arms. Table~\ref{tab:seq} preserves a separate 32/32 parity audit. In particular, a deliberately changed target differs from stock by design; full parity is a repeat/control contract and bystander result.
+
+Track 7 tests request-level grammar and budget at roughly 10K tokens, with diagnostic XML validity and duplicate calls scored separately from task pass. The $71.0\%$ to $82.0\%$ validity change and removal of one duplicate appear alongside $11/24$ versus $9/24$ pass, $p=0.50$ for WBWP. WBWP+WBRP gives $6/6$ error recovery and pass $9/24$ ($p=0.625$ vs stock). Pass parity here refers to a non-detected difference on this small cohort, and the multihop and abstention tasks remain at zero. A protocol improvement can be practically visible without changing this end-to-end score.
+
+
+\begin{table*}[t]
+\centering
+\caption{Native writes and limits of demonstrated task transfer.}
+\label{tab:native}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\toprule
+\textbf{Experiment} & \textbf{Readout} & \textbf{Observed result} & \textbf{Scope} \\
+\midrule
+L25:E255 & Elements, Top-8 & $805{,}830{,}656$, $0\%\to100\%$ & Native BF16, protected drift 0.000000 \\
+A1 & Canonical / tool / paraphrase & $4/4$, $4/4$, $9/12$ & Known substitution, STEM $8/8$ \\
+Track B5 & Multihop / other views & $4/4$ / $0/4$ each & Unseen string boundary \\
+CONNECT & L25:E224 & $6.36\times$ & Top-1 $9.30	imes$, unrelated control 0.0\% \\
+Four primitives & STEM / conflicts & $6/6$ / $0$ & Concurrent live arm, 148.16 tok/s \\
+Track 7 & XML / duplicates / pass & $71\%\to82\%$ / $1\to0$ / $11\to9$ & WBWP versus stock, $N=24$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Exp.~3 RTX 5070, matched targets and bystanders.}
+\label{tab:seq}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\toprule
+\textbf{Arm or control} & \textbf{Targets} & \textbf{Bystanders} & \textbf{Observable} \\
+\midrule
+Indexed value & 16/16 & 16/16 & Exact sequence / dormant exact \\
+Indexed foil & 16/16 & 16/16 & Counterfactual control / dormant exact \\
+Static scalar value & 0/16 & 16/16 & Prefix mismatch / dormant exact \\
+Static scalar foil & 0/16 & 16/16 & Prefix mismatch / dormant exact \\
+Stock, repeat and zero vector & 32/32 & 16/16 & Per-item baseline parity across controls \\
+Indexed versus scalar & $16{:}0$ & $p=3.05\times10^{-5}$ & Exact paired target test \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Exhibit 2. Indexed target token IDs, item 9}
+{\footnotesize
+\begin{verbatim}
+"tokens": [18232, 12, 22, 18, 16, 248046]
+\end{verbatim}
+}
+
+
+\paragraph{Exhibit 3. Static scalar token IDs, item 9}
+{\footnotesize
+\begin{verbatim}
+"tokens": [40, 4021]
+\end{verbatim}
+}
+
+
+\section{Finite-sample capacity and automated compilation}
+
+
+Capacity requires independently assigning outputs across rules and their paraphrases. Fix key matrix $X$ with columns indexed by rule and paraphrase, desired output increments $Y$, protected subspace $B$ and rank budget $r$. Let $S=\operatorname{col}X$, $I=S\cap B$. The minimum achievable drift on $B$ is
+\begin{equation}
+ \min_{\substack{WX=Y\\\operatorname{rank}W\le r}}\|W|_B\|=
+ \|(YX^\dagger)|_I\|.
+ \label{eq:capacity}
+\end{equation}
+This holds if $\ker X\subseteq\ker Y$ and $\operatorname{rank}Y\le r$, with value $+\infty$ otherwise. To prove it, define $A(Xu)=Yu$ on $S$. The kernel inclusion makes $A$ well defined. Any solution agrees on $I$, giving a lower bound. On $B$ use $b\mapsto A\Pi_Ib$, which agrees on the intersection and has norm exactly $\|A|_I\|$. Extend to $S+B$ by linear gluing, and set the map to zero on a complement. Its range lies in the range of $A$, so its rank is $\operatorname{rank}Y$. This proof uses a spectral-norm drift tolerance on the protected subspace and no write-norm constraint. A BF16 deployment must additionally bound rounding, key conditioning, downstream observability and changed routing.
+
+With zero drift, the same argument can be applied to $P_{B^\perp}X$ in place of $X$. For arbitrary independent paraphrase-consistent target vectors it requires that any linear relation among projected keys vanish after aggregating coefficients within each rule. The rank constraint must also admit the target vectors. When $KP$ independently distributed continuous keys are generic in an available dimension $d-\dim B$, full projected column rank holds almost surely up to $KP\le d-\dim B$. Past this count, generic relations usually violate at least one independent assignment. This addresses training interpolation under the specified model. Unseen paraphrases have an additional conditional distribution and can route to another expert. Expert capacities add only when the assignment and protected constraints decompose into disjoint editable blocks, with distinguishable routes and independent readouts. Address count alone does not determine the number of writable semantic rules.
+
+
+A11 automates two different parts of the pipeline. The CPU AutoCompile prototype chooses L27 from synthetic 256- and 2048-dimensional cases by checking protected rotation margins, with held-out audit margins 1.493916 and 1.443690. It is a candidate-selection result. MemCompile mounts a separable overlay: 256 facts use 246/2240 locations, maximum bucket length two, and 768/768 held-out alias hits with minimum cosine 0.992277876714. Unloading leaves zero residual. The occupied-site distribution reflects hash routing and aliases under this synthetic construction. It supplies an overlay baseline for live unknown aliases and conflicts, and it carries its facts in explicit storage.
+
+A04 SCOPE\_RECALL compiles $100/100$ Hard100 and $40/40$ L8 inputs to an L15 candidate with median protected-projected retain ratios $0.963715$ and $0.958225$. A subsequent norm restoration can scale a protected readout, and routed changes would need to be observed after L15. A09 CUE\_REINSTATE improves the synthetic old-association readout from $3/40$ to $40/40$ versus $3/40$ orthogonal random and $6/40$ wrong source. A replay divergence at generated index 60 prevents attributing that live probe to the intended action. A12 REWIND\_EQUALITY was deferred after the trigger search yielded zero compatible integer-equality patterns in the first 1024 generated tokens across archive groups $44,9,40,9$. Deferral reduces live cost, with a recorded reason and a falsifiable future eligibility check.
+
+
+In a recurrent backend, rollback has a temporal component. An in-place tensor revert restores parameters, but a stateful controller may already have advanced its cursor or written an intermediate state. The program contract must identify the last committed token, accepted or rejected speculative suffix, and per-session scratch storage. Snapshot and reset operations have distinct semantics: a reset starts a clean controller state at a declared boundary, while a snapshot plus restore reconstructs the declared runtime state only under the compatible checkpoint and cache profile. This is also why an API projection with no writable state cannot silently substitute for the native sequencer. The ABI audit checks sizes and ordering assumptions. A measured restart or interrupted replay is required to quantify those device-side effects.
+
+\appendix
+
+\section{Methods and reproducibility}
+
+
+\textbf{Static entry points.} In \path{ATLAS_Lang}, invoke \texttt{python -B -m atlas\_lang validate examples} and \texttt{python -B -m unittest}\linebreak[1] \texttt{discover -s tests}. The archived v1.1 suite has 28/28 passes. Compile example 05 with \texttt{python -B -m atlas\_lang compile} followed by the example path; keep the normalized plans, capability count and certificates. Verify numeric margins in both sign and magnitude. The original intent names stable replay explicitly, and no-op equivalence is checked with generated token IDs.
+
+\textbf{Runtime audit.} Keep the native payload, its compile receipt, model and tokenizer identity, gate offsets, cache policy, accepted IDs, scope and reset conditions. Exp.~3 raw paired outputs and per-item commits are in \path{round5_runs/round5_gpu_clean}. Score exact sequence plus clean stop, guard-invalidated prefixes and dormant parity independently. The seven-arm receipt includes stock, stock repeat, zero vector, value and foil in scalar and indexed form. Use both known and held-out aliases. Native BF16 forging records the complete element count and independent softmax or protected readouts. Report solver precision and the residual observable after rounding. For formal recap, keep audited definitions paired with their Lean scope \cite{moura2021lean4}; compilation success and short trace parity coexist with task-dependent extrapolation limits \cite{tan2024steeringreliability,wu2025axbench}.
+
+
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems and propositions in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Theorem 1 (Metric-weighted exact editing).}\;Setting the Lagrangian gradient $\Delta W G-\Lambda K=0$ yields $\Delta W=\Lambda KG^{-1}$ and $\Lambda M=D^\top$; strict convexity gives unique $\Lambda=D^\top M^\dagger$, and factoring $\Delta W^\star=D^\top(\widetilde{K}^\dagger)^\top G^{-1/2}$ gives both norm bounds and $\kappa(M)=\kappa(\widetilde{K})^2$.\par\smallskip
+}
+
+\end{document}
