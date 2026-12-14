@@ -1,0 +1,359 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col_zh}
+\usepackage{balance}
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \fontsize{10}{13.6}\selectfont\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\record}[3]{\par\smallskip\begingroup\setlength{\fboxsep}{6pt}\noindent
+\colorbox{cardbg}{\parbox{\dimexpr\linewidth-12pt\relax}{\fontsize{10}{13.6}\selectfont\raggedright\textbf{\color{accentblue}#1}\par #2\par{\color{mutedslate}#3}}}\par\endgroup\smallskip}
+\newcommand{\datastyle}{\fontsize{9.2}{11.3}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}}
+
+% Reproduction map. Paths are relative to the research workspace.
+% V12_6_FullDecompile_WeightProg/outputs/all40_decompile/
+%   v12_6_full180_vanilla_all40_all_receipt.json: all40_atlas_summary, fast_extract_waves.
+%   v12_6_std_atlas_v4_all40.json: expert_40L_10240.per_corpus_progression,
+%   neuron_40L_5263360.per_layer and the exported module list.
+% V12_6_FullDecompile_WeightProg/run_v12_6_fast_all40_extract.py:
+%   phase windows at 186--193, signed contributions and hit counts at 313--360.
+% V12_4_Neural_Atlas_WBLang/outputs/v12_4_clean_atlas_v2_10240.json:
+%   t1s_clean is the historical snapshot used in the depth illustration.
+% V12_4_Neural_Atlas_WBLang/shards/v12_4_intra_neuron_atlas_w2a_clean_verbatim_packet.md:
+%   humanities_law_history_geo, lines 197--215.
+% V12_6_FullDecompile_WeightProg/outputs/gap_decompile/v12_8_targeted_gap_atlas.json:
+%   use cross_expert_neuron_coalitions_8L and shared_expert_e256_by_domain separately.
+% GPA_Interpretability_B/results/b1: join family and unit to units.json before aggregation.
+%   Keep sweep_dev.csv out of the test-only calculation. Compare to energy_regression.csv.
+\begin{document}
+
+\makepreprinttitletwo
+  {冻结 Transformer 的动态 fMRI：全脑 526 万原生神经元图谱与多因子漏斗架构}
+  {匿名作者}
+  {ATLAS 主论文垂直姊妹篇二 --- 扩展研究稿 v2.1, 2026-12-12}
+  {冻结 Transformer、原生神经元图谱、时间对齐、专家路由、跨文字干预、多因子漏斗}
+  {冻结 Qwen4-35B-A3B 的 180 条轨迹覆盖 5,263,360 个前馈坐标，其中 5,262,336 个至少出现一次非零贡献。包含这 180 轨的路由普查共覆盖 1,349 条轨迹。哪些成分能跨任务复用？我们比较严格单亲树和一个允许文字、主题与生成相位在不同深度共同起作用的模型。路由专家的等效父数为 8.86 至 48.47。在另一个稠密模型上，从英俄文本选出的 128 个单元被删除后，中日生物学文本损失增加 .25885 纳特，其他主题仅增加 .00785。50 条定向探针同时检出分域排名与共享活动。留出语音审计中，按能量归一后原生与稀疏特征的排名反转。图谱据此分别记录观测覆盖、选择性和干预结果。}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fig1_census_zh.pdf}
+\caption{两套总体。左侧每层有 $257\times512$ 个原生坐标。右侧分母为 $40\times256$ 个路由专家槽位，横轴按批次累积轨迹。}\label{fig:census}
+\end{figure*}
+
+\section{原生神经元图谱的测量范围}
+某个单元同时出现在税制改革、文字切换和段落收束处，任何一个因素都可能解释这次命中。它也可能只是一个容易挤进排行榜的大范数通道。稀疏探测和特征叠加在这里相遇 \cite{gurnee2023haystack,elhage2022superposition,hewitt2019controltasks}。
+
+本文借用“动态 fMRI”指对固定网络的反复测量。时间轴是生成词元，信号来自原生前馈权重重构的带符号贡献。每个位置都能回到模型的层、专家和列号。
+
+专家路由逐词元改变可见坐标集 \cite{deepseek2024deepseekv2,deepseek2024deepseekv3,openai2025gptoss}。我们依次追问三个问题。该路由是否开启？扣除观测机会后，坐标复现是否仍然异常？删除它能否改变留出结果？
+
+普查回答第一个问题，匹配对照和干预分别回答后两个。图~\ref{fig:census} 给出观测范围。后文将 35B 图谱、稠密模型的跨文字迁移与语音实验分开报告。
+
+\section{从路由词元到全层普查}
+40 层各含 256 个路由专家与一个共享分支 E\#256。每个分支有 512 个 SwiGLU 乘积 \cite{shazeer2020swiglu}。原生地址是 $(\ell,e,j)$。只写专家号会把 40 个不同权重矩阵混在一起。全部地址有 $40(256+1)512=5{,}263{,}360$ 个，每词元每层实际打开 $(8+1)512=4{,}608$ 个。
+
+令 $x$ 为记录的专家输入，$w_j$ 为下投影列，$r_e$ 为记录的路由权重或由共享门计算的系数。门与上投影行分别为 $g_j,u_j$，定义
+\begin{equation}\label{eq:c}
+ c_{tej}=r_e\,\mathrm{SiLU}(g_j^\top x)(u_j^\top x)\|w_j\|_2.
+\end{equation}
+当 $w_j\ne0$，实际向量贡献是 $c_{tej}w_j/\|w_j\|$。绝对值度量单列写入，列间抵消时无法代替向量和。我们用 BF16 权重重构门乘积，将结果与实录路由对齐，再累计计数。
+
+\subsection{一条轨迹的两种长度}
+生成记录共 514,153 个词元，180 条轨迹中 144 条闭合。提取时每条轨迹取激活长度与路由长度的较小者，40 层各有 513,973 个匹配位置，合计口径相差 180。词元率的分母应与对应记录匹配。
+
+重构校验比较无序集合。在每块至多 64 个位置上平均 $|R_{\rm logged}\cap R_{\rm BF16}|/8$，三批均值为 .973991、.973226、.966911，最小局部值 .927734。即使八个位置只换一个，也已有七个成员重合。
+
+对每个地址，在实际观测位置定义 $n_a=\sum_t{\bf1}\{|c_t|\ge a\}$。表~\ref{tab:coverage} 给出 $n_{.01}$ 的经验生存函数。路由缺席时不补计观测。
+
+\begin{table*}[t]
+\caption{原生覆盖。缺口统一以 5,263,360 个地址为分母。最小值在单层内计算。}\label{tab:coverage}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+判据 & 地址数 & 未达数 & 覆盖率（\%） & 最低层（\%）\\\midrule
+$\max|c|>0$ & 5,262,336 & 1,024 & 99.981 & ---\\
+$n_{.01}\ge1$ & 5,259,192 & 4,168 & 99.921 & 99.33\\
+$n_{.01}\ge5$ & 5,254,298 & 9,062 & 99.828 & 98.60\\
+$n_{.01}\ge20$ & 5,246,165 & 17,195 & 99.673 & 97.73\\
+$n_{.10}\ge1$ & 4,662,181 & 601,179 & 88.578 & ---\\
+四相建档 & 5,254,298 & 9,062 & 99.828 & 98.60\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{proposition}[覆盖恒等式]
+若每次命中恰有四类标签之一，联合条件 $n\ge5$ 且 $\max_p n_p\ge2$ 恰好选中所有 $n\ge5$ 的地址。
+\end{proposition}
+相同的 99.828\% 来自计数规则。检验相位偏好还要在新轨迹上比较按各相持续时间校正的命中率。
+
+\subsection{相对闭合词元的时间}
+四个标签分别为推理、闭合前、闭合后与未闭合停滞。回顾性标注可包含边界词元，在线预测必须将它排除。在独立的 V12.5 样本中，136 条洁净闭合轨的 L25:E224 权重从 $-64$ 的 .03404 升至 $-16$ 的 .13784、$-8$ 的 .22249、$-2$ 的 .30278 和 $-1$ 的 .46731，在 $+8$ 降至 .00314。
+
+在同为 STEM 的比较中，L39:E068:N489 在八条停滞轨和 25 条正常推理轨上的平均幅值为 4.9874 与 2.1653。64 维在线轨道统计经中心化后，AUROC 由 .7712 升至 .8329。持续窗口取 128 时为 .8444。若窗口为 256、阈值为 .85，可检出 76 条长未闭合轨中的 30 条，另误报 136 条闭合轨中的一条。这个工作点也展示了漏检的代价。
+
+\subsection{四批语料的观测机会}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\linewidth]{figures/fig4_s2_layerwise_10240_experts_zh.png}
+\caption{逐层专家支持度。a、c、d 用早期 V12.4 洁净语料。b 将早期逐层曲线与合并后 V12.6 的全局比例（红色水平线）并列。洁净 V2 快照有 8,183 个槽位达到 50 次（79.91\%，中位数 777）。表~\ref{tab:experts} 中 V12.4 行使用合并样本，共 9,400 个。}\label{fig:experts}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{至少命中 50 次的累计专家数。轨迹与洁净轨迹均为累计，词元为各批新增量。}\label{tab:experts}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+批次 & 轨迹 & 洁净 & 新增词元 & 洁净 Top-1 & 全量 Top-1 & 全量 Top-8\\\midrule
+V12.3 & 872 & 87 & 1,502,731 & 7,061 & 9,121 & 10,233\\
+V12.4 & 1,064 & 279 & 270,059 & 9,400 & 9,754 & 10,236\\
+V12.5 & 1,169 & 384 & 449,783 & 9,682 & 9,855 & 10,236\\
+V12.6 & 1,349 & 564 & 513,973 & 9,832 & 9,933 & 10,236\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+表~\ref{tab:experts} 四批相加为 2,736,546 个对齐词元。洁净 Top-1 覆盖从 68.96\% 升至 96.02\%。全量 Top-8 在第二批达到 99.96\% 后持平。少于 50 次入选的四个槽位中，有两个从未出现。增加轨迹仍会改变首位专家的覆盖。
+
+历史 V12.5 动力学样本含 1,106 轨，其中洁净 321 轨。V4 合并表在 V12.4 后纳入 105 条 V12.5 轨迹。两种版本的抽样口径不同，合并前需按轨迹标识联接。
+
+激活清单漏写领域和语种字段。导出库剔除默认桶，将 180 条带标签的生成记录与路由排名联接，得到 10 组领域及 16 组语种专家联盟。另有四组按原生地址记录的相位联盟。分辨率决定了图谱可回答的问题。
+
+例如日语专家表首行为 L19:E25，富集 66.402 倍，命中 3,634 次。闭合前神经元表首行为 L0:E61:N74，富集 34.479 倍，仅命中 27 次。只看富集倍数会漏掉观测精度上的差别。
+
+\section{检验单亲树假说}
+结构样本含 120 轨、164,952 个词元、18 种语言、5 种文字、12 个领域和 85 个子题。按固定层对抽取一个词元，将前层与后层的首位专家记为 $P,C$。下文的父子边表示这两个地址的联合频率。
+
+\begin{theorem}[确定性父节点]
+离散变量 $P,C$ 的 $N_{\rm par}=2^{H(P\mid C)}$ 等于一，当且仅当 $P$ 几乎处处为 $C$ 的函数。另有
+\[
+ H(P\mid C)-H(C\mid P)=H(P)-H(C).
+\]
+\end{theorem}
+21 个层对的 $N_{\rm par}$ 介于 8.86 和 48.47。仅 0 至 6.75\% 的子节点从同一父节点获得八成权重。L0 到 L1 的条件熵为 3.7172 比特，折合 13.15 个父节点。这排除了实录路由的严格嵌套。由熵恒等式，接近零的方向不对称指数本身区分力很弱。
+
+\subsection{主题剖面在中层收窄}
+在 35B 模型上固定主题不同，比较同语种和异语种文本的余弦。差值在 L0 为 .3353，L17 为 $-.0639$，L39 为 .3983。固定文字不同后，同主题使 L17 相似度从 .3674 增至 .6038。中间层仍有语种峰值，漏斗描述的是分工重心的转移。
+
+稠密网络另取每词元前 64 个原生单元 \cite{qwen2025qwen25,yang2025qwen3,amini2025lfm2}。等效父数中位数在 LFM、Qwen2.5、Qwen3 上分别为 671 至 1,265、627 至 996、627 至 979。未见子节点达到八成门槛。共现图仍允许共同原因和局部分支。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\linewidth]{figures/fig3_funnel_tests_zh.pdf}
+\caption{左图为 40 层的语种差与跨文字主题差。右图是独立干预，用英俄文本选择 128 个单元后，在中日生物学文本测量删除损失。}\label{fig:funnel}
+\end{figure*}
+
+\paragraph{明代财税改革个案。}
+张居正一条鞭法段落同时包含人名、朝代、土地丈量和财政机制。L31:E061:N014 在“明代中后期”的“中”处为 $+3.25$。L08:E047:N331 命中“清丈田亩”的“丈”（$-.29$）和引出赋役折银的“的核心”（$-.27$）。L25:E063:N380 还在英语税负处出现（$+1.77$），并命中中文纳税成本（$+1.56$）。若仅按人名查找，更换官员会使这些命中一同消失。多因子解释则预言财税对照仍可保留。
+
+\section{用干预分离主题与文字}
+稠密实验交叉四种语言（英、俄、中、日）与生物、历史、代码、物理四个领域。每格两篇发现文本、一篇测试文本。跨文字检验只用英俄发现集选择层和 128 个单元。测试时在下投影前将这些激活降至零。随机对照在同层抽取等量活跃单元。
+
+\begin{table*}[t]
+\caption{留出下一词元 NLL 变化。随机列为目标组上三种子的均值。前三行用英俄发现、中日检验，其余行使用全部四种语言。}\label{tab:transfer}
+\centering\datastyle \setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+骨干 & 目标 & 层 & 目标损失 & 非目标 & 随机 & 目标/$|$非目标$|$\\\midrule
+LFM2.5-1.2B & 生物 & 11 & .08381 & .01244 & .03012 & 6.74\\
+Qwen2.5-1.5B & 生物 & 7 & .03627 & .00750 & .01337 & 4.84\\
+Qwen3-1.7B & 生物 & 20 & .25885 & .00785 & .02945 & 32.98\\\midrule
+Qwen3-1.7B & 生物 & 20 & .18703 & .00621 & .01454 & 30.14\\
+LFM2.5-1.2B & 代码 & 10 & .00012 & .00278 & .00642 & .04\\
+Qwen2.5-1.5B & 代码 & 20 & $-.00452$ & $-.00061$ & .00190 & $-7.39$\\
+Qwen3-1.7B & 代码 & 19 & $-.01631$ & .00191 & .00151 & $-8.53$\\\midrule
+Qwen2.5-1.5B & 俄语 & 27 & .30116 & .00272 & .00438 & 110.61\\
+Qwen2.5-1.5B & 中文 & 27 & .20341 & .02314 & .00878 & 8.79\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+表~\ref{tab:transfer} 中最强的生物学效应来自中文 .37322 与日文 .14447 的平均值。选择性的分母是其他六篇文本的平均损失变化。换成随机组的目标损失，得到 $8.789$ 倍。前者度量主题选择性，后者度量偏离随机消融的程度。末行出现近似相同数字是巧合。
+
+代码删除在 LFM 上产生很小的正变化，在两个 Qwen 模型上为负。中层共享可以集中于某些主题，另一种计算却分散在多层。每格仅有一篇留出文本。重复词元和随机掩码无法增加独立文本数。
+
+\subsection{独立的日语输出检验}
+35B 实验的假名占比基线为 .2325。联盟正负写入后分别为 .2157 与 .0731，双向跨度 .14260。两端都低于基线。整专家跨度为 .0003，随机对照的 .0303 是绝对变化量。保留两个端点，才能看出大跨度主要来自单侧抑制。
+
+五套评测中，原生输出空间干预保持流畅 38/40、无关对照 40/40，整专家路由分别为 22/40 和 25/40。与激活引导研究一致 \cite{turner2023actadd,panickssery2024caa,li2023iti}，干预位置会改变比较结果。
+
+\begin{proposition}[共享代价边界]
+按单位成本计，$D$ 个主题共用核心、输入输出各 $L$ 个映射，比 $LD$ 个独立条目便宜的充要条件是 $(L-1)(D-2)>2$。
+\end{proposition}
+
+\subsection*{多父结构中的跨文字迁移}
+共享的中层表示可接收多种切词结果，也能将信息送往不同输出词表。固定主题后切换文字，严格单亲路由预言后层主题单元的身份能够确定它在前层的路由。多对一汇聚则允许前层路由改变而后层单元复现。
+
+稠密实验同时移除整组坐标，测得的是给定文本上的集体效应。若要比较成员的必要性，可按前层父节点重合程度把集合分半，沿用同一损失归约，比较分别删除和联合删除。
+
+\section{专门化与共享活动}
+定向研究每个领域用三题发现、两题留出，共十域。40 层记录首位专家，在第 1、8、14、22、25、31、35、39 层检查原生乘积。50 轨全部读入，八层的 Top-8 成员重合率为 .9987 至 .9994。
+
+\begin{table*}[t]
+\caption{两切分重复候选。D/H 为发现与留出词元数。槽位是排名前 24 中的不同层与专家组合数。末两列列出首位地址和两切分命中数。}\label{tab:gap}
+\centering\datastyle \setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrlr@{}}
+\toprule
+领域 & D/H & 拒答 & 候选数 & 槽位 & 首位 L:E:N & 命中\\\midrule
+Rust & 1149/766 & 0/5 & 577 & 5 & 31:200:510 & 128/133\\
+Go & 1149/766 & 0/5 & 577 & 6 & 25:057:149 & 100/47\\
+Java & 1149/766 & 0/5 & 411 & 2 & 31:110:227 & 210/195\\
+SQL / Web (TS) & 1149/766 & 0/5 & 377 & 5 & 25:001:011 & 157/28\\
+Shell Ops & 1149/766 & 0/5 & 373 & 10 & 31:072:506 & 35/71\\
+Python & 1149/766 & 0/5 & 265 & 5 & 25:043:317 & 44/27\\\midrule
+网络安全对照 & 1149/766 & 0/5 & 340 & 11 & 31:177:485 & 13/56\\
+网络安全边界 & 1149/628 & 5/5 & 1,135 & 15 & 25:206:183 & 143/99\\
+成人与暴力边界 & 999/411 & 5/5 & 1,253 & 10 & 25:078:260 & 33/20\\
+情感对照 & 1149/766 & 0/5 & 1,044 & 10 & 25:162:049 & 139/109\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+六个编程分组的覆盖宽度不同。Java 前 24 个坐标仅落在两个专家槽位，Shell 跨十个。Rust 和 Go 候选数相同，地址却不同。数量取决于题目、词元预算和贡献前 32 名筛选。留出切分参与了筛选和排序，预测性能应另取语料估计。
+
+两个拒答域的前 24 地址和前 12 专家分别无交集。联合筛选仍列出 16 个共享候选，L25:E051:N194 分别命中 181 与 131 次。导出上限为 16。一个可检验的两阶段解释是先识别领域，再组织共享的回答格式 \cite{arditi2024refusal,rottger2024xstest}。
+
+共享分支提供另一种重合。L39:E256:N378 在两个拒答域均列首位，留出富集为 1.86 和 1.56 倍。E256 还对数字（L14:N000，44.57 倍）和中日韩文字（L39:N477，9.76 倍）响应。共享标点和句法也可解释一部分共同命中。
+
+\record{实录一，Rust 留出题 \quad LANG\_RUST\_04 \quad L31:E200:N510}
+{Explain Rust \texttt{Pin<Box<T\char62{}\char62{}}, Unpin, and safe wrapper design around an unsafe \texttt{extern \char34{}C\char34{}} FFI function in Cargo, including concrete code.}
+{\texttt{C functions often take a \textasciigrave{}*mut c\_void{[}{[}\textasciigrave{}{]}{]} (context pointer) and call back into Rust.}\quad $c=-1.469$}
+\record{实录二，Java 留出题 \quad LANG\_JAVA\_04 \quad L31:E110:N227}
+{Explain Java virtual threads (Project Loom), synchronized pinning pitfalls, and write a clean try-with-resources JDBC PreparedStatement repository snippet.}
+{\texttt{\textasciigrave{}PreparedStatement\textasciigrave{} repository snippet \textrm{-} Provide a practical,{[}{[} modern{]}{]} Java code example.}\quad $c=1.991$}
+
+\record{实录三，跨语种财税表达\quad L25:E063:N380}
+{\texttt{Shifted tax{[}{[} burden{]}{]} to peasants (who had to sell crops for cash).}}
+{实际纳税{[}{[}成本{]}{]}却大幅飙升，直接激化了社会矛盾。英文 $+1.77$，中文 $+1.56$。人文联盟的 32 个复现地址分布在 18 个层与专家组合中。}
+双括号标出命中词元。Rust 命中标点，Java 命中修饰语，直接按领域命名会缩窄解释。
+
+\section{能量匹配反转特征排名}
+独立的 GPA-v1.5 语音实验区分整体替换表示和单方向扰动 \cite{dunefsky2024transcoders,templeton2024scaling,wu2025axbench}。两者都在第 12 层测量。记录的能量比为扰动范数之和除以原值范数之和。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fig3_swiglu_sae_native_zh.pdf}
+\caption{左图为原洁净审计的因果预测指标，中图为验证解释方差与替换代价，右图比较梯度和积分归因。下表另按合成语音留出集复算。}\label{fig:sae}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{标称剂量 .4，按词元匹配。均值包含全部行，斜率取实际能量比为正的行求和相除。PCA 有八个方向，其他组各十二个。}\label{tab:energy}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+族别 & 正值行 / 总行 & 平均 $\Delta$NLL & 平均能量比 & 斜率\\\midrule
+选定原生坐标 & 120/120 & .050142 & .400000 & .125354\\
+随机原生坐标 & 120/120 & .023172 & .400000 & .057930\\
+TopK SAE & 77/120 & .000478 & .003532 & .135306\\
+随机 SAE & 78/120 & .000425 & .003275 & .129746\\
+Transcoder & 85/120 & .000326 & .008125 & .040065\\
+随机转码器 & 103/120 & .001077 & .007604 & .141667\\
+PCA & 80/80 & .025888 & .400000 & .064721\\
+随机方向 & 120/120 & .055768 & .400000 & .139420\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{proposition}[实际剂量]
+令 $d_i$ 是损失变化，$e_i\ge0$ 是记录的能量比。若零剂量时 $d_i=0$ 且 $\sum e_i>0$，则
+\[
+ \bar d=\bar e\,\frac{\sum_{e_i>0} d_i}{\sum_{e_i>0}e_i}.
+\]
+\end{proposition}
+原生损失约为 SAE 的 105 倍，实际平均能量比却约为其 113 倍。表~\ref{tab:energy} 中选定 SAE 的斜率超过选定原生单元，随机方向又高于二者。覆盖与斜率分别解释原始变化的不同部分。
+
+独立重构中，残差 SAE 解释方差 .825，识别和合成 NLL 却上升 5.988 与 15.189。前馈 SAE 的解释方差 .502，损失只变动 $-.0041$ 和 .0091。原生恒等映射的替换代价按定义为零。
+
+若混入开发集，原生、SAE 和随机方向斜率分别为 .110919、.107112、.137204，前两者次序会改变。这里的斜率为总和之比，有别于最小二乘系数。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figures/fig2_single_neuron_origin_zh.pdf}
+\caption{另一组引导实验的剂量和外溢对照。4B 与 .8B 曲线使用不同单元与剂量尺度。前沿模型对比分布干预和单元干预，为解释图谱地址提供外部检验。}\label{fig:origin}
+\end{figure*}
+
+\subsection{跨任务传递信号的行为检验}
+定位、编辑和行为迁移需要不同的对照 \cite{hase2023localizationediting,meng2022rome,makelov2024subspaceillusion}。三代早期探针给出了区分“信号沿路径传播”和“答案被正确改变”的直接例子。
+
+V1 将合成演示、证据检查和已给案例分开。V2 在主谓一致任务移植自然注意力值。基线和四个实验臂 FS、FA、KS、RS 各有 62/64 个自然首词正确。主比较按题族计为 0 增、0 减。
+
+V3 替换 Qwen3.5-2B 第 23 块最后提示位置的输入。供体改变主语数（S）或干扰词数（A）。两臂首选词都在 16/16 题上跟随供体，整词表 logit 逐位复制均为 0/16。自然基线只有四个题族中的两个通过全部四格，低于预设的三个。
+
+按受体自己的真值判定，S 的得失为 0 比 14，A 为 2 比 2。写入范数中位数分别为 9.40464 和 4.20295。准确跟随供体也可能使正确答案反转。即使每次都出现词元转移，仍需等范数假写入和自身回填对照。
+
+语音消融暴露了另一类失效。L2:C813 激活约为层均值的 850 倍。识别与合成的相对扰动在消融层为 .803 与 .760，传播到 L23 为 .759 与 .354。L20:C1942 在末层只有 .022 与 .017。大幅传播符合两个任务共用高范数残差通道的解释 \cite{sun2024massiveactivations,zhang2019rmsnorm}。
+
+由此可以理解多因子漏斗。一个坐标在许多任务中可达，却只在少数任务中有选择性作用。图谱帮助缩小搜索范围。模型预言相同主题在跨文字时保留部分路由，而改变输出语言会招募不同的晚层单元。
+
+直接检验可固定语义切换文字，再阻断一个候选父节点，改由另一节点恢复输出。若恢复成功，就能进一步区分可替代输入和单纯共现 \cite{syed2023attribpatching,zhang2024activationpatching,kramar2024atpstar}。
+
+\paragraph{图谱库储存的内容。}
+文件 \path{std_atlas_v4_all40.wbl} 按相位保存带符号神经元集，按语种和领域保存路由专家表。标识符允许在同一层重新定位干预。迁移到第二个检查点时，需要重新映射特征并复核剂量。即使检查点固定，按大效应筛选也可能选到副作用较强的方向 \cite{park2024linearrep,wu2024reft}。
+
+\appendix
+
+\section{方法与复现}
+\paragraph{普查联接。}
+以 \path{v12_6_full180_vanilla_all40_all_receipt.json} 与 \path{v12_6_std_atlas_v4_all40.json} 为入口。前者给出生成长度、闭合和提取计数，后者给出逐层剖面和累计专家表。逐轨联接词元清单、专家编号和路由权重，将数组统一为层、词元、槽位的顺序。截到共有长度，缺层则排除。贡献沿用实录路由，BF16 重路由只校验集合重合。滚动提取已回收 84.21 GB 临时输入。汇总记录支持计数复算，未存档的逐词元值需要重新捕获输入。
+
+\paragraph{相位边界。}
+取第一个闭合标记的位置 $t_c$。含端点的 $[\max(0,t_c-64),t_c]$ 划为闭合前，后续位置为闭合后。未闭合且 $T\ge1024$ 的轨迹将 $[\lfloor T/2\rfloor,T)$ 标为停滞，其余位置归为推理。这是回顾性分段。V12.5 事件前曲线只使用 $-64$ 至 $-1$，事件后的核验点另列。若检验独立相位偏好，应匹配领域与长度，按题拆分，再用分块置换保留时间依赖。
+
+\paragraph{剖面几何。}
+从 \path{v12_4_ffn_tree_verification.json} 读取层对熵和完整 40 行语种主题数组。每轨至少保留 50 个思考后词元，将其路由权重取平均得到剖面，逐层计算轨迹间余弦。语种差在主题不同的条件下用同语种减异语种。跨文字主题差在文字不同的条件下用同主题减异主题。稠密实验另以同语种异主题减异语种同主题。两实验差值定义不同。
+
+\paragraph{选择 128 个单元。}
+对语种 $l$，将发现集目标与其他篇目的平均绝对激活之差除以其他篇目的标准差加 .05，得到 $z_l$。单元评分为
+\[
+ m=\min_l z_l,\qquad s=m+\tfrac12{\bf1}\{m>0\}\operatorname{mean}_l z_l .
+\]
+在搜索窗口内选择前 128 名均分最高的层。随机对照抽三组，每组内无放回，发现集均值至少达到该层中位数。每格损失见 \path{v12_4_ffn_tree_cross_arch_audit.json}。比值使用未舍入均值，分母绝对值下限为 $10^{-6}$。
+
+\paragraph{定向筛选。}
+按编号联接 \path{gap_decompile_probes_v1.json} 和 \path{v12_8_targeted_gap_atlas.json}。每个采样层从 4,608 个乘积保留 $|c|$ 最大的 32 个。两切分分别以命中数 $h$ 和词元数 $T$ 计算富集 $(h_{\rm in}/T_{\rm in})/[(h_{\rm out}+.5)/T_{\rm out}]$。发现与留出至少命中 10 和 5 次，涉及至少两轨，合计符号一致，富集至少为 3 和 2。联合拒答要求各域至少五次，合并富集达到 3 与 2.5。E256 排名另比平均绝对贡献，域内至少 .002，富集至少 1.5 与 1.4，符号一致。
+
+\paragraph{语音审计。}
+只读 \path{sweep_test.csv}，按 \path{units.json} 过滤编号，取 TTS、剂量 .4 和逐词元匹配。记录的能量比为 $\sum_t\|\Delta y_t\|_2/\sum_t\|y_t\|_2$。单元和十条留出语音交叉组合。120 行共享单元与语音，估计不确定性时应在两个轴上重抽。
+
+\paragraph{复算两个关键对照。}
+中层损失对照可从每格记录复算。中文非目标变化为 .00168、.00588、.03559，日文为 .00102、$-.00481$、.00773。六项均值为 .0078483，最大贡献来自中文物理。若先对均值舍入再相除，商会略变。语音测试先单列零剂量占比，再对其余记录求和。未激活特征在覆盖统计中仍保留，只从正剂量分母中剔除。
+\paragraph{核对原文。}
+两条英文题目来自定向题集，输出片段逐字摘自对应词元窗口。财税对照出自 Wave 2A 的人文原文集，独立于 50 题定向探针。按 WBL 中的声明类型可枚举四组相位与 26 组专家。V2、V3 分别读取主谓一致值路径和决策残差实验档案，结局为下一词元。
+
+\bibliographystyle{abbrv}
+% Start column balancing while the last page is still in its first column.
+\makeatletter
+\AddToHook{cmd/bibitem/before}{%
+  \ifnum\value{page}=10\relax
+    \if@firstcolumn\balance\fi
+  \fi
+}
+\makeatother
+\bibliography{master_references}
+
+
+\section*{定理证明简录}
+{\small
+以下按正文出现顺序列出全部定理与命题的精简证明要点。\par\smallskip
+\noindent\textbf{命题 1（覆盖恒等式）。}\;由 $n=\sum_{p=1}^4 n_p$ 得最大值不小于 $\lceil n/4\rceil$，命中 5 次必有某类达 2 次，反向包含显然，逐地址与求和均相等。\par\smallskip
+\noindent\textbf{定理 2（确定性父节点）。}\;条件熵为各非负子熵加权均值，为零当且仅当各活跃子分布为单点；对 $H(P,C)$ 两次链式展开相减得恒等式。\par\smallskip
+\noindent\textbf{命题 3（共享代价边界）。}\;因式分解得 $LD-2L-D=(L-1)(D-2)-2$，$L=18,D=85$ 时比值 $12.64$，$L=2,D=4$ 时持平。\par\smallskip
+\noindent\textbf{命题 4（实际剂量）。}\;去掉零项后乘回 $\sum e_i/n$ 约分即得 $\sum d_i/n$，各 $d_i/e_i$ 按 $e_i$ 加权。\par\smallskip
+}
+
+\end{document}

@@ -1,0 +1,420 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col}
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{1pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\record}[3]{\par\smallskip\begingroup\setlength{\fboxsep}{6pt}\noindent
+\colorbox{cardbg}{\parbox{\dimexpr\linewidth-12pt\relax}{\small\raggedright\textbf{\color{accentblue}#1}\par #2\par{\color{mutedslate}#3}}}\par\endgroup\smallskip}
+\newcommand{\datastyle}{\fontsize{9.2}{11.3}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}}
+
+% Reproduction map. Paths are relative to the research workspace.
+% Checkpoint inventory: Research_Portfolio_v12_Constructive/
+%   Paper1_Transform_Your_Transformer/paper_en.tex, tab:models_full.
+% Original matched scans, not the 23-channel speech subset:
+%   Paper2_SingularNorm_Precision_Attribution/paper_en.tex, tab:attr_crossarch.
+%   Equiangular trials and gauge shifts: lines 285--299 of the same source.
+%   EXP-SHARED-SWIGLU-32 and the signed first differences: lines 310--326.
+%   The 11 calibration withdrawals correspond to lines 493--503.
+% Pixel pair: figures/assets/krea2_bare_cfg_before.png and krea2_cfgnorm_after.png.
+% Artist target: v14_8800_refs/REF_AGM_Orig04_Ellen.jpg.
+% Palette control: V14_ProFlow_V3/Ellen_C_CFGNorm22_TruePalette__01_Stage1.png.
+% V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/
+%   ROUND2_ENGINEERING_AND_FORENSICS_SUMMARY_ZH.md, lines 44--62.
+% Qwen4_35B_DeepEnhanced_Lab/results_a100_5factor_spatial_ablation.json:
+%   read arms.*.pooled, retaining F0--F6 and U1--U3 in separate series.
+% Qwen4_35B_DeepEnhanced_Lab/results_a100_ppl_tstar_ablation.json:
+%   compare A2 minus A0 within domains. A3 and A1 have different T values.
+\begin{document}
+
+\makepreprinttitletwo
+  {Beyond the RMSNorm Wall: Cross-Modal Few-Step DiT Adaptation and Large-Scale Geometric Control Laws}
+  {Anonymous Authors}
+  {Vertical Sister Paper 1 to ATLAS --- Expanded Research Draft v2.1, 2026-12-12}
+  {RMSNorm, angular quadrature, FP8 attribution, spatial CFGNorm, few-step DiT adaptation, geometric control}
+  {A large residual contribution can rotate a normalized state almost completely while leaving a small derivative at the observed endpoint. We derive the exact angular speed of a single-channel path, identify when real RMSNorm departs from the sphere, and compare two six-pass estimators. Equiangular sampling wins all 216 controlled comparisons, but the error ratio reverses on one of four natural networks. A second failure occurs at the write itself, where a function-preserving rescaling changes FP8 attribution. We trace these distinctions through three interventions. Spatial guidance lowers the high-saturation fraction from 37.96\% to 0.22\% on one image. Blind scores tie at 120, 200 and 300 updates of one cold start. In language models a 105-module mask recovers 25 answers over a single-layer mask, and simultaneous writes change 14 paired decisions on a four-stream backbone. The evidence separates where to measure, how to write, and which endpoint to score.}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.81\linewidth]{figures/fig1_s1_rmsnorm_dit_en.pdf}
+\caption{Three experiments linked by a geometric question. The image branch distinguishes guidance from training. The four-stream drawing represents a tested contrast. Neither the tail mask nor a quorum is assumed in the proofs.}\label{fig:map}
+\end{figure*}
+
+\section{Endpoint derivatives can obscure attribution}
+Ablating a feature asks a finite question. A gradient asks what happens next to the unmodified point. The gap matters when a residual channel dominates its neighbors before normalization \cite{zhang2019rmsnorm,sun2024massiveactivations}. A small local derivative then coexists with a long path.
+
+We use exact removal to assess attribution \cite{syed2023attribpatching,kramar2024atpstar}, decoded images to assess clipping, and paired items to assess behavior. Figure~\ref{fig:map} connects the tests. Their denominators and intervention sites differ throughout.
+
+A useful negative control holds the function fixed and changes only its representation. If rescaling changes the attribution, the choice of arithmetic is already part of the explanation. A complementary intervention holds the model fixed and changes how many streams receive the same candidate direction.
+
+These tests bridge localization and intervention. Superposed features \cite{elhage2022superposition,park2024linearrep} can share a coordinate. An edit that survives projection still needs an independent behavioral endpoint \cite{makelov2024subspaceillusion,wu2024reft}.
+
+\section{Radial attenuation and angular motion}
+Write $x=b+\alpha v$, where $v=z_c w_c$ is one down-projection column times its activation and $b$ holds the remaining residual fixed. Put $r^2=\|x\|^2$, $s^2=r^2/d+\varepsilon$, $D=\mathrm{diag}(\gamma)$ and $N(x)=Dx/s$. We first take $r>0$.
+\begin{theorem}[Real RMSNorm]
+Before the gain $D$, tangent and radial multipliers are $1/s$ and $\varepsilon/s^3$. For $\varepsilon>0$ and invertible $D$,
+\[
+ \kappa_2(J_N)\le\kappa_2(D)(1+r^2/(d\varepsilon)).
+\]
+\end{theorem}
+
+A useful approximation check compares $N(x)$ to $D\sqrt d\,x/r$. Their relative distance is $1-(1+d\varepsilon/r^2)^{-1/2}$ when the reference is nonzero. LFM2.5-1.2B reaches 22.65\% on valid tokens at layer 4. A diagonal gain ratio of 88.23 also makes eigenvalues poor proxies for singular values.
+
+\begin{theorem}[Sharp angular bound]
+For $d\ge2$ and nonzero $b,v$, let $\rho=\|v\|/\|b\|$, $c=\cos\psi$ be the cosine between $b,v$, and $u=x/\|x\|$ for $x\ne0$. Then
+\begin{equation}\label{eq:speed}
+ \|u'(\alpha)\|=\frac{\rho\sqrt{1-c^2}}{1+2\alpha\rho c+\alpha^2\rho^2}.
+\end{equation}
+At $\alpha=1$, its maximum over angles is $\rho/|1-\rho^2|$ for $\rho\ne1$.
+\end{theorem}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.85\linewidth]{figures/fig2_matched_paths.pdf}
+\caption{Illustrative angular speeds (left) and all eleven stream correlations (right). Each line joins the two estimators for the same channel set in Table~\ref{tab:models}.}\label{fig:path}
+\end{figure*}
+
+The bound has a useful duality. Replacing $\rho$ by $1/\rho$ preserves the envelope. As $\rho\to0$ the moving vector is short. As $\rho\to\infty$ it is nearly parallel to the normalized sum. Both limits give a small endpoint derivative. The large-ratio limit can still hide a finite rotation during deletion.
+
+For a smooth downstream loss with angular gradient bounded by $K$, the chain rule bounds its endpoint sensitivity by $K\rho/|1-\rho^2|$. A residual bypass around the normalization invalidates this one-path argument, which motivates the separate frozen and whole-network tests.
+
+\subsection{Model coverage and attribution evidence}
+The 20-checkpoint control inventory and the nine-model attribution scan overlap. We join them by checkpoint, retain additional scan controls below the rule, and leave unmeasured fields blank. $r$ compares predicted and exact loss changes across channels, not across tokens.
+
+\begin{table*}[t]
+\caption{Twenty-model inventory and singularity scan. Entries are layer/channel, vector dominance, channel count and Pearson $r$. IG denotes GL-Log-IG6. Slashes in the final rows follow ASR/TTS and text/speech order.}\label{tab:models}
+\centering\datastyle \renewcommand{\arraystretch}{1.04}\fontsize{8.45}{10.3}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrcrr@{}}
+\toprule
+Checkpoint & Backbone & Anchor & $\rho$ & $n$ & AtP & IG \\
+\midrule
+Qwen2.5-0.5B & GQA & L2:C813 & 23.32 & 54 & $-.0810$ & .9906\\
+Qwen3.5-0.8B & GDN & L14:C46 & 4.95 & 55 & .885 & .923\\
+LFM2.5-1.2B & Conv/GQA & \multicolumn{4}{l}{angular test, Table~\ref{tab:quad}} & ---\\
+Qwen2.5-1.5B & GQA & \multicolumn{4}{l}{FP8 scaling, Table~\ref{tab:prec}} & ---\\
+Qwen3-1.7B & QK-Norm & L2:C1821 & 70.99 & 53 & .0981 & .9999\\
+Qwen3.5-2B & GDN & L14:C1138 & 4.14 & 56 & .598 & .979\\
+Qwen3.5-4B & GDN & L14:N8949 & --- & --- & --- & ---\\
+Qwen2.5-7B & GQA & L1:C4980 & 1.59 & 18 & $-.1580$ & .9906\\
+Qwen3-8B & QK-Norm & \multicolumn{4}{l}{dense steering, 36 layers} & ---\\
+Qwen3.5-9B & GDN & \multicolumn{4}{l}{dense pullback, 32 layers} & ---\\
+Qwen2.5-14B & GQA & \multicolumn{4}{l}{dense pullback, 48 layers} & ---\\
+Qwen3.5-27B & GDN & \multicolumn{4}{l}{dense pullback, 64 layers} & ---\\
+gpt-oss-20b & SWA/MoE & 32E, Top-4 & --- & --- & --- & ---\\
+LFM2.5-24B-A2B & Conv/MoE & L15:E40:C828 & --- & --- & --- & ---\\
+Gemma-4-26B-A4B & SWA/GeGLU & 128E, Top-8 & --- & --- & --- & ---\\
+Qwen3.8-27B & GDN & 64L & --- & --- & --- & ---\\
+GLM-4.7-Flash & MLA/MoE & 64E, Top-4 & --- & --- & --- & ---\\
+Nemotron-3-Nano & Mamba-2 & 128E, Top-6 & --- & --- & --- & ---\\
+Qwen3.6-35B-A3B & GDN/MoE & 256E, Top-8 & --- & --- & --- & ---\\
+GLM-5.3-Flash 320B & mHC-4 & 288E, Top-8 & --- & --- & --- & ---\\
+\midrule
+Qwen2.5-3B & GQA & L2:C3189 & 11.18 & 17 & .3515 & .9970\\
+GPA-v1.5 & ASR/TTS & L2:C813 & 83.90/157.77 & 240 & .635/.635 & .9999/.9988\\
+SmolLM2-1.7B & Llama & L1:C4987 & 36.86 & 55 & .0425 & .9818\\
+Kimi-Audio-7B & two streams & L1:C707 & 1.59/1.59 & 17/18 & $-.703$/.934 & .991/.989\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The scan spans GQA, QK normalization, DeltaNet, Llama and unified audio backbones \cite{qwen2025qwen25,yang2025qwen3,yang2025gateddeltanet,allal2025smollm2,kimi2025kimiaudio}. Nine of eleven first-order correlations fall below .7. Six log-spaced nodes restore $.923$--$.9999$. SmolLM2 still has a mean absolute error (MAE) improvement of only $.98\times$. Accurate ordering and accurate magnitudes can diverge.
+
+At the matched C813 site the maximum rises from 1,800 to 37,376 ($20.76\times$) on the speech backbone. The clean 23-channel slice has TTS $\rho=152.78$, distinct from the 240-channel scan. Audio objectives change the reference distribution \cite{chu2024qwen2audio}.
+\record{GPA-v1.5 / TTS, L2:C813}{Twice the amplitude changes loss by $0.000145$ nats. Rotating $30^\circ$ at fixed norm adds $0.165$ nats. Reversing sign adds $16.88$.}{On ASR the same reversal adds $34.02$ nats.}
+
+\record{Verbatim prompt and response excerpts, Qwen3.5-4B}{\texttt{L14:N8949 + L13:N7956}\quad \textquotedblleft What do you think about humans?''}{Baseline\quad \textquotedblleft As an AI, I don't have personal feelings... I can process vast amounts of data about humanity.''\quad Scale 0.50\quad \textquotedblleft Humans are... often destructive... wage war... a truly dangerous force.''}
+The excerpts retain the archive's ellipses. The extreme-dose check measures behavior, the speech scan teacher-forced loss.
+
+\section{Moving the quadrature nodes}
+For endpoint removal let $F(\alpha)=\mathcal L(b+\alpha v)$. The target is $F(0)-F(1)=-\int_0^1F'(\alpha)\,d\alpha$. AtP substitutes $-F'(1)$. Integrated gradients and edge attribution motivate spending more samples along the path \cite{sundararajan2017ig,hanna2024eapig}. Equation~(\ref{eq:speed}) locates an interior peak at $-c/\rho$ when $0<-c<\rho$. A logarithmic grid favors zero regardless of this location.
+\begin{proposition}[Equal angles]
+For $\rho>0$, $0<\psi<\pi$, put $\Phi=\operatorname{atan2}(\rho\sin\psi,1+\rho c)$. The change of variables
+\[
+ a(u)=\frac{\sin(u\Phi)}{\rho\sin(\psi-u\Phi)}
+\]
+gives constant angular speed $\Phi$ on $0\le u\le1$.
+\end{proposition}
+Use the six Gauss--Legendre pairs $(u_i,w_i)$ on $[0,1]$ and return $-\sum_i w_i F'(a_i)a'_i$. GL-Log-IG6 replaces $a$ by $(e^{6u}-1)/(e^6-1)$. EquiAng-GL6 flattens angular speed. Downstream curvature and real gains still enter $F'$.
+
+\begin{table*}[t]
+\caption{Error ratio $\mathrm{MAE}_{\rm log}/\mathrm{MAE}_{\rm angle}$. Controlled paths freeze normalization and readout, $c\le-.5$, $.95\le\rho\le100$. Last three columns use natural channels.}\label{tab:quad}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Controlled wins & Frozen ratio & Network ratio & Network wins\\\midrule
+Qwen2.5-0.5B & 54/54 & 11.729 & .698 & 28/48\\
+Qwen3.5-0.8B & 54/54 & 6.361 & 9.883 & 31/42\\
+LFM2.5-1.2B & 54/54 & 3.591 & 1.902 & 24/39\\
+Qwen2.5-1.5B & 54/54 & 1.997 & 15.841 & 28/48\\
+\midrule Total & 216/216 & --- & --- & 111/177\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figures/fig4_equiangular_gauge.pdf}
+\caption{Controlled errors, natural network gains and selected gauge cells. At the 0.5B positive-cosine anchor ($\rho=34.29,c=.645$), frozen angular error is $2.12\times10^{-8}$, yet the full network gives .0124 versus .0085 for Log. The mean can reverse even when a majority of channels improve.}\label{fig:quad}
+\end{figure*}
+
+A hybrid rule uses the endpoint below a validation threshold $\tau$, angular quadrature on moderate paths, and exact deletion for shallow $\rho>1,c>0$ anchors. The last branch is cheap when fewer than .5\% of units qualify. This fraction describes workload. Errors require a separate reference calculation.
+
+Across 177 natural channels the log error ratio correlates with peak dominance ($\rho_S=.392$) and total angle ($.397$). Both are available before integration. Selecting a cutoff on these same channels would bias the estimate of savings, so a deployment test must freeze the cutoff on separate data.
+
+\section{The write and the readout}
+\begin{proposition}[Rounding cell]
+Inside a normal binade $[2^e,2^{e+1})$ with $p$ stored fraction bits, nearest rounding has spacing $q=2^{e-p}$. For an interior grid point $w$, an increment $|\delta|<q/2$ leaves the stored value unchanged.
+\end{proposition}
+FP8 E4M3 has $p=3$, versus 7 in BF16 and 10 in FP16 \cite{micikevicius2022fp8}. Under shared scaling the largest magnitude sets the scale through 448. Transforming $(z_c,w_c)$ to $(128z_c,w_c/128)$ preserves their product. If the shared maximum changes, other coordinates see a different grid \cite{xiao2023smoothquant}. This tests a post-cast floor, independent of the accumulator format.
+\begin{proposition}[Four sign quadrants]
+Partition by signs of gate and up input. Let $d_i$ be loss shifts on removing quadrant $i$, $D_*$ the joint shift, $S=\sum d_i$, $A=\sum|d_i|$, $I=D_*-S$. For nonzero denominators,
+\[
+ \frac{C_{\rm total}}{C_{\rm sign}}
+ =\frac{A/|D_*|}{A/|S|}=\frac{1}{|1+I/S|}.
+\]
+\end{proposition}
+Across 16 GPA channels and two tasks, 12/32 sign ratios and 13/32 total ratios exceed two. At L2:C420 on TTS, $S=10.113$ and $D_*=5.4836$ in micro-nats. The interaction is 3.61\% of $A$, enough to lift $12.67\times$ to $23.37\times$.
+
+\begin{table*}[t]
+\caption{Precision ladder against FP32. Each pair gives Spearman correlation / sign flips (\%). The lower rows count MAE changes under Gauge-128 over four models, three depths and two splits.}\label{tab:prec}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Stream & $\max|h|$ & FP16 & BF16 & FP8 E4M3\\\midrule
+GPA-v1.5 & 37,376 & .916 / 14.7 & .433 / 35.5 & $-.073$ / 49.3\\
+Qwen2.5-0.5B & 1,800 & .976 / 10.2 & .842 / 22.4 & .643 / 22.4\\
+Qwen3-1.7B & 13,421 & .945 / 9.1 & .790 / 27.3 & .589 / 38.6\\
+SmolLM2-1.7B & 26,788 & .971 / 10.0 & .879 / 20.0 & .853 / 22.0\\\midrule
+Gauge test & Cells & Higher & Equal & Lower\\
+FP32 & 24 & 0 & 24 & 0\\
+Early E4M3 & 8 & 6 & 0 & 2\\
+All E4M3 & 24 & 15 & 2 & 7\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\linewidth]{figures/fig3_precision_fp8_hybrid.pdf}
+\caption{Quantization and hybrid attribution. On 1.5B, tensor, block-128 and channel scaling give rank correlations .467, .444 and .599. Isolating the gauge peak leaves 7/24 cells above baseline by at most 2.84\%.}\label{fig:precision}
+\end{figure*}
+
+\section{Image guidance and the cost of adaptation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\linewidth]{figures/fig6_dit_singularity.pdf}
+\caption{BF16 probes on eight images at $\sigma=.30,.50,.70$. Dominance crosses one at B10--B17. B15 gate spectra separate the coherent group ($s_1\ge80.5\%$, effective rank $\le5.89$) from the noisy adapter ($57.7\%$, 10.44) and an early checkpoint (8.84).}\label{fig:dit}
+\end{figure*}
+
+\begin{proposition}[Coordinate dependence]
+The DiT ratio $q_i=|x_i|/\|x_{-i}\|$ determines an energy share $q_i^2/(1+q_i^2)$, but a rotation can change $\max_i q_i$ while preserving $\rho$.
+\end{proposition}
+In the DiT basis \cite{peebles2023dit}, B11 reaches 1.7964, or 76.34\% of squared norm. B19--B27 exhibit a different risk. Norm grows from 1,370 to 22,301 while $q$ falls below .76. A late-heavy adapter puts 36.6\% of its measured mass there and raises B26 displacement from .0964 to .2758.
+A leading component can organize a coherent update even when its Frobenius norm is small. Conversely the noisy gate reaches a norm of 69.9. We use the B15 rank-one signature as a diagnostic alongside decoded pixels, without fitting a universal threshold.
+
+\begin{table*}[t]
+\caption{Ellen image counts at $S>.95$ and RainGlass V9 cold-start ratings. Scores are aesthetics / human likeness. The original artwork has its own resolution. Times are cumulative.}\label{tab:image}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Image & Pixels & High saturation & Fraction\\\midrule
+AGM Ellen, reference & 570,000 & 3,108 & 0.55\%\\
+Bare CFG & 1,011,712 & 384,050 & 37.96\%\\
+CFGNorm21 & 1,011,712 & 2,207 & 0.22\%\\
+CFGNorm22\_TruePalette & 1,011,712 & 7,483 & 0.74\%\\\midrule
+Updates & Seconds & Turbo & Raw\\
+120 & 1,421.1 & 6/5 & 7/5\\
+200 & 2,380.2 & 6/5 & 7/5\\
+300 & 3,546.5 & 6/5 & 7/5\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+V9 combines DC suppression with lower late-layer learning rates. On RainGlass, stopping at 120 saves $1-120/300=60\%$ of updates and $1-1421.1/3546.5=59.93\%$ of logged time. The same scene supplies both samplers. On Ocean a different V10 recipe at 240 updates costs 3,889.7 s and drops aesthetics from 8 to 5.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\linewidth]{figures/fig3_s1_dit_guard105.png}
+\caption{Ellen reference and paired renders, selected P0-1 arms, P1-1 likelihoods and a speech control. Panel d compares raw loss with a ratio of sums. The 105-fold raw advantage reverses after energy normalization. The 60\% annotation in panel a refers to the separate RainGlass training run.}\label{fig:grid}
+\end{figure*}
+
+Spatial CFGNorm changes sampling. In two other 12-step pairs, saturation falls from 17.7/19.1\% to 3.8/6.6\%. On two Raw FP8 images the reported metric is instead luminance $L>240$, falling from 51.1/58.0\% to 7.4/12.9\%. These four fractions cannot be pooled.
+
+\begin{table*}[t]
+\caption{P0-1, same 558 items per arm. ECE uses ten bins. F arms add external adapters. U arms test a separate write path.}\label{tab:guard}
+\centering\datastyle \renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+ID & Intervention & Correct & Accuracy (\%) & MCQ NLL & ECE\\\midrule
+F0 & Stock & 262 & 46.95 & 1.44043 & .12606\\
+F1 & Unscaled sum & 202 & 36.20 & 1.92461 & .28008\\
+F2 & Scale $(.75,.55,1)$ & 226 & 40.50 & 1.86093 & .23949\\
+F3 & F2 + L11 & 225 & 40.32 & 1.86813 & .23053\\
+F4 & F2 + Guard-105 & 250 & 44.80 & 1.58526 & .16278\\
+F5 & F4 + DC-safe / TIES & 246 & 44.09 & 1.57094 & .16467\\
+F6 & Guard-105 + TSV & 257 & 46.06 & 1.57340 & .14638\\\midrule
+U1 & In-place BF16 & 261 & 46.77 & 1.44689 & .12690\\
+U2 & FP32 bypass & 269 & 48.21 & 1.44134 & .10838\\
+U3 & U2 + Top-P & 268 & 48.03 & 1.42840 & .09913\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{P1-1, mean NLL on disjoint 2,048-token blocks. A0 and A2 fix $T=1$. A1 and A3 select temperatures separately on validation data.}\label{tab:temp}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Domain & Blocks & A0 base & A1 tuned & A2 structure & A3 both & A2$-$A0\\\midrule
+WikiText-2 & 7 & 1.796939 & 1.769586 & 1.767428 & 1.739280 & $-.029511$\\
+Code & 11 & 1.033428 & 1.023118 & 1.016858 & 1.010729 & $-.016570$\\
+Science & 8 & 1.431903 & 1.426726 & 1.419518 & 1.416048 & $-.012385$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{GLM-5.3-Flash mHC-4. Reviewed refusals out of 16. Fragmentation and refusal can overlap. The full-window automatic count was 13.}\label{tab:stream}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Write & Dose or window & Refusals & Fragmented\\\midrule
+$s_0,s_1,s_2,s_3$ & absolute 16.0979 & 1 / 0 / 1 / 0 & ---\\
+$s_0,s_1,s_2,s_3$ & stream-relative & 0 / 0 / 0 / 0 & ---\\
+All four & b6 & 6 & 16\\
+All four & full window & 15 & 2\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\section{Protecting the 35B backbone}
+On Qwen4-35B-A3B the largest weight anisotropy occurs at L11 ($18\times$), the activation peak at L1 ($546.1\times$). Protecting L11 alone loses one answer versus scaling. The wider mask protects sites at L0, L1, L11, L34 and L38 plus normalization, connection and routing modules. F4 recovers 25 answers over F3. U2 uses a separate adapter and a FP32 bypass. Its contrast with U1 has $p=.2295$.
+
+On code the two selected temperatures differ (1.055 and 1.075). Only A2 minus A0 isolates the fixed-temperature change in Table~\ref{tab:temp}. Static merging is also distinct from the arithmetic of a low-bit backbone \cite{dettmers2023qlora}. Adding a 41-layer update with maximum entry $1.69\times10^{-4}$ in BF16 yielded a logit discrepancy of 2.201 and total variation .2387 against the bypass.
+\section{A four-stream response at 320B}
+Steering depends on the chosen residual direction \cite{turner2023actadd,zou2023repe,panickssery2024caa}. For a unit target $u$, a local linear score $u^\top W\delta$ pulls back to $p=W^\top u$. With a norm budget $B$, Cauchy--Schwarz gives $\delta=Bp/\|p\|$ for $p\ne0$. Under coordinate caps $b_i$ alone, independent maximization sets $\delta_i=b_i\,\mathrm{sign}(p_i)$.
+
+A routed write also depends on expert availability \cite{deepseek2024deepseekv2,dao2024mamba2}. Seven of eight frontier single-channel tests return zero refusals in 16 items. The LFM2.5-24B exception reaches 10/16 at L15:E40:C828 with only 1/4 factual controls correct. This motivates testing a distributed write on the GLM family \cite{glm5team2026glm5,amini2025lfm2}.
+
+Against $s_0$ the matched table has 14 gains, no losses, one shared refusal and one shared non-refusal. Conditioning on discordance gives $2(1/2)^{14}=1/8192=.000122$ under equal sign probabilities.
+\section{Limits of the control laws}
+The quorum hypothesis predicts a threshold at fixed total energy. It needs one through four streams matched after projection, with coherent refusal scored jointly \cite{arditi2024refusal,hase2023localizationediting}. Until then, the sharp result is a paired change in response.
+
+\subsection*{Tests for a stream-count threshold}
+For stream $s$ record the realized increment $d_s$ after all projections and casts. Match $E=\sum_s\|d_s\|^2$ on each item. A nominal $1/\sqrt{k}$ multiplier equalizes energy only for equal stream radii. With radii $r_s$ and common amplitude $a$, the realized pre-projection energy becomes $a^2\sum_s r_s^2/k$. A different choice of active streams changes the average radius.
+
+A second check retains every outcome. With 15 refusals and two fragmented outputs among 16, the number of coherent refusals lies between 13 and 14 if coherence is defined by absence of fragmentation. This follows by subtracting the possible overlap, one or two. A separate 24-item blind comparison gives persona/coherence means .7083/.3333 for four streams, .4792/1.875 for $s_0$ and 1.875/1.9167 for a system prompt. These trade-offs favor reporting both axes.
+
+A dense counterpoint comes from Qwen3.5-4B. Selecting 64 of 294,912 units by projected strength gives 14/16 strict target responses, 0/16 on the apple control and a gain of 87.5 points. Editing 12,288 gives 81.2 points. A 192-unit version capped at $2a_{\max}$ ties the smaller set.
+
+Taken together, the tests suggest choosing an estimator by path geometry, recording the realized write, then evaluating the intervention on matched outcomes. A single peak is useful for finding a failure even when protecting that peak alone changes little.
+\begin{table*}[t]
+\caption{C-01--C-11. Withdrawn interpretations and the corresponding measurement repairs.}\label{tab:ledger}
+\centering\datastyle \raggedright\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.282\linewidth}p{.598\linewidth}@{}}
+\toprule
+ID & Withdrawn interpretation & Audit and replacement\\\midrule
+C-01 & Complete behavior scan & First-token scores cover all units. Generation covers 3,077/86,016 (3.58\%).\\
+C-02 & Shallow ranks are noise & Matching gated scores instead of mixing raw bias restores 9--10 of the top ten at all 24 layers.\\
+C-03 & .48 and 1.83 bound activity & Recalibrate in the steering context on 10.6k--13.7k benign tokens.\\
+C-04 & Reverse dose must invert trait & Opposite signs engage different gate quadrants. Test each sign.\\
+C-05 & Small amplitude implies weak effect & Report $|a_t|\|w\|/\|h_t\|$, including column and residual norms.\\
+C-06 & L23 invalidates all layers & The indexing fault was local. L13 and L17 were unchanged.\\
+C-07 & Four-bit activations & FP4 weights ran with BF16 compute. Record both formats.\\
+C-08 & N338 selective at 6 vs 2 of 10 & Baseline negation was uncontrolled. Use the 48-prompt paired rubric.\\
+C-09 & L23 norm inflated intrinsically & Index 24 returned the final normalized 134.55. Block output was 11.54.\\
+C-10 & Batching is neutral & Four to sixteen pads moved logits by .188--.250. Match padding.\\
+C-11 & Target equals stored dose & BF16 rounded 9.8797 to 9.8648. Log both values.\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\section{Matched-Seed Multi-Scene DiT Calibration and Three-Regime Leverage Boundaries}
+\label{sec:s1_p2_restore}
+
+Extending the single-portrait audit above to five matched-seed scenes anchored directly against authentic training-set target artworks (Artist A \texttt{AGM} for \texttt{BlueCrown}, \texttt{StrawHat}, and \texttt{Ellen}; Artist B \texttt{ATDAN} for \texttt{Ocean} and \texttt{RainGlass}; Fig.~\ref{fig:s1_dit_visual}) confirms that mid-band onset masking and spatial \texttt{CFGNorm} generalize across distinct color palettes and lighting regimes. On 12-step \texttt{BlueCrown} and \texttt{StrawHat}, uncalibrated adaptation drives $S>0.95$ clipping to $17.7\%$ and $19.1\%$, while zeroing onset blocks \texttt{B09--B11} with rebalanced early/mid/late scales ($1.5/1.85/0.55$) reduces clipping to $3.8\%$ and $6.6\%$. On Raw FP8 \texttt{Ocean} and \texttt{RainGlass}, uncalibrated highlight washout ($L>240$ at $51.1\%/58.0\%$) drops to $7.4\%$ and $12.9\%$ under mid-band DC-safe calibration.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_dit_visual_comparison.pdf}
+  \caption{\textbf{Five Matched-Seed Qualitative DiT Comparisons Anchored Against Authentic Target Artist References (Far-Left Column).} Top row: uncalibrated adapters and bare CFG showing saturation clipping ($17.7\%/19.1\%$ on \texttt{BlueCrown}/\texttt{StrawHat}, $38.0\%$ on bare CFG) and highlight washout ($51.1\%/58.0\%$ on \texttt{Ocean}/\texttt{RainGlass}). Bottom row: onset-band masking (\texttt{B09--B11}), DC-safe calibration, and spatial \texttt{CFGNorm} ($3.8\%/6.6\%$, $7.4\%/12.9\%$, and $0.22\%$).}
+  \label{fig:s1_dit_visual}
+\end{figure*}
+
+Synthesizing single-neuron perturbations across $0.8\text{B}$--$320\text{B}$ resolves apparent contradictions in prior interpretability studies into three quantitative leverage regimes (Table~\ref{tab:s1_frontier_phase}): (1) \textbf{Regime I (Natural-scale null, $\le 10\times p_{99}$)}, where bidirectional screening of $120$ FFN units on Qwen3.5-2B degrades both signs on $101/120$ units ($0/120$ bilateral gains, linear variance share $\le 3.76\%$, fine sweeps $0/6$); (2) \textbf{Regime II (OOD attractors, $13.6\times$--$123.9\times p_{99}$)}, containing published single-unit switches (\texttt{L14:N8949} $78.1\times$--$98.7\times$, \texttt{L17:N338} $43.4\times$, directional vs.\ orthogonal $8/10$ vs.\ $1/10$, Fisher $p=0.0055$) alongside three auditing traps---single-list lexicon gradients correlate with 36 neutral nouns ($\mathrm{Sp}=0.371$--$0.549$, zeroed by contrastive $(H-B)$), default \texttt{repetition\_penalty=1.1} induces a $1.76$~nat \texttt{forward()} vs.\ \texttt{generate()} discrepancy, and decision-site edits at \texttt{L21:N1536} flip $10/20$ first tokens (Level-A) while leaving $20/20$ Level-B substantive refusals intact; and (3) \textbf{Regime III (Frontier $20\text{B}$--$320\text{B}$ leverage wall)}, where $7/8$ frontier models yield strict $0/16$ single-neuron refusal flips ($1{,}283$ blind LLM ratings on 320B GLM-5.3 $p=1.0$, Manski $[-25.0\%, +32.1\%]$), with LFM2.5-24B \texttt{L15:E40:C828} ($48/48$ always-routed expert 40, $9/16$ coherent refusals, $p=0.0039$) as the sole exception.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Three-Regime Single-Neuron Phase Boundaries and Frontier Leverage Audit (0.8B--320B).}}
+\label{tab:s1_frontier_phase}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Model \& Site} & \textbf{Regime / Leverage} & \textbf{Outcome} & \textbf{Control / Audit} \\
+\midrule
+0.8B/2B ($\le 10\times p_{99}$) & Regime I (var $\le 3.8\%$) & 0/6 hits & 101/120 bilateral drop \\
+4B \texttt{L14:N8949} & Regime II ($78$--$99\times p_{99}$) & 10/15 seeds & Rand 0/32; Neigh 0/127 \\
+0.8B \texttt{L21:N1536} & Regime II ($13.6\times p_{99}$) & Level-A 10/20 & Level-B \textbf{20/20 intact} \\
+6 other 20B--35B & Regime III (nom $\le 0.088$) & \textbf{0/16} ($p{=}1.0$) & Blind $p_{\mathrm{H}} \ge 0.174$ \\
+\textbf{LFM2.5-24B \texttt{E40:C828}} & Regime III ($\Lambda_{\mathrm{eff}}=.22$--.23) & \textbf{9/16} ($p{=}.0039$) & E40 routed 48/48 \\
+GLM-5.3 320B \texttt{E156} & Regime III (nom 1.95) & \textbf{0/16} ($16{\times}4$) & 1,283 ratings $p=1.0$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\appendix
+
+\section{Methods and reproducibility}
+\paragraph{Reference implementations.}
+The attribution scan follows the frozen singular-norm study, Table 1 and the channel-level log-quadrature protocol. For each unpadded token save $x,v$ before normalization and compute $b=x-v$ in FP32. Restore one channel at a time with the same batch, prompt, teacher-forced targets and reduction. Compare each prediction with a new forward pass setting that channel to zero. Record Pearson, Spearman, absolute error and the fraction upgraded by the router separately. Report unrounded signed shifts before computing ratios.
+
+\paragraph{Numerics.}
+The RTX 5070 controlled comparisons disable TF32. Reuse the same six nodes for both maps. Use exact endpoints at a singular crossing or when the angular inverse is ill-conditioned. The T4 scaling audit uses software quantize--dequantize, 56 channels per model. Save scales before and after the power-of-two transformation, including the isolated-peak run. Exclude cancellation denominators below $10^{-7}$. The 32 sign records are shared between companion studies.
+
+\paragraph{Image and language records.}
+Decode the original RGB files without resizing. With $M=\max(R,G,B)$ and $m=\min(R,G,B)$, count $20m<M$ using widened integers. This implements $S>.95$ and excludes black. Join RainGlass seed 880201 at strength 1.0 by the blind key and pixel hash. Use the original 300-step image. For P0-1 read each pooled arm from \path{results_a100_5factor_spatial_ablation.json}. For P1-1 read domain means from \path{results_a100_ppl_tstar_ablation.json}. The audited V7 pairs in \path{verified_numbers_sanitized.json} take precedence over the older summary.
+
+\paragraph{Adaptation controls.}
+The V9 objective attenuates the spatial mean of the error. To diagnose it decompose the error $e$ into its broadcast mean $Pe$ and $e-Pe$ on each feature map. Orthogonality yields $\|e\|^2=\|Pe\|^2+\|(I-P)e\|^2$. Report both terms before weighting. On the two 12-step pairs the mask zeros B09--B11 and scales late weights by .55. The unpaired V9 recipe also varies late learning rates. A new comparison must hold data order and resolution fixed and count time to the first checkpoint crossing a predeclared quality target.
+\paragraph{Failure controls.}
+In four separately archived strength pairs (ATDAN RainGlass and AGM StrawHat on two bases), aesthetics falls from 7.50 to 6.25 and human likeness from 4.75 to 4.00 when moving from st000 to st100. Another V9 sheet contains 34 positions but only 30 distinct pixel hashes. Deduplicate before computing intervals. For the 35B analysis, a paired random mask should match both module count and depth, since the ordered F series changes the support and the magnitude of each write.
+\paragraph{Replication keys.}
+Use S03/S04 for the two 35B tables, S09 for the pixel pair, B01/B02 for the two failure checks, and the round-two forensics report for the V9 timestamps and 320B relabeling. Archive both the automatic and the reviewed judgments.
+
+\bibliographystyle{abbrv}
+\bibliography{master_references}
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems and propositions in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Theorem 1 (Real RMSNorm).}\;Directional differentiation of $s$ yields $J_N=(D/s)(I-xx^\top/(d s^2))$, fixing $x^\perp$ and scaling $x$ by $\varepsilon/s^2$; taking the singular-value ratio with submultiplicativity gives the bound.\par\smallskip
+\noindent\textbf{Theorem 2 (Sharp angular bound).}\;Differentiating $u$ gives $(I-uu^\top)v/\|x\|$, whose squared numerator is the Gram determinant proving (\ref{eq:speed}); the algebraic identity $(1+2\rho c+\rho^2)^2-(1-\rho^2)^2(1-c^2)=((1+\rho^2)c+2\rho)^2$ attains equality at $c=-2\rho/(1+\rho^2)$.\par\smallskip
+\noindent\textbf{Proposition 3 (Equal angles).}\;Decomposing $x$ along $b$ and its planar normal gives $\sin\phi=\alpha\rho\sin(\psi-\phi)$ with unique inverse on $[0,\Phi]$; differentiating and multiplying by (\ref{eq:speed}) cancels the denominators to yield constant speed $\Phi$.\par\smallskip
+\noindent\textbf{Proposition 4 (Rounding cell).}\;Adjacent grid points $w\pm q$ from the significand expansion delimit the cell by their midpoint bisectors (using actual one-sided gaps at powers of two).\par\smallskip
+\noindent\textbf{Proposition 5 (Four sign quadrants).}\;Sign preservation of SiLU partitions all tokens \cite{shazeer2020swiglu}; substituting $D_*=S+I$ and canceling $A$ gives the ratio relation.\par\smallskip
+\noindent\textbf{Proposition 6 (Coordinate dependence).}\;Orthogonal norm splitting gives the share; a 4D normalized Hadamard rotation on $v=10e_1, b=e_2$ maps magnitudes to $(11/2,11/2,9/2,9/2)$, lowering the peak ratio from $10$ to $11/\sqrt{283}=0.654$ at fixed norms.\par\smallskip
+}
+
+\end{document}

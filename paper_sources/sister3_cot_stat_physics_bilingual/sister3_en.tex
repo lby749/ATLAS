@@ -1,0 +1,354 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col}
+
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\makepreprinttitletwo
+  {Statistical Physics of Long Chain-of-Thought: 3D State-Occupancy Terrain, Dynamical Stall Phases, and Barrier-Crossing Control}
+  {Anonymous Authors}
+  {Vertical Sister Paper 3 to ATLAS --- Expanded Research Draft v2.0, 2026-12-11}
+  {Long-CoT Drift-Diffusion, 3D State-Occupancy Terrain, 40-Layer Phase Wave, Budget-Proportional Barrier Crossing, and Exact Attribution}
+  {Long chain-of-thought can stall in periodic loops or diffuse rumination. We derive a fixed-history zero-tail bound and an exact nonlinear basin for a scalar recurrent normal form, then measure state occupancy in frozen Qwen4-35B-A3B. Across 64,289 residual points, effective dimensions are 17.75, 22.02 and 20.92 for loops, diffuse stalls and closed traces. Five trajectory-level holdouts separate thinking and answer states (AUROC 0.9937, $d=3.8656$). In the event-aligned pre-close window $-e_2$ reaches AUROC 0.8339, while a fixed-time within-domain audit of the combined score reaches about 0.602. Raw L39 turnover peaks at $96.15\%$ and E224 occupancy drops $773.79\times$. The held-out KDE saddle has permutation $p=0.268$. At a 5120-token budget proportional steering improves Hard100 from 36/22/21 to 91/74/57 closed/adjudicable/correct and ZC60 strict accuracy from 44/60 to 59/60. Locked replay verifies pre-gate agreement in 16/16 comparisons, with separate scalar repeat controls. Frontier L8 reaches 31/40 closure and 0/40 correctness.}
+
+\section{Closure is a first-passage event}
+
+
+A reasoning trace can consume its entire budget revisiting an exact motif, or it can produce novel tokens throughout and still yield no answer. A repetition detector can diagnose the former and miss the latter. Conversely, generating a closing delimiter moves the process into answer mode while leaving the amount of useful derivation and the eventual answer quality unresolved. We study these distinctions in frozen hybrid models, with Qwen4-35B-A3B as the main geometry and intervention test bed. Scratchpad prompting \cite{wei2022cot} and decoding degeneration \cite{holtzman2020degeneration} motivate the behavioral endpoints. Mamba-2, Gated DeltaNet, short-convolution hybrids, and parallel hybrids \cite{dao2024mamba2,yang2025gateddeltanet,amini2025lfm2,zuo2025falconh1} motivate modeling the internal state explicitly.
+
+We use three observational regimes. A limit cycle revisits a token motif and a narrow set of state directions. Diffuse rumination continues producing new tokens with little progress toward a valid answer. A closed trajectory has entered answer mode, including wrong answers. These labels concern trajectories over a finite budget. A closed trajectory can pass briefly through a loop or stall. The dimension of a cloud is therefore a descriptor of its sampling protocol, and the three reported participation ratios are close enough that we do not use them as a single-trace classifier. The intervention question is whether a bounded internal action releases useful answers before the answer-writing budget is exhausted.
+
+This study combines two levels of explanation. The state-mixer analysis proves what happens to a perturbation when token input is held fixed. The generated-sequence analysis then asks what happens after token output feeds back into that state. Attention-only bypass, dose-matched envelopes, and exact replay separate mechanisms that would be confounded by a score comparison alone. Association studies of representations and activation patching provide the methodological background \cite{elhage2022superposition,gurnee2023haystack,hanna2024eapig,zhang2024activationpatching,hewitt2019controltasks}. Conditional steering and activation addition motivate the control families \cite{turner2023actadd,panickssery2024caa,lee2025cast,zheng2024pride,tan2024steeringreliability,wu2025axbench}.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=2.78in,keepaspectratio]{figures/fig1_s3_cot_physics_en.pdf}
+\caption{Mechanism schematic. State occupancy, depth-resolved turnover and proportional control correspond to different measurements. The schematic saddle illustrates a hypothesis tested separately in Table~\ref{tab:terrain}.}
+\label{fig:overview}
+\end{figure*}
+
+\section{State-mixer gain and exact zero-tail bounds}
+
+
+Write the frozen-history mixer as $S_t=A(x_t)S_{t-1}+F(x_t)$, with $\Delta x_t=\alpha_t\hat v$. Elementwise Mamba retention is a diagonal $A$. A constant-key DeltaNet step multiplies on the right by $\gamma(I-\beta kk^\top)$, with a distinct pole on $k^\perp$. A short convolution instead has a finite history of gated inputs. Softmax attention normalizes each read over its prefix and can transmit the altered residual to a recurrent layer below the next read. The following calculation applies in a contracting invariant sector of the recurrent update.
+
+
+\begin{theorem}[DC-Bias Gain, Gate Sign Asymmetry, and Fixed-History Zero-Tail Stabilization]
+\label{thm:dc_bias}
+Consider an idealized IIR state-mixer (Mamba-2/GLA, or the constant-key invariant subspace $k^\perp$ of Gated DeltaNet/KDA with $\|k\|_2=1, \bar{\beta}\in(0,2)$) under linearized projections $k(x_t)=W_k x_t, v(x_t)=W_v x_t$ (abstracting pre-layer RMSNorm/SiLU/$L_2$-norm) driven by an additive envelope $\alpha_t$ along unit direction $\hat{v}$, with mean retention $\bar{\gamma} \in (0,1)$, upper bound $\gamma_{\max} = \sup_t \gamma_t < 1$, and directional retention slope $\kappa_v := \partial\gamma/\partial\alpha|_{\alpha=0}$. Expanding $k(h_t + \alpha_t \hat{v})v(h_t + \alpha_t \hat{v})^\top$ yields a linear cross-term $\alpha_t \delta_1(h_t)$ and a quadratic self-outer-product term $\alpha_t^2 \delta_2$, with $\delta_2 = \beta (W_k \hat{v})(W_v \hat{v})^\top$. Holding the underlying token history fixed:
+\begin{enumerate}
+  \item \textbf{DC Gain from the Pole $z = \bar{\gamma}$.} Under fixed-gate small-$\alpha$ constant forcing $\alpha_t \equiv \alpha$ (with $\Delta S_{-1} = 0$), steady-state drive $\bar{\delta}(\alpha) = \alpha \mathbb{E}[\delta_1] + \alpha^2 \delta_2$ is amplified by $(1 - \bar{\gamma} z^{-1})^{-1}$ at $z=1$:
+  \begin{equation}
+    \|\Delta S_t\|_F \;\approx\; \|\bar{\delta}(\alpha)\|_F \frac{1 - \bar{\gamma}^{t+1}}{1 - \bar{\gamma}},
+    \label{eq:dc_gain}
+  \end{equation}
+  giving asymptotic DC gain $G_{\mathrm{DC}} = (1 - \bar{\gamma})^{-1}$ (or $[1 - \bar{\alpha}_g(1 - \bar{\beta}\|k\|^2)]^{-1}$ along a stationary key $k$ in DeltaNet/KDA), diverging as $\bar{\gamma} \to 1^-$. Pure softmax attention carries no recurrent matrix accumulator beyond normalized weights $\sum_j p_{tj} = 1$.
+  \item \textbf{Sign-Asymmetric Gate Modulation.} Expanding the retention or input gate as $\gamma(\pm \alpha \hat{v}) \approx \bar{\gamma} \pm \alpha \kappa_v$ (for $|\alpha \kappa_v| < 1 - \bar{\gamma}$) yields the polarity gain ratio:
+  \begin{equation}
+    \frac{G_{\mathrm{DC}}(+\alpha)}{G_{\mathrm{DC}}(-\alpha)} \;=\; \frac{1 - \bar{\gamma} + \alpha \kappa_v}{1 - \bar{\gamma} - \alpha \kappa_v}.
+    \label{eq:sign_asym}
+  \end{equation}
+  Whenever $\kappa_v \neq 0$, the polarity with $\mathrm{sign}(\alpha)\kappa_v > 0$ drives $\gamma \to 1^-$ (or elevates Short-Conv gate gain $g(x_t)$), while the opposite polarity attenuates it, creating mirrored sign-asymmetric collapse across architectures.
+  \item \textbf{Fixed-History Finite-Horizon Zero-Tail Stabilization.} An undamped alternating envelope $\alpha_t = (-1)^t \alpha_0$ cancels the linear DC component for a constant cross-term while leaving the quadratic term $\alpha_t^2 \delta_2 \equiv \alpha_0^2 \delta_2$ permanently active at DC. By contrast, any \emph{finite-horizon zero-tail envelope} with $\alpha_t = 0$ for all $t \ge T_0$ sets both direct forcing $\Delta F_t$ and gate-coupling perturbation $\Delta\Gamma_t \odot S_{t-1}(0)$ identically to zero for $t \ge T_0$, yielding exact geometric decay for all $t \ge T_0$:
+  \begin{equation}
+    \|\Delta S_t\|_F \le \gamma_{\max}^{t-T_0+1}\sum_{j<T_0}\|\widetilde{\Delta F}_j\|_F,\quad t\ge T_0,
+    \label{eq:hp_bound}
+  \end{equation}
+  where $\widetilde{\Delta F}_j := \alpha_j \delta_1(h_j) + \alpha_j^2 \delta_2 + [\Gamma(h_j + \alpha_j\hat{v}) - \Gamma(h_j)] \odot S_{j-1}(0)$ (plus $\Delta\beta_j k(h_j)v(h_j)^\top$ when $\beta$ is input-dependent) is supported strictly on $j < T_0$.
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{The nonlinear basin and the entry window}
+
+
+For the scalar normal form $f(s)=as+s^2$, $0<a<1$, the fixed points are $0$ and $b=1-a$. For $0<s<b$, $0<f(s)<s$, and iteration converges to zero. If $-a<s<0$, $f(s)<0$ and $f(s)-s=s(s-b)>0$, so iteration increases to zero. For $-1<s\le -a$, the image lies in $[0,b)$, since $f(-1)=b$ and $f$ decreases on $[-1,-a]$. If $s<-1$, its image exceeds $b$. On $(b,\infty)$ the sequence increases and cannot converge to either fixed point. The endpoints reach or equal $b$. Thus the exact basin is
+\begin{equation}
+ \mathcal B(0)=(-1,1-a).
+ \label{eq:basin}
+\end{equation}
+At $a=0.5$, $s_0=-1.2$ maps to $0.84$ and escapes. For a vector map with $\|f(s)\|\le a\|s\|+c\|s\|^2$, $c>0$, each initial radius $r<(1-a)/c$ gives the uniform geometric ratio $a+cr<1$ along its forward orbit. The scalar basin explains how an intervention can vanish while a self-conditioned decoder remains in a distinct regime. It is a proof about a normal form with a measured analogue, with no fitted global basin claimed for the transformer.
+
+Even cancellation of the input linear term can leave large recurrent energy. For $s_t=\lambda s_{t-1}+(-1)^t$, $s_{-1}=0$, the state tends to a period-two orbit with magnitude $(1+\lambda)^{-1}$. With independent Rademacher drive the mean is zero, but its variance is $\sum_{i=0}^t\lambda^{2i}$, which diverges in the high-retention limit after equilibration. A stable pole therefore controls the mean, the variance and the residual forcing in different ways.
+
+Let $\tau$ be the first closing-token step. With history-conditional hazard $h_t=\Pr(\tau=t\mid\tau\ge t)$, the finite-horizon survival is $\Pr(\tau>T)=\prod_{t=1}^T(1-h_t)$. On histories that repeat a $q$-token motif, a per-cycle continuation lower bound $1-\delta$ on \emph{every} consecutive cycle gives survival on that motif at least $(1-\delta)^{\lfloor(T-t_0)/q\rfloor}$. For acyclic at-risk histories with a uniform stop hazard at most $\epsilon$, stop avoidance over $T$ steps has a $(1-\epsilon)^T$ bound under the stated hazard model. Conditioning on a future realized acyclic path can change the hazard, so the empirical partition is applied after generation. CycleGuard zeros one edge of a detected cycle. It has no operation on histories where that edge is absent.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_statemixer_collapse.pdf}
+\caption{Frozen four-family control matrix, $12$ prompts per arm. Sustained forcing, attention-only bypass, and finite prefill envelopes probe different exposures. The reference-attention row calibrates the induced collapse scale.}
+\label{fig:mixer}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_frontier_zerotail.pdf}
+\caption{Dose-matched frontier dissection. Boxcar and smooth windows separate support from shape. Rows differ in mixer architecture and panels in steering dose. High-gain recurrent families retain failures beyond the release window.}
+\label{fig:zt}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_speech_attractors.pdf}
+\caption{Speech decoder controls. CycleGuard reduces repeated-token fraction, whereas temperature sampling can remove detected periodicity with nonzero stop failures. Entry-window changes and a norm-matched shock probe distinct mechanisms.}
+\label{fig:cycles}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{State-mixer and termination controls from the frozen experiments.}
+\label{tab:heritage}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+\textbf{Experiment} & \textbf{Reference} & \textbf{Intervention} & \textbf{Measured endpoint} \\
+\midrule
+Qwen3.5-0.8B, $n=12$ & $12/12$ DC & $10/12$ & Collapse after attention-only bypass \\
+LFM2.5-1.2B, $n=12$ & $12/12$ DC & $12/12$ & Collapse after attention-only bypass \\
+Frontier bounded-gain pair & $d=0.60$ & $0/16$ & Collapse with finite envelopes, per model \\
+Speech, greedy & $0.3991$ & $0.0154$ & Cycle fraction, $25.9\times$ reduction \\
+Speech, guard plus penalty & $0.3991$ & $0.0049$ & Cycle fraction, $82.2\times$ vs plain greedy \\
+Speech, sampled & $T=0.7$ & $0/12$ / $4/12$ & Cyclic prompts / stop failures \\
+35B edge budget, pooled & $6/145$ & $105/145$ & Correct after closure rescue \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+Figures~\ref{fig:mixer}--\ref{fig:cycles} and Table~\ref{tab:heritage} show why a finite pulse can be both useful and insufficient. In the bounded-gain frontier pair the zero-tail arms suppress steering-induced collapse at the tested dose. On the high-gain side, a finite pulse can cross an autoregressive entry boundary and subsequent token histories are no longer equal. The dose controls therefore separate the fixed-history bound from a deployment claim. The speech guard acts at a different endpoint. Its $82.2\times$ figure refers to plain greedy, whereas the incremental comparison against the repeat-penalty arm is $0.0276$ to $0.0049$ ($p=0.25$). The scoped 8-layer GDN result tests eight selected GDN taps within L22--31 in the 35B hybrid. The frozen MATH-L5 comparison gives 8/12 strict and 9/12 equivalent answers versus 3/12 strict at baseline. The all-layer N1 arm also gives 8/12 strict, with both arms at 9/12 closure.
+
+The earlier $6/145$ to $105/145$ edge result came from tight $1536$--$2048$-token caps. That is evidence for releasing otherwise censored answers, with $99{:}0$ paired changes. The follow-up 35B runs address a stronger comparison by holding the target and budget fixed, retaining a common execution path, and measuring correctness after a complete written answer. The hardware and endpoint distinctions matter when interpreting intervention transfer across speech, short reasoning, and long-form generation \cite{zeng2024glm4voice,glm5team2026glm5,mohan2026ssmbottlenecks}.
+
+
+\section{Projected terrain and held-out phase measurement}
+
+
+For a residual vector $x_t\ne0$, set $u_t=x_t/\|x_t\|$ and $P_t=I-u_tu_t^\top$. The first-order change from $\Delta x_t$ is $P_t\Delta x_t/\|x_t\|$. The radial component is invisible at first order; normalization preserves a curved state space for tangential motion \cite{zhang2019rmsnorm,park2024linearrep,marks2023geometrytruth,wollschlager2025geometry}. As a local description, angular displacement $\Delta u_t$ can be decomposed into conditional drift and zero-mean fluctuations. For continuous isotropic diffusion on $S^{d-1}$ with variance parameter $2D$, projection of increments requires It\^o drift $-D(d-1)u$: applying It\^o's rule to $\|u\|^2$, projection kills the martingale radial term and the quadratic variation contributes $2D(d-1)\,dt$, which cancels $2u^\top[-D(d-1)u]\,dt$. The plotted terrain alone supplies neither $D$ nor a stationary law. A locally persistent drift can generate a concentrated cloud even when normalized step lengths fluctuate substantially.
+
+For a covariance with eigenvalues $\lambda_i$, the participation ratio is $d_{\rm PR}=(\sum_i\lambda_i)^2/\sum_i\lambda_i^2$. It is the effective count of occupied linear modes, with value $r$ for $r$ equal nonzero eigenvalues and $1$ when a single axis dominates. The $17.75/22.02/20.92$ ordering is consistent with compact looping and diffuse stall. Finite windows, dependence among tokens and trace lengths control this statistic. We avoid interpreting the difference between 22.02 and 20.92 as a phase threshold.
+
+The rendering uses 64,289 points in 2048 dimensions, with 18,000 projected samples for the display KDE. In a held-out calculation with coordinates learned only on the training traces, define
+\begin{equation}
+ \hat p(z)=\frac{1}{N}\sum_{i=1}^N\frac{1}{T_i}
+   \sum_{t=1}^{T_i}K_h(z-z_{it}),\qquad U=-\log\hat p.
+ \label{eq:terrain}
+\end{equation}
+This gives each trace equal aggregate weight. A longer stall otherwise contributes more observations and can manufacture an apparent deep minimum. A grid saddle is the minimum, across connecting paths, of the maximum $U$ attained on each path. Its height above the higher minimum is conditional on projection, bandwidth and neighborhood choice. Occupancy can also be shaped by censoring and nonstationary drift. Those mechanisms do not require local equilibrium or a temperature.
+
+Of 180 runs, 144 close and 36 stall. The routing waveform uses 143 boundary-eligible runs. On five 90/90 splits with axes frozen within each split, answer versus thinking gives the strong separation in Table~\ref{tab:terrain}. For next-stage prediction the negative $e_2$ score is averaged only in the pre-close window, beginning 160 and ending 16 tokens before the observed boundary. This tests whether a changing state precedes the boundary, with windows retrospectively selected for positives. Replacing the event-aligned question with a fixed-time, within-domain comparison gives about $0.602$ for the combined score. A leave-trace-out split controls training leakage across runs. A fixed alarm time controls a distinct source of optimism.
+
+Define layer turnover $v_\ell(t)=1-|E_\ell(t)\cap E_\ell(t-4)|/8$ for Top-8 expert sets. At $t=0$ on the close-aligned clock, raw L39 turnover is $96.15\%$ versus shifted null mean $83.8\%$ and null maximum $88.11\%$. The smoothed top-layer value is $93.62\%$ and the all-layer raw mean $78.69\%$. The earlier-to-later sequence of peaks motivates an upward phase wave in the 40-layer stack. The E224 statistic divides the full-precision peak $0.51759477$ by the later mean $0.000668906$, yielding $773.79\times$. Perturbing E224 can change routing, while the observational wave measures timing and does not establish that every preceding layer is necessary \cite{deepseek2024deepseekv2,deepseek2024deepseekv3,fayyaz2026steermoe}.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=3.43in,keepaspectratio,trim=0 0 0 27bp,clip]{figures/fig2_s3_cot_3d_surfc_caption_clean.png}
+\caption{Projected occupancy surface, layer-time turnover, held-out metrics and E224 wave. The elevation is negative log density in fitted coordinates. The geometry uses 90/90 splits. The 143 traces refer to the routing wave. The separation permutation is a distinct single-split test of Cohen $d$. The saddle-height permutation gives $p=0.268$.}
+\label{fig:terrain}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Out-of-sample geometry and measured dynamical boundaries.}
+\label{tab:terrain}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}@{}}
+\toprule
+\textbf{Statistic} & \textbf{Estimate} & \textbf{Support} & \textbf{Interpretation} \\
+\midrule
+Loop / diffuse / closed PR & $17.75/22.02/20.92$ & Frozen regime labels & Effective dimension \\
+Post versus pre & $0.9937$ AUROC & $d=3.8656$, $5\times90/90$ & Boundary separation \\
+Single-split axis shift & $p=0.004975$ & $d=3.8103$, 200 shifts & Permutation null for separation \\
+Pre-close departure & $0.8339$ & $-e_2,\ [-160,-16]$ & Event-aligned precursor \\
+Fixed-time combination & $\approx0.602$ & Within domain & Weaker forecast \\
+Saddle from higher valley & $0.344$--$0.709$ & $h=0.22$, $p=0.268$ & Descriptive occupancy \\
+Raw L39 at closure & $96.15\%$ & $143$ traces, $p=0.004975$ & Routing turnover \\
+E224 peak / late mean & $773.79\times$ & Unrounded source & Expert occupancy ratio \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Exhibit 1. Raw Exp.~2 receipt excerpt}
+{\footnotesize
+\begin{verbatim}
+    "mean_oos_cohens_d": 3.8656,
+    "mean_oos_auroc_post_vs_pre": 0.9937,
+    "mean_prospective_auroc_neg_e2": 0.8339,
+    "p_oos_barrier_40perm": 0.268293,
+\end{verbatim}
+}
+
+
+\section{Budget-clock intervention and matched comparisons}
+
+
+Closure consumes part of the remaining budget because marker emission and answer construction take time. Write $j$ for the causal control step and $j+3$ for the earliest affected sampled token in the clock accounting model. With think requirement $T$, latency $L$ and answer reserve $O$, a feasible intervention satisfies
+\begin{equation}
+  \max(0,T-3)\le j\le B-L-O-3 .
+  \label{eq:window}
+\end{equation}
+The interval comes from requiring $T\le j+3$ and $j+3+L+O\le B$. For nonnegative integer times both inequalities hold precisely on this interval. Two distinct ordered clock steps therefore fit only if the interval contains at least two integers. This is a feasibility condition for the accounting variables. It leaves open whether runtime scores can choose good $T,L,O$ on a new problem.
+
+V3k uses two clock positions at 56\% and 76\% of the budget, gated by the runtime state. At $B=5120$ they are 2867 and 3891. This leaves more answer room than transplanting a schedule calibrated for a larger budget. The earlier absolute schedule produced 8/8 closes and zero complete answers on its diagnostic set. A comparison of reserve policies should therefore track closure, parseability and correctness separately. Projecting the intervention away from a protected output-head subspace reduces direct surface-token contamination, and the runtime policy stops writing when its gate is dormant. Track-4 and the factorial study identify which arms are sufficient under their specific budgets.
+
+For each outcome we count $b$ wrong-to-right and $c$ right-to-wrong pairs. The exact paired test conditions on $b+c$ and compares the smaller tail of $\operatorname{Binom}(b+c,1/2)$ with a factor of two, capped at one. Holm correction is applied within the specified outcome family \cite{holm1979simple}. ZC60 has distinct counts for correctness ($16{:}1$) and closure ($13{:}0$) and a reported family-adjusted correctness $p_{\rm Holm}=1/1024$. On Hard100 the absolute increase is 36 points with $36{:}0$ accuracy discordance, while closure has $55{:}0$. A move from unclosed to correct can improve both rows for the same prompt. Treating rows as independent would overstate the amount of evidence.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=2.86in,keepaspectratio,trim=0 0 0 22bp,clip]{figures/fig4_s3_hard100_exp1.png}
+\caption{Budget release and exact attribution audit. Closure, adjudication and correctness retain different denominators from the replay subset. The first changed generated token can be later than the first permitted intervention.}
+\label{fig:hard}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Paired release endpoints at the recorded budgets.}
+\label{tab:release}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+\textbf{Cohort} & \textbf{Baseline} & \textbf{Controlled} & \textbf{Readout and scope} \\
+\midrule
+ZeroContam12, development & $10/12$ & $1/12$ & Unclosed, accuracy $1/12$ to $6/12$ \\
+BroadNovel35, held out & $8/35$ & $1/35$ & Unclosed, accuracy $25/35$ both arms \\
+Wave 5, backend & $35.4\%$ & $46/48$ $(95.8\%)$ & Closed, public tests $114/114$ retained \\
+ZC60, 5120 & $47/60$ / $44/60$ & $60/60$ / $59/60$ & Closed / correct, tokens $-6.07\%$ \\
+Hard100, 5120 & $36/22/21$ & $91/74/57$ & Closed / adjudicable / correct, $-10.35\%$ tokens \\
+Frontier L8, 40 & $0/40$ / $0/40$ & $31/40$ / $0/40$ & Closed / correct, closure $p=9.31	imes10^{-10}$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Component comparisons at fixed budgets. The two cohorts have distinct tasks.}
+\label{tab:factor}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+\textbf{Cohort} & \textbf{Arm} & \textbf{Correct} & \textbf{Other outcomes} \\
+\midrule
+$2\times2$, 40 & Stock & 5/40 & Reference \\
+$2\times2$, 40 & CONNECT & 7/40 & $p=0.50$ \\
+$2\times2$, 40 & V3k & 23/40 & $18{:}0$, $p=7.63\times10^{-6}$ \\
+$2\times2$, 40 & V3k + gentle CONNECT & 21/40 & Observed interaction $-10$ pp \\
+Track 4, 24 & ExactSync & 4/24 & Closed $11/24$ \\
+Track 4, 24 & Residual & 7/24 & Closed $23/24$, closure $12{:}0$ \\
+Track 4, 24 & Residual + CONNECT & 7/24 & Closed $20/24$, refactor $6/6$ \\
+Track 4, 24 & All four primitives & 5/24 & Closed $23/24$, all arms STEM $12/12$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+Table~\ref{tab:release} spans development, frozen transfer and run-time intervention tests. The frozen V3i transfer closes more BroadNovel35 runs while preserving aggregate accuracy. Wave 5 records improved rendering and backend writes under a controlled budget, with weaker evidence for hidden-test improvements by repository. In the $2\times2$ study, the marginal addition of CONNECT to V3k changes accuracy by $-2/40$, whereas CONNECT alone changes it by $+2/40$. The resulting $-4/40$ contrast describes these arms and their dose. Track 4 shows similarly that large closure changes can coexist with smaller changes in strict correctness. Frontier L8 defines the limiting case in Table~\ref{tab:release}. Together these data identify budget-limited release as a distinct source of gain from discovering a previously unavailable solution.
+
+The source trace for one Hard100 item supplies a tangible case. In H100\_L3\_03, the no-op run consumes all 5120 generated tokens with no visible answer. The intervention and no-op diverge at token 2936 in the locked speculative comparison, past the permitted boundary. The intervention closes at token 2981 and finishes at 3771 tokens with answer 150. The paired greedy branch verifies that the direction of rescue can persist without speculative decoding on selected items. A single success gives no estimate of the unseen set's accuracy. Its role is to link the preregistered phase boundary to an actual change in generated output.
+
+
+\paragraph{Exhibit 2. H100\_L3\_03, verbatim output line}
+{\footnotesize
+\begin{verbatim}
+\boxed{150}
+\end{verbatim}
+}
+
+
+\section{Exact attribution and the post-close boundary}
+
+\begin{table*}[t]
+\centering
+\caption{Replay and forecast audits use different units and admissibility tests.}
+\label{tab:replay}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+\textbf{Audit} & \textbf{Accepted result} & \textbf{Boundary} \\
+\midrule
+Exp.~1, locked process & 16/16 pairwise clean, 4/4 dormant exact, 8/8 active after gate & DFlash2 repeat stability is separate \\
+Scalar replay & $2/2$ exact in Exp.~1; $12/12$ P0-3 & Frozen greedy \texttt{--spec 0} \\
+A02 POST\_CLOSE\_COMMIT & 29 archive targets fired, 8/8 device clean & Item 9 of 34 repeats diverged at token 157 \\
+A03 reserve clock & 5,515 / 6,154 tokens, hit $15/19$ / $18/19$ & Both exceed 5,120 before latency \\
+B18 readout & $0.8663\to0.6948\to0.4774$ & Long GPQA, closed GPQA, closed HLE \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+In exact attribution, the causal endpoint is the first changed token under an active versus synchronized no-op program. A dormant pair must match through the shorter continuation and agree on length. When active, the first difference must lie on or after the causal-effect boundary. A separate baseline-repeat comparison measures whether the hardware and scheduling produce the same prefix twice without a write. In Exp.~1, all 12 speculative active/no-op pairs are clean, with four fully dormant and eight first diverging at or after 2869. Accuracy goes from $5/12$ to $9/12$ on those targets. The DFlash2 repeat audit has $3/4$ exact, so the two exact scalar reproductions are a separate result. The $16/16$ pools 12 DFlash2 and four scalar pre-gate comparisons, with some shared prompt IDs. Two of the four scalar cases additionally have exact no-op repeats. It does not turn a baseline repeat mismatch into an attributable treatment effect. P0-3 adds 12 exact scalar item repeats, leaving the intended speculative-window control open.
+
+The A02 commit guard is motivated by 29 previously closed traces with exhausted output budget among 140 CPU archive traces. All 29 trigger for 16 steps in replay. Among the 57 originally correct Hard100 trajectories, 52 finish before the gate and five are potentially exposed. Live RTX 5070 A/A locking yielded eight clean cases. The ninth of 34 encountered a zero-write repeat mismatch at token 157 after about 45 same-process long runs, so the score comparison stopped. That is a repeatability boundary in the device protocol. The first eight cases supply a bounded reachability observation concerning the guard, with incomplete downstream accuracy verification.
+
+A03 calibrates a single joint score for the thinking and output needs. Given predictions $\widehat T,\widehat O$ and positive scales $s_T,s_O$, let
+\begin{equation}
+ R_i=\max\left(0,\frac{T_i-\widehat T_i}{s_T},
+                    \frac{O_i-\widehat O_i}{s_O}\right).
+\end{equation}
+Taking the $\lceil(n+1)(1-\alpha)\rceil$ order statistic $q$ (infinite when unavailable) gives simultaneous upper bounds by adding $qs_T$ and $qs_O$. Under exchangeability the rank of the test score provides the joint marginal coverage. Missing true endpoints remain in the denominator and can make the window infeasible. Observed sums 5515 and 6154 already exceed 5120 with zero assumed latency, while separate latency medians of lower and upper endpoints are 55 and 100 tokens. It would be imprecise to use their midpoint as an observed exact latency. Equation~\eqref{eq:window} declares infeasibility whenever these conservative requirements do not fit together.
+
+A10 proposes two clocks: a spherical progress signal for internal phase, and the token budget for external feasibility. A bounded FORK\_VERIFY adds parallel continuations only when a plausible gain bound pays for them. For a branch horizon $H$, $k$ children and remaining reserve $O$, a simple additive cost model requires $kH+O$ tokens before selection, with verifier tokens appearing as an extra cost. Ranking by projected motion or confidence must be checked against budget-matched random selection; useful branch discrimination can disappear after changing domain. In B18, a tail-confidence readout falls from $0.8663$ on the length-selected GPQA group to $0.6948$ on closed GPQA and $0.4774$ on closed HLE. A closed tail readout is an offline diagnostic. The proposal requires a distinct measurement at the chosen pre-action time to justify online branch choice.
+
+
+\section{Discussion}
+
+
+The proofs and ablations establish three layers of evidence. A finite envelope removes direct recurrent forcing on the original token history. Frozen held-out coordinates and routing receipts resolve when internal motion changes relative to a visible delimiter. Same-path comparisons then measure what bounded actions do to visible delivery. Combining the three avoids treating a picturesque saddle as a causal object or interpreting a higher closure rate as a necessary increase in reasoning competence. Conversely, the gains in Hard100 and ZC60 are visible correct answers at matched budgets, so they survive the distinction between ending reasoning and delivering a usable result.
+
+Transfer depends on what is held constant. The state-mixer inequality carries to a recurrent sector with a common contraction bound; both the magnitude and alignment of state updates may change on another architecture. The event-aligned $-e_2$ precursor carries an explicit observation window; deployment need not share the same endpoint or prompt mixture. The reserve model carries as an accounting identity with different tokenizations, but its calibrated lengths and onset offsets require scrutiny on each new engine. These distinctions make the three classes of claims independently falsifiable.
+
+
+\appendix
+
+\section{Methods and reproducibility}
+
+
+\textbf{Trajectory units.} Use whole-run splits, fit the projection and scaling on train only, and give each held-out trace equal weight. Keep the projection, split seeds, close-marker eligibility and scoring windows beside the results. Use the Exp.~2 JSON receipt under \path{exp2_3d_landscape_oos/} to reconstruct the five splits and the nulls. Its 200-shift tests use $(1+b)/(200+1)$ with $b$ exceedances. The saddle uses 40 permutations and a separate bandwidth sweep of $0.16,0.22,0.30$ under four- and eight-neighbor connections. Archive fixed-time estimates separately from event-aligned estimates.
+
+\textbf{Matched execution.} Use one process, a fixed model and tokenizer, locked expert cache, no adaptive swaps, and common prompt and seed. Keep the recorded cache profile (3072 expert entries, 4\,GiB resident budget, prefill CPU share and short-read both zero). Save token IDs, close location, first nonzero action and first difference for each arm. Compare scalar no-op repeats before interpreting active arms. Use \path{exp1_hard100_exact_attribution_receipt.json} and the P0-3 archive for pre-gate checks, and keep A02's abort row. Rerun the aggregate paired summary with unchanged item IDs, reporting the complete/adjudicable denominator and raw discordances. Frozen Paper~3 supplies the architecture-specific collapse and speech evaluation recipes.
+
+\textbf{Context of evidence.} Benchmarks with sampling or tool feedback require matching sampling count and total compute. The present geometry does not pool tool receipts with internal signal measurements. The link between optimal decoding and slow recurrent accumulation remains model- and budget-dependent, and a sampling-enabled evaluation should report a separate reproducibility envelope \cite{yang2025qwen3,li2023iti}.
+
+
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems and propositions in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Theorem 1 (DC-Bias Gain, Gate Sign Asymmetry, and Zero-Tail Stabilization).}\;Subtracting perturbed and baseline recurrences under fixed inputs gives $\Delta S_t=\Gamma(x_t)\odot\Delta S_{t-1}+\widetilde{\Delta F}_t$ with linearized drive $\alpha_t\delta_1+\alpha_t^2\delta_2$. Unrolling at fixed gate $\bar{\gamma}$ and taking stationary expectation yields Eq.~\eqref{eq:dc_gain}; substituting $\gamma_\pm=\bar{\gamma}\pm\alpha\kappa_v$ into $(1-\gamma)^{-1}$ yields Eq.~\eqref{eq:sign_asym}; for $\alpha_t=0$ ($t\ge T_0$), $\widetilde{\Delta F}_t\equiv 0$ so submultiplicativity under $\Gamma\le\gamma_{\max}<1$ gives Eq.~\eqref{eq:hp_bound}.\par\smallskip
+}
+
+\end{document}

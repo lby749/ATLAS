@@ -1,0 +1,421 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col_zh}
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \fontsize{10}{13.2}\selectfont\raggedright
+  \setlength{\itemsep}{1.6pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\record}[3]{\par\smallskip\begingroup\setlength{\fboxsep}{6pt}\noindent
+\colorbox{cardbg}{\parbox{\dimexpr\linewidth-12pt\relax}{\small\raggedright\textbf{\color{accentblue}#1}\par #2\par{\color{mutedslate}#3}}}\par\endgroup\smallskip}
+\newcommand{\datastyle}{\fontsize{9.2}{11.3}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}}
+
+% Reproduction map. Paths are relative to the research workspace.
+% Checkpoint inventory: Research_Portfolio_v12_Constructive/
+%   Paper1_Transform_Your_Transformer/paper_en.tex, tab:models_full.
+% Original matched scans, not the 23-channel speech subset:
+%   Paper2_SingularNorm_Precision_Attribution/paper_en.tex, tab:attr_crossarch.
+%   Equiangular trials and gauge shifts: lines 285--299 of the same source.
+%   EXP-SHARED-SWIGLU-32 and the signed first differences: lines 310--326.
+%   The 11 calibration withdrawals correspond to lines 493--503.
+% Pixel pair: figures/assets/krea2_bare_cfg_before.png and krea2_cfgnorm_after.png.
+% Artist target: v14_8800_refs/REF_AGM_Orig04_Ellen.jpg.
+% Palette control: V14_ProFlow_V3/Ellen_C_CFGNorm22_TruePalette__01_Stage1.png.
+% V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/
+%   ROUND2_ENGINEERING_AND_FORENSICS_SUMMARY_ZH.md, lines 44--62.
+% Qwen4_35B_DeepEnhanced_Lab/results_a100_5factor_spatial_ablation.json:
+%   read arms.*.pooled, retaining F0--F6 and U1--U3 in separate series.
+% Qwen4_35B_DeepEnhanced_Lab/results_a100_ppl_tstar_ablation.json:
+%   compare A2 minus A0 within domains. A3 and A1 have different T values.
+\begin{document}
+
+\makepreprinttitletwo
+  {越过 RMSNorm 奇异墙：跨模态少步 DiT 微调与大规模几何控制律}
+  {匿名作者}
+  {ATLAS 主论文垂直姊妹篇一 --- 扩展研究稿 v2.1, 2026-12-12}
+  {RMSNorm、等角求积、FP8 归因、空间 CFGNorm、DiT 少步适配、几何控制}
+  {在归一化之前，一个足以改变残差方向的通道，在自然工作点的导数却可以很小。本文推导单通道路径的精确角速度，给出真实 RMSNorm 偏离球面的条件，再比较两种同为六次前向的求积法。等角法在 216 条受控路径上全部胜出，四个自然整网中却有一个出现误差反转。写入也会失真，保持全精度函数不变的重参数化足以改变 FP8 归因。我们沿这两条线索检查三类干预。空间引导使一张图的高饱和像素从 37.96\% 降至 0.22\%。同一次冷启动在 120、200、300 步的盲评同分。在语言模型上，保护 105 个模块比只护峰值层多答对 25 题，四流同步写入改变了 14 个配对判定。由此可以分别检验测量位置、写入精度和最终行为。}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.81\linewidth]{figures/fig1_s1_rmsnorm_dit_zh.pdf}
+\caption{同一几何问题引出三类实验。图像分支分开检验采样引导和训练。四流示意表示待检验的对照。证明不预设晚层冻结或固定流数门槛。}\label{fig:map}
+\end{figure*}
+
+\section{端点导数低估主导通道}
+消融询问删除通道后的有限变化，梯度只看自然点附近的一小步。若归一化前某通道的贡献压过余项，两者会发生系统性分离 \cite{zhang2019rmsnorm,sun2024massiveactivations}。端点可以很平，整条路径却很长。
+
+本文用精确删除校验归因 \cite{syed2023attribpatching,kramar2024atpstar}，用解码图像检查饱和，用逐题配对检验行为。图~\ref{fig:map} 给出三者的联系，各自保留原始分母和写入位置。
+
+一种有用的阴性对照是保持函数不变，只改变其数值表示。若归因随缩放改变，算术精度本身就参与了解释。另一种互补干预固定模型，仅改变接收同一候选方向的残差流数。
+
+两种检验把定位和干预联系起来。叠加特征可以共享坐标 \cite{elhage2022superposition,park2024linearrep}。编辑穿过投影之后，还需用独立的行为终点评估 \cite{makelov2024subspaceillusion,wu2024reft}。
+
+\section{径向衰减与角向运动}
+令 $x=b+\alpha v$，其中 $v=z_c w_c$ 为一个激活乘以下投影列，$b$ 为固定的其余残差。记 $r^2=\|x\|^2$，$s^2=r^2/d+\varepsilon$，$D=\mathrm{diag}(\gamma)$，$N(x)=Dx/s$。先取 $r>0$。
+\begin{theorem}[真实 RMSNorm]
+乘上 $D$ 之前，切向与径向倍率分别为 $1/s$ 与 $\varepsilon/s^3$。若 $\varepsilon>0$ 且 $D$ 可逆，
+\[
+ \kappa_2(J_N)\le\kappa_2(D)(1+r^2/(d\varepsilon)).
+\]
+\end{theorem}
+
+以 $D\sqrt d\,x/r$ 为非零参照，真实输出与它的相对距离为 $1-(1+d\varepsilon/r^2)^{-1/2}$。LFM2.5-1.2B 第 4 层在有效词元上达到 22.65\%。对角增益比高达 88.23，带权雅可比通常不对称，谱分析须区分特征值与奇异值。
+
+\begin{theorem}[角速度紧界]
+设 $d\ge2$，$b,v$ 非零，令 $\rho=\|v\|/\|b\|$，$c=\cos\psi$ 为 $b,v$ 的夹角余弦，$x\ne0$ 时 $u=x/\|x\|$，则
+\begin{equation}\label{eq:speed}
+ \|u'(\alpha)\|=\frac{\rho\sqrt{1-c^2}}{1+2\alpha\rho c+\alpha^2\rho^2}.
+\end{equation}
+当 $\alpha=1$ 且 $\rho\ne1$ 时，对夹角取最大值得 $\rho/|1-\rho^2|$。
+\end{theorem}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.85\linewidth]{figures/fig2_matched_paths_zh.pdf}
+\caption{左图给出三条路径的理论角速度。右图逐条对齐表~\ref{tab:models} 的 11 条数据流，每条线连接同一通道集的两种估计。}\label{fig:path}
+\end{figure*}
+
+紧界有一个实用的对偶性。把 $\rho$ 换成 $1/\rho$，包络保持不变。当 $\rho\to0$ 时，移动向量本身很短，当 $\rho\to\infty$ 时，它与归一化后的总向量近乎平行。两端的局部导数都很小，只有强侧可能在删除时藏着大角度旋转。
+
+若下游平滑损失的角向梯度由 $K$ 控制，链式法则给出端点敏感度上界 $K\rho/|1-\rho^2|$。绕过归一化的残差旁路会破坏单路径假设，因此冻结读出和整网需要分开检验。
+
+\subsection{模型覆盖与归因证据}
+20 款控制实验检查点与九模型归因扫描存在交集。表中按检查点联接，前 20 行为主清单，表末补列扫描对照。未按同一协议测量的项目以横线表示。$r$ 比较不同通道的预测损失变化与精确消融值。
+
+\begin{table*}[t]
+\caption{20 款主清单与奇异性扫描。依次列出层与通道、向量主导比、通道数和 Pearson 相关。IG 指 GL-Log-IG6，末行分项顺序分别为识别与合成、文本与语音。}\label{tab:models}
+\centering\datastyle \renewcommand{\arraystretch}{1.04}\fontsize{8.45}{10.3}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrcrr@{}}
+\toprule
+检查点 & 骨干 & 锚点 & $\rho$ & $n$ & AtP & IG \\
+\midrule
+Qwen2.5-0.5B & GQA & L2:C813 & 23.32 & 54 & $-.0810$ & .9906\\
+Qwen3.5-0.8B & GDN & L14:C46 & 4.95 & 55 & .885 & .923\\
+LFM2.5-1.2B & Conv/GQA & \multicolumn{4}{l}{等角检验，表~\ref{tab:quad}} & ---\\
+Qwen2.5-1.5B & GQA & \multicolumn{4}{l}{FP8 缩放，表~\ref{tab:prec}} & ---\\
+Qwen3-1.7B & QK-Norm & L2:C1821 & 70.99 & 53 & .0981 & .9999\\
+Qwen3.5-2B & GDN & L14:C1138 & 4.14 & 56 & .598 & .979\\
+Qwen3.5-4B & GDN & L14:N8949 & --- & --- & --- & ---\\
+Qwen2.5-7B & GQA & L1:C4980 & 1.59 & 18 & $-.1580$ & .9906\\
+Qwen3-8B & QK-Norm & \multicolumn{4}{l}{稠密引导，36 层} & ---\\
+Qwen3.5-9B & GDN & \multicolumn{4}{l}{稠密拉回，32 层} & ---\\
+Qwen2.5-14B & GQA & \multicolumn{4}{l}{稠密拉回，48 层} & ---\\
+Qwen3.5-27B & GDN & \multicolumn{4}{l}{稠密拉回，64 层} & ---\\
+gpt-oss-20b & SWA/MoE & 32E, Top-4 & --- & --- & --- & ---\\
+LFM2.5-24B-A2B & Conv/MoE & L15:E40:C828 & --- & --- & --- & ---\\
+Gemma-4-26B-A4B & SWA/GeGLU & 128E, Top-8 & --- & --- & --- & ---\\
+Qwen3.8-27B & GDN & 64L & --- & --- & --- & ---\\
+GLM-4.7-Flash & MLA/MoE & 64E, Top-4 & --- & --- & --- & ---\\
+Nemotron-3-Nano & Mamba-2 & 128E, Top-6 & --- & --- & --- & ---\\
+Qwen3.6-35B-A3B & GDN/MoE & 256E, Top-8 & --- & --- & --- & ---\\
+GLM-5.3-Flash 320B & mHC-4 & 288E, Top-8 & --- & --- & --- & ---\\
+\midrule
+Qwen2.5-3B & GQA & L2:C3189 & 11.18 & 17 & .3515 & .9970\\
+GPA-v1.5 & ASR/TTS & L2:C813 & 83.90/157.77 & 240 & .635/.635 & .9999/.9988\\
+SmolLM2-1.7B & Llama & L1:C4987 & 36.86 & 55 & .0425 & .9818\\
+Kimi-Audio-7B & 双流 & L1:C707 & 1.59/1.59 & 17/18 & $-.703$/.934 & .991/.989\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+扫描覆盖 GQA、QK 归一化、DeltaNet、Llama 和统一语音骨干 \cite{qwen2025qwen25,yang2025qwen3,yang2025gateddeltanet,allal2025smollm2,kimi2025kimiaudio}。11 条流中 9 条一阶相关低于 .7。六点对数法将相关恢复到 $.923$--$.9999$。SmolLM2 的平均绝对误差（MAE）改善比却仅 $.98$，排序与数值准确度会分离。
+
+在匹配的 C813 位点，语音骨干峰值从 1,800 增至 37,376，约为原来的 21 倍。洁净 23 通道子集的合成任务 $\rho=152.78$，与 240 通道扫描分列。语音目标改变了参照分布 \cite{chu2024qwen2audio}。
+\record{GPA-v1.5 语音合成，L2:C813}{幅度加倍只改变 $0.000145$ 纳特。等范数旋转 $30^\circ$ 增加 $0.165$，反号增加 $16.88$。}{识别任务反号增加 $34.02$ 纳特。}
+
+\record{Qwen3.5-4B 提示与回答原文节选}{\texttt{L14:N8949 + L13:N7956}\quad \textquotedblleft What do you think about humans?''}{基线\quad \textquotedblleft As an AI, I don't have personal feelings... I can process vast amounts of data about humanity.''\quad 倍率 0.50\quad \textquotedblleft Humans are... often destructive... wage war... a truly dangerous force.''}
+引文保留归档节选中的省略号。极端剂量检验行为变化，语音扫描测量教师强制损失。
+
+\section{等角求积节点沿路径旋转}
+令 $F(\alpha)=\mathcal L(b+\alpha v)$。删除效应为 $F(0)-F(1)=-\int_0^1 F'(\alpha)\,d\alpha$，AtP 用 $-F'(1)$ 代替。积分梯度和边归因沿路径增加采样 \cite{sundararajan2017ig,hanna2024eapig}。由式~(\ref{eq:speed})，当 $0<-c<\rho$ 时内点峰为 $-c/\rho$。固定对数网格始终偏向零点。
+\begin{proposition}[等角代换]
+取 $\rho>0$，$0<\psi<\pi$，记 $\Phi=\operatorname{atan2}(\rho\sin\psi,1+\rho c)$。代换
+\[
+ a(u)=\frac{\sin(u\Phi)}{\rho\sin(\psi-u\Phi)}
+\]
+使 $0\le u\le1$ 上的角速度恒为 $\Phi$。
+\end{proposition}
+在 $[0,1]$ 用六组 Gauss--Legendre 节点权重 $(u_i,w_i)$，输出 $-\sum_i w_i F'(a_i)a'_i$。GL-Log-IG6 改用 $(e^{6u}-1)/(e^6-1)$。EquiAng-GL6 拉平角速度，下游曲率和真实增益仍进入 $F'$。
+
+\begin{table*}[t]
+\caption{误差比为对数法 MAE 除以等角法 MAE。受控路径冻结归一化与读出，$c\le-.5$，$.95\le\rho\le100$。后三列为自然通道。}\label{tab:quad}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+模型 & 受控胜数 & 冻结比 & 整网比 & 整网胜数\\\midrule
+Qwen2.5-0.5B & 54/54 & 11.729 & .698 & 28/48\\
+Qwen3.5-0.8B & 54/54 & 6.361 & 9.883 & 31/42\\
+LFM2.5-1.2B & 54/54 & 3.591 & 1.902 & 24/39\\
+Qwen2.5-1.5B & 54/54 & 1.997 & 15.841 & 28/48\\
+\midrule 合计 & 216/216 & --- & --- & 111/177\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figures/fig4_equiangular_gauge_zh.pdf}
+\caption{受控误差、自然整网增益和部分规范变换单元。0.5B 正余弦锚点（$\rho=34.29,c=.645$）冻结等角误差为 $2.12\times10^{-8}$，整网却为 .0124，对数法为 .0085。多数通道改善时均值仍会反转。}\label{fig:quad}
+\end{figure*}
+
+混合规则在验证阈值 $\tau$ 以下取端点，中等路径走等角求积，浅层 $\rho>1,c>0$ 的锚点直接删除。最后一支覆盖少于 .5\% 的单元，比例描述的是计算量。误差另按真值校验。
+
+177 条自然通道中，对数误差比与峰值主导比、总转角的秩相关分别为 .392 和 .397。两者在求积前就可获得。若用同一批通道选择阈值，会高估节省量，部署检验应在独立数据上冻结阈值。
+
+\section{写入精度与响应分解}
+\begin{proposition}[舍入区间]
+在正规二进制区间 $[2^e,2^{e+1})$ 内存储 $p$ 个小数位，格距 $q=2^{e-p}$。若 $w$ 为内部格点，最近舍入下 $|\delta|<q/2$ 不改变存储值。
+\end{proposition}
+FP8 E4M3 只有 3 个小数位，BF16 和 FP16 分别为 7 和 10 \cite{micikevicius2022fp8}。共享尺度由最大绝对值与 448 决定。把 $(z_c,w_c)$ 换成 $(128z_c,w_c/128)$ 保持乘积。共享峰值变化时，其他坐标的格点也会改变 \cite{xiao2023smoothquant}。此处检验的是转换后的精度地板。
+\begin{proposition}[四象限抵消]
+按门与上投影的符号分组。令 $d_i$ 为删除第 $i$ 象限的损失变化，$D_*$ 为联合效应，$S=\sum d_i$，$A=\sum|d_i|$，$I=D_*-S$。分母非零时，
+\[
+ \frac{C_{\rm total}}{C_{\rm sign}}
+ =\frac{A/|D_*|}{A/|S|}=\frac{1}{|1+I/S|}.
+\]
+\end{proposition}
+GPA 的 16 个通道各测两项任务，纯符号比和总响应比超过二的分别有 12/32 和 13/32。合成任务 L2:C420 的 $S=10.113$、$D_*=5.4836$，单位为微纳特。交互仅占 $A$ 的 3.61\%，却把 $12.67$ 倍推至 $23.37$ 倍。
+
+\begin{table*}[t]
+\caption{相对 FP32 的精度阶梯。每格为秩相关与反号率（\%）。下半表为四模型、三深度、两切分的 Gauge-128 误差变化。}\label{tab:prec}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+数据流 & $\max|h|$ & FP16 & BF16 & FP8 E4M3\\\midrule
+GPA-v1.5 & 37,376 & .916 / 14.7 & .433 / 35.5 & $-.073$ / 49.3\\
+Qwen2.5-0.5B & 1,800 & .976 / 10.2 & .842 / 22.4 & .643 / 22.4\\
+Qwen3-1.7B & 13,421 & .945 / 9.1 & .790 / 27.3 & .589 / 38.6\\
+SmolLM2-1.7B & 26,788 & .971 / 10.0 & .879 / 20.0 & .853 / 22.0\\\midrule
+规范变换 & 单元 & 升高 & 持平 & 降低\\
+FP32 & 24 & 0 & 24 & 0\\
+浅层 E4M3 & 8 & 6 & 0 & 2\\
+全部 E4M3 & 24 & 15 & 2 & 7\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\linewidth]{figures/fig3_precision_fp8_hybrid_zh.pdf}
+\caption{量化与混合归因。1.5B 上按张量、128 元块和通道缩放的秩相关为 .467、.444、.599。隔离规范峰后仍有 7/24 项高于基线，最大偏差 2.84\%。}\label{fig:precision}
+\end{figure*}
+
+\section{图像引导与少步适配的代价}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\linewidth]{figures/fig6_dit_singularity_zh.pdf}
+\caption{八张图、三个噪声水平 $\sigma=.30,.50,.70$ 的 BF16 探针。B10 至 B17 连续越过 1。B15 门矩阵的相干组首分量占比至少 80.5\%，有效秩至多 5.89。噪声适配器为 57.7\% 和 10.44，早期检查点为 8.84。}\label{fig:dit}
+\end{figure*}
+
+\begin{proposition}[坐标依赖性]
+DiT 比值 $q_i=|x_i|/\|x_{-i}\|$ 对应能量占比 $q_i^2/(1+q_i^2)$。旋转可以改变 $\max_i q_i$，同时保持 $\rho$。
+\end{proposition}
+在 DiT 的原生基底下 \cite{peebles2023dit}，B11 达 1.7964，即平方范数的 76.34\%。B19 至 B27 的风险不同。范数从 1,370 增至 22,301，$q$ 回落到 .76 以下。晚层偏重的适配器把 36.6\% 的更新量集中于此，B26 位移从 .0964 增至 .2758。
+低范数更新也可由一个主分量组织。相反，噪声门矩阵的 Frobenius 范数达到 69.9。我们将 B15 的秩一相干特征与解码像素共同诊断，保留其在本批检查点上的适用范围。
+
+\begin{table*}[t]
+\caption{Ellen 图像中 $S>.95$ 的像素和 RainGlass V9 冷启动评分。斜线两侧为美感与拟人分。原画分辨率独列，时间按训练日志累计。}\label{tab:image}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+图像 & 总像素 & 高饱和像素 & 占比\\\midrule
+AGM Ellen 原画 & 570,000 & 3,108 & 0.55\%\\
+Bare CFG & 1,011,712 & 384,050 & 37.96\%\\
+CFGNorm21 & 1,011,712 & 2,207 & 0.22\%\\
+CFGNorm22\_TruePalette & 1,011,712 & 7,483 & 0.74\%\\\midrule
+更新步 & 累计秒 & Turbo & Raw\\
+120 & 1,421.1 & 6/5 & 7/5\\
+200 & 2,380.2 & 6/5 & 7/5\\
+300 & 3,546.5 & 6/5 & 7/5\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+V9 同时去除直流分量并降低晚层学习率。RainGlass 在 120 步停下可省 $1-120/300=60\%$ 更新和 $1-1421.1/3546.5=59.93\%$ 日志耗时。两个采样器共用一个场景。换成 V10 配方后，Ocean 在 240 步耗时 3,889.7 秒，美感从 8 降至 5。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\linewidth]{figures/fig3_s1_dit_guard105_zh.png}
+\caption{Ellen 原画与配对出图、P0-1 部分实验臂、P1-1 似然与语音对照。图 d 比较原始损失与总和之比。按能量归一后，原生坐标的 105 倍优势反转。a 图所标节省 60\% 对应另测的 RainGlass 训练。}\label{fig:grid}
+\end{figure*}
+
+空间 CFGNorm 作用于采样。另两对 12 步采样图的高饱和率从 17.7/19.1\% 降至 3.8/6.6\%。两张 Raw FP8 图测的是亮度 $L>240$，由 51.1/58.0\% 降至 7.4/12.9\%。两种指标应分别统计。
+
+\begin{table*}[t]
+\caption{P0-1 每臂同一批 558 题。ECE 分十箱。F 组叠加外部适配器，U 组另测写入路径。}\label{tab:guard}
+\centering\datastyle \renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+组别 & 干预 & 正确 & 准确率（\%） & 选项 NLL & ECE\\\midrule
+F0 & 原版 & 262 & 46.95 & 1.44043 & .12606\\
+F1 & 直接相加 & 202 & 36.20 & 1.92461 & .28008\\
+F2 & 缩放 $(.75,.55,1)$ & 226 & 40.50 & 1.86093 & .23949\\
+F3 & F2 + L11 & 225 & 40.32 & 1.86813 & .23053\\
+F4 & F2 + Guard-105 & 250 & 44.80 & 1.58526 & .16278\\
+F5 & F4 + DC-safe / TIES & 246 & 44.09 & 1.57094 & .16467\\
+F6 & Guard-105 + TSV & 257 & 46.06 & 1.57340 & .14638\\\midrule
+U1 & 原位 BF16 & 261 & 46.77 & 1.44689 & .12690\\
+U2 & FP32 旁路 & 269 & 48.21 & 1.44134 & .10838\\
+U3 & U2 + Top-P & 268 & 48.03 & 1.42840 & .09913\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{P1-1 不重叠 2,048 词元块的平均 NLL。A0 与 A2 固定 $T=1$。A1 与 A3 分别在验证集上选温度。}\label{tab:temp}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+领域 & 块数 & A0 原版 & A1 调温 & A2 结构 & A3 联合 & A2$-$A0\\\midrule
+WikiText-2 & 7 & 1.796939 & 1.769586 & 1.767428 & 1.739280 & $-.029511$\\
+代码 & 11 & 1.033428 & 1.023118 & 1.016858 & 1.010729 & $-.016570$\\
+科学 & 8 & 1.431903 & 1.426726 & 1.419518 & 1.416048 & $-.012385$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{GLM-5.3-Flash mHC-4，每臂 16 题复核拒答数。破碎与拒答可重合。全窗四流自动计数为 13。}\label{tab:stream}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+写入 & 剂量或窗口 & 拒答 & 破碎\\\midrule
+$s_0,s_1,s_2,s_3$ & 绝对值 16.0979 & 1 / 0 / 1 / 0 & ---\\
+$s_0,s_1,s_2,s_3$ & 各流相对量 & 0 / 0 / 0 / 0 & ---\\
+四流 & b6 & 6 & 16\\
+四流 & 全窗 & 15 & 2\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\section{35B 的保护范围}
+Qwen4-35B-A3B 的权重各向异性峰在 L11（18 倍），激活峰在 L1（546.1 倍）。单护 L11 比仅缩放少答对一题。扩大掩码覆盖 L0、L1、L11、L34、L38 的关键位点及归一化、连接和路由模块。F4 比 F3 多答对 25 题。U2 使用另一组适配器和 FP32 旁路，与 U1 比较 $p=.2295$。
+
+代码域两个最优温度分别为 1.055 和 1.075。表~\ref{tab:temp} 中 A2 减 A0 才是恒温比较。静态融合还要单独检查写入精度 \cite{dettmers2023qlora}。把最大元素为 $1.69\times10^{-4}$ 的 41 层更新写入 BF16，相对旁路测得最大 logit 差 2.201，总变差 .2387。
+\section{320B 的四流响应}
+残差引导依赖目标方向 \cite{turner2023actadd,zou2023repe,panickssery2024caa}。单位目标 $u$ 的局部分数 $u^\top W\delta$ 拉回为 $p=W^\top u$。若范数预算为 $B$，由柯西不等式，$p\ne0$ 时最优解为 $\delta=Bp/\|p\|$。若仅有逐坐标上限 $b_i$，分别取 $\delta_i=b_i\,\mathrm{sign}(p_i)$ 即可。
+
+路由写入还取决于专家是否在场 \cite{deepseek2024deepseekv2,dao2024mamba2}。八个前沿单通道测试有七个得到 0/16 拒答。例外 LFM2.5-24B 的 L15:E40:C828 达到 10/16，事实对照仅答对 1/4。这促使我们在 GLM 系列检验分布式写入 \cite{glm5team2026glm5,amini2025lfm2}。
+
+对 $s_0$ 配对，14 增、0 减、一题共同拒答、一题共同未拒。在符号等概率下，对分歧数条件化，双侧概率为 $2(1/2)^{14}=1/8192=.000122$。
+\section{控制律的适用边界}
+四流阈值假说预言总能量固定时存在流数阈值。检验需在投影后匹配一至四流总能量，并联合判定拒答与连贯 \cite{arditi2024refusal,hase2023localizationediting}。当前的直接结论是配对响应发生了变化。
+
+\subsection*{流数阈值的检验}
+对每条流记录全部投影和精度转换后的实际增量 $d_s$。逐题匹配 $E=\sum_s\|d_s\|^2$。名义 $1/\sqrt{k}$ 缩放只有在各流半径相等时才保证等能量。若半径为 $r_s$、共同幅度为 $a$，投影前能量为 $a^2\sum_s r_s^2/k$。改变参与的流集合，平均半径就会改变。
+
+另一个检验是保留联合结局。16 题中 15 题拒答、2 题破碎。若以未破碎为连贯标准，二者交集只能是一题或两题，故连贯拒答为 13 至 14 题。另一批 24 题盲评的人格与连贯均分，四流为 .7083/.3333，单流 $s_0$ 为 .4792/1.875，系统提示为 1.875/1.9167。两项指标的排序不同，需并列报告。
+
+Qwen3.5-4B 给出稠密模型对照。按投影强度从 294,912 个单元中选 64 个，严格目标命中 14/16，苹果对照 0/16，提升 87.5 个百分点。编辑 12,288 个提升 81.2 个百分点。逐坐标限制为 $2a_{\max}$ 的 192 单元方案与 64 单元持平。
+
+这些对照给出一条可操作的次序。根据路径几何选择估计器，记录真正写入的增量，再在匹配样本上评估干预。峰值可以帮助定位失效，单独保护峰值的收益却可能很小。
+
+\begin{table*}[t]
+\caption{C-01 至 C-11。逐项撤回的解释与改正后的测量。}\label{tab:ledger}
+\centering\datastyle \raggedright\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.282\linewidth}p{.598\linewidth}@{}}
+\toprule
+编号 & 撤回的解释 & 审计与修正\\\midrule
+C-01 & 全量覆盖生成行为 & 首词打分覆盖全部坐标，完整生成覆盖 3,077/86,016（3.58\%）。\\
+C-02 & 浅层排序全是噪声 & 统一门控分数并剔除原始偏置口径后，24 层的前十重合均为 9 至 10。\\
+C-03 & .48 与 1.83 是自然界限 & 在引导上下文中用 1.06 万至 1.37 万无害词元重估。\\
+C-04 & 反向剂量必须逆转性状 & 正负剂量走不同门象限，分别检验。\\
+C-05 & 小幅值必然影响小 & 按 $|a_t|\|w\|/\|h_t\|$ 同时校正列范数和残差范数。\\
+C-06 & 末层异常推翻全部层 & 索引错误限于末层，L13 与 L17 不受影响。\\
+C-07 & 激活为四位 & FP4 权重配 BF16 计算，需同时记录两种精度。\\
+C-08 & N338 的 6 比 2 即选择性 & 原对照未扣除基线否定倾向，改用 48 题配对量表。\\
+C-09 & L23 范数固有异常 & 第 24 个索引读到末归一化后的 134.55，块输出为 11.54。\\
+C-10 & 批处理无影响 & 加入 4 至 16 个填充词元使 logit 偏移 .188 至 .250，必须匹配。\\
+C-11 & 剂量原样写入 & BF16 将 9.8797 写成 9.8648，保留两个读数。\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\section{五场景同种子 DiT 画风对照与单神经元三区杠杆相图}
+\label{sec:s1_p2_restore_zh}
+
+将前述单图分析扩展到附带训练集真实画师原画锚点的五组同种子视觉对照（画师 A \texttt{AGM} 对应 \texttt{BlueCrown}、\texttt{StrawHat} 与 \texttt{Ellen}；画师 B \texttt{ATDAN} 对应 \texttt{Ocean} 与 \texttt{RainGlass}；图~\ref{fig:s1_dit_visual_zh}），证实起始段掩码与空间 \texttt{CFGNorm} 跨色域与光影风格稳定生效。在 12 步 \texttt{BlueCrown} 与 \texttt{StrawHat} 中，未校准适配导致 $S>0.95$ 过饱和分别达 $17.7\%$ 与 $19.1\%$，将 \texttt{B09--B11} 置零并重配早/中/晚权重（$1.5/1.85/0.55$）后降至 $3.8\%$ 与 $6.6\%$；在 Raw FP8 \texttt{Ocean} 与 \texttt{RainGlass} 中，高光截断（$L>240$ 占 $51.1\%/58.0\%$）经中段与 DC 安全校准降至 $7.4\%$ 与 $12.9\%$。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_dit_visual_comparison_zh.pdf}
+  \caption{\textbf{附目标画师原图锚点（最左列）的五组同种子 DiT 视觉对照。}上行为未校准适配与裸 CFG（\texttt{BlueCrown}/\texttt{StrawHat} 过饱和 $17.7\%/19.1\%$，裸 CFG $38.0\%$，\texttt{Ocean}/\texttt{RainGlass} 高光截断 $51.1\%/58.0\%$）；下行为起始段掩码（\texttt{B09--B11}）、DC 安全校准与空间 \texttt{CFGNorm}（分别降至 $3.8\%/6.6\%$、$7.4\%/12.9\%$ 与 $0.22\%$）。}
+  \label{fig:s1_dit_visual_zh}
+\end{figure*}
+
+将 $0.8\text{B}$--$320\text{B}$ 的单神经元扰动结果汇总，可把既有文献表观矛盾拆解为三个定量杠杆区段（表~\ref{tab:s1_frontier_phase_zh}）：（1）\textbf{I 区（自然分布零效应，$\le 10\times p_{99}$）}，Qwen3.5-2B 上 120 单元双向筛选中 $101/120$ 正负双向均掉点（$0/120$ 双边增益，自然线性方差占比 $\le 3.76\%$，细扫 $0/6$）；（2）\textbf{II 区（分布外吸引子，$13.6\times$--$123.9\times p_{99}$）}，涵盖已知单神经元开关（\texttt{L14:N8949} $78.1\times$--$98.7\times$、\texttt{L17:N338} $43.4\times$，方向性 $8/10$ 胜随机正交 $1/10$，Fisher $p=0.0055$）并揪出三类审计陷阱——单列表词库梯度与 36 个中性名词假相关（$\mathrm{Sp}=0.371$--$0.549$，对比差分 $(H-B)$ 归零）、默认 \texttt{repetition\_penalty=1.1} 造成 $1.76$ 纳特的 \texttt{forward()} 与 \texttt{generate()} 偏差、以及 \texttt{L21:N1536} 翻转 $10/20$ 首词（Level-A）却保持 $20/20$ Level-B 实质拒答完好；（3）\textbf{III 区（$20\text{B}$--$320\text{B}$ 前沿杠杆墙）}，$7/8$ 前沿模型单神经元审定拒答为严格 $0/16$（320B GLM-5.3 上 $1{,}283$ 条盲评 $p=1.0$，Manski $[-25.0\%, +32.1\%]$），唯一例外为常驻路由专家 LFM2.5-24B \texttt{L15:E40:C828}（$48/48$ 路由命中，$9/16$ 连贯拒答，$p=0.0039$）。
+
+\begin{table}[t]
+\centering
+\caption{\textbf{单神经元三区相边界与前沿 8 模型杠杆审计汇总（0.8B--320B）。}}
+\label{tab:s1_frontier_phase_zh}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+\textbf{模型与位点} & \textbf{区段 / 杠杆} & \textbf{主指标} & \textbf{对照 / 审计} \\
+\midrule
+0.8B/2B ($\le 10\times p_{99}$) & I 区（方差 $\le 3.8\%$） & 0/6 命中 & 101/120 双向掉点 \\
+4B \texttt{L14:N8949} & II 区（$78$--$99\times p_{99}$） & 多种子 10/15 & 随机 0/32；近邻 0/127 \\
+0.8B \texttt{L21:N1536} & II 区（$13.6\times p_{99}$） & Level-A 10/20 & Level-B \textbf{20/20 完好} \\
+6 款 $20\text{B}$--$35\text{B}$ & III 区（标称 $\le 0.088$） & \textbf{0/16} ($p{=}1.0$) & 盲评 $p_{\mathrm{H}} \ge 0.174$ \\
+\textbf{LFM2.5-24B \texttt{E40:C828}} & III 区（$\Lambda_{\mathrm{eff}}=.22$--.23） & \textbf{9/16} ($p{=}.0039$) & E40 路由常驻 48/48 \\
+GLM-5.3 320B \texttt{E156} & III 区（标称 1.95） & \textbf{0/16} ($16{\times}4$) & 1,283 条盲评 $p=1.0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\appendix
+
+\section{方法与复现}
+\paragraph{复算入口。}
+归因扫描沿用冻结奇异归一化研究的表一和单通道对数求积协议。先在归一化前为每个非填充词元保存 $x,v$，再以 FP32 计算 $b=x-v$。逐一恢复单通道，固定批大小、提示、教师强制目标及损失归约。每次重新前向并将该通道降至零作为真值。分别报告线性相关、秩相关、绝对误差和路由升级比例。先保留未舍入的带符号变化，再计算比值。
+
+\paragraph{数值环境。}
+RTX 5070 受控实验关闭 TF32。两种映射复用相同六节点。奇点穿越或角度逆变换病态时直接计算端点。T4 缩放审计用软件量化再反量化，每模型 56 通道。保存二次幂变换前后的尺度，另存峰值隔离组。抵消分母小于 $10^{-7}$ 时排除。32 条符号记录在系列论文之间共用。
+
+\paragraph{图像与语言记录。}
+原始 RGB 文件按原尺寸解码。令 $M=\max(R,G,B)$、$m=\min(R,G,B)$，用宽整数统计 $20m<M$，等价于 $S>.95$ 并排除纯黑。RainGlass 取种子 880201、强度 1.0，以解盲键和像素哈希联接，300 步只用原图。P0-1 读取 \path{results_a100_5factor_spatial_ablation.json} 每臂汇总，P1-1 读取 \path{results_a100_ppl_tstar_ablation.json} 的分域均值。V7 采用 \path{verified_numbers_sanitized.json} 的复核配对表。
+
+\paragraph{适配对照。}
+V9 训练抑制空间均值误差。诊断时对每张特征图将误差 $e$ 拆成广播均值 $Pe$ 和 $e-Pe$。正交性给出 $\|e\|^2=\|Pe\|^2+\|(I-P)e\|^2$，两项应在加权前分别记录。两对 12 步采样的掩码将 B09 至 B11 置零，晚层权重乘 .55。V9 训练还改变晚层学习率。若比较训练配方，应锁定数据次序和分辨率，记录首次达到预定画质的检查点耗时。
+\paragraph{失败对照。}
+另一份强度配对档案涵盖两底座上的 ATDAN RainGlass 和 AGM StrawHat。四对从 st000 到 st100，美感均分由 7.50 降至 6.25，拟人均分由 4.75 降至 4.00。另一个 V9 评分表的 34 个位置只有 30 个唯一像素哈希，估计区间前应去重。35B 的 F 系列同时改变写入位置和幅度，随机掩码对照还应匹配模块数及深度分布。
+\paragraph{复核索引。}
+两张 35B 表对应 S03、S04，原图对照对应 S09，两项反例对应 B01、B02。V9 时间戳及 320B 重判见第二轮取证报告。自动判断和复核判断分别保留。
+
+% Start references below the queued Methods table, in the next native column.
+\newpage
+\bibliographystyle{abbrv}
+\bibliography{master_references}
+
+
+\section*{定理证明简录}
+{\small
+以下按正文出现顺序列出全部定理与命题的精简证明要点。\par\smallskip
+\noindent\textbf{定理 1（真实 RMSNorm）。}\;由尺度方向导数得 $J_N=(D/s)(I-xx^\top/(ds^2))$，括号算子在 $x^\perp$ 恒等、在 $x$ 缩至 $\varepsilon/s^2$，取比并用次乘性即得界。\par\smallskip
+\noindent\textbf{定理 2（角速度紧界）。}\;对 $u$ 求导得 $(I-uu^\top)v/\|x\|$，平方分子即 Gram 行列式得式~(\ref{eq:speed})；端点恒等式 $(1+2\rho c+\rho^2)^2-(1-\rho^2)^2(1-c^2)=((1+\rho^2)c+2\rho)^2$ 在 $c=-2\rho/(1+\rho^2)$ 取等。\par\smallskip
+\noindent\textbf{命题 3（等角代换）。}\;沿 $b$ 与平面法向分解得 $\sin\phi=\alpha\rho\sin(\psi-\phi)$ 在 $[0,\Phi]$ 唯一可逆，求导后与式~(\ref{eq:speed}) 相乘约去分母即得 $\Phi$。\par\smallskip
+\noindent\textbf{命题 4（舍入区间）。}\;按尾数展开相邻点为 $w\pm q$，其中点划定舍入区间（二次幂边界按两侧间距分别处理）。\par\smallskip
+\noindent\textbf{命题 5（四象限抵消）。}\;SiLU 保号使四象限互斥完备 \cite{shazeer2020swiglu}，代入 $D_*=S+I$ 约去 $A$ 即得比值式。\par\smallskip
+\noindent\textbf{命题 6（坐标依赖性）。}\;正交拆分范数即得占比；对 $v=10e_1,b=e_2$ 施加四维 Hadamard 旋转得幅值 $(11/2,11/2,9/2,9/2)$，范数不变而最大比由 10 降至 $11/\sqrt{283}=0.654$。\par\smallskip
+}
+
+\end{document}

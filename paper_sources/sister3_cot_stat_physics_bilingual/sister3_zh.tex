@@ -1,0 +1,354 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col_zh}
+
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\makepreprinttitletwo
+  {长思维链的统计物理：三维状态占据地形、动力学停滞相与越垒控制}
+  {匿名作者}
+  {ATLAS 主论文垂直姊妹篇三 --- 扩展研究稿 v2.0，2026-12-11}
+  {长思维链球面漂移扩散、三维状态地形、全 40 层相变浪、预算等比越垒与同进程精确归因}
+  {长思维链可陷入复读极限环，也能在无重复的反刍中耗尽预算。本文推导循环标准形的精确吸引盆与固定历史下的零尾界，再测冻结 Qwen4-35B-A3B 的状态占据。64,289 个残差点的三类参与比为 17.75、22.02、20.92。五次整轨留出得到思考／答文 AUROC 0.9937、$d=3.8656$。按闭合事件对齐，$-e_2$ 先兆 AUROC 为 0.8339；固定时点、同领域的组合读数约为 0.602。L39 原始换员峰为 $96.15\%$，E224 占据下降 $773.79\times$，留出 KDE 鞍高置换 $p=0.268$。在 5120 词元预算下，Hard100 的闭合／可判／正确由 36/22/21 至 91/74/57，ZC60 正确数由 44/60 至 59/60。锁缓存重放的 16 个门前比较全干净，另做标量自重复。Frontier L8 闭合 31/40，正确 0/40。}
+
+\section{将闭合视为首达事件}
+
+
+一条思维链可能在重复片段里耗尽预算，也可能一直生成新词元，却迟迟没有交卷。重复检测能抓住第一种情况，容易漏掉第二种。另一方面，发出闭合标记只是转入答文，推导完成了多少、最终有没有答对都要另记。本文以冻结混合架构模型为研究对象，主要用 Qwen4-35B-A3B 测量状态几何和干预效果。思维链提示和解码退化研究给出行为端点 \cite{wei2022cot,holtzman2020degeneration}，Mamba-2、Gated DeltaNet、短卷积及并联混合架构说明为何必须追踪内部状态 \cite{dao2024mamba2,yang2025gateddeltanet,amini2025lfm2,zuo2025falconh1}。
+
+本文采用三个观测相。极限环反复经过同一词元片段及较窄的状态方向。弥散反刍继续生成新词元，却未能进入可判答文。已闭合轨迹进入答文阶段，其中也有错误答案。标签对应有限预算下的轨迹，一条最终闭合的轨迹此前也可能短暂入环或停滞。参与比描述指定采样协议下的状态点云，三组数值相近，不能凭单条轨迹的参与比直接判相。干预的实际问题是能否在有限的剩余答文预算内释放有用答案。
+
+全文使用两种因果尺度。状态混合器分析固定词元输入，给出扰动的传播与衰减。自回归分析再追问生成结果写回状态以后会发生什么。注意力旁路、等剂量包络和精确重放分别控制传播位置、剂量和归因。表征与激活修补研究为选择这些对照提供背景 \cite{elhage2022superposition,gurnee2023haystack,hanna2024eapig,zhang2024activationpatching,hewitt2019controltasks}。条件转向与激活加法是对照控制族的来源 \cite{turner2023actadd,panickssery2024caa,lee2025cast,zheng2024pride,tan2024steeringreliability,wu2025axbench}。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=2.78in,keepaspectratio]{figures/fig1_s3_cot_physics_zh.pdf}
+\caption{机制示意。状态占据、分层换员和等比控制对应不同测量。示意图中的鞍点是假说，检验见表~\ref{tab:terrain}。}
+\label{fig:overview}
+\end{figure*}
+
+\section{状态混合增益与精确零尾界}
+
+
+固定历史时，将状态混合写为 $S_t=A(x_t)S_{t-1}+F(x_t)$，输入扰动为 $\Delta x_t=\alpha_t\hat v$。Mamba 的逐元保留对应对角算子。常键 DeltaNet 右乘 $\gamma(I-\beta kk^\top)$，其中 $k^\perp$ 上有独立极点。短卷积只保存有限步的门控输入。Softmax 注意力的前缀读出逐步归一，但改变后的残差仍可进入后续循环层。因此下面的推导限定在循环更新的收缩不变子空间。
+
+
+\begin{theorem}[直流偏置增益、门控符号非对称性与固定历史零尾稳定律]
+\label{thm:dc_bias}
+考虑理想化 IIR 状态混合器（Mamba-2/GLA，或 Gated DeltaNet/KDA 在常键 $\|k\|_2=1, \bar{\beta}\in(0,2)$ 下的未擦除不变子空间 $k^\perp$），在线性投影近似 $k(x_t)=W_k x_t, v(x_t)=W_v x_t$（抽象前序 RMSNorm/SiLU/$L_2$ 归一化）下沿单位方向 $\hat{v}$ 施加包络 $\alpha_t$，平均保留因子 $\bar{\gamma} \in (0,1)$，上界 $\gamma_{\max} = \sup_t \gamma_t < 1$，方向保留斜率 $\kappa_v := \partial\gamma/\partial\alpha|_{\alpha=0}$。展开 $k(h_t + \alpha_t \hat{v})v(h_t + \alpha_t \hat{v})^\top$ 得线性交叉项 $\alpha_t \delta_1(h_t)$ 与二次自外积项 $\alpha_t^2 \delta_2$（$\delta_2 = \beta (W_k \hat{v})(W_v \hat{v})^\top$）。在底层词元历史固定条件下：
+\begin{enumerate}
+  \item \textbf{泄漏积分器极点 $z = \bar{\gamma}$ 在直流点 $z=1$ 的放大：}在固定门控、小 $\alpha$ 常量驱动 $\alpha_t \equiv \alpha$（初值 $\Delta S_{-1}=0$）下，稳态相干项 $\bar{\delta}(\alpha) = \alpha \mathbb{E}[\delta_1] + \alpha^2 \delta_2$ 经 $(1 - \bar{\gamma} z^{-1})^{-1}$ 在 $z=1$ 放大：
+  \begin{equation}
+    \|\Delta S_t\|_F \;\approx\; \|\bar{\delta}(\alpha)\|_F \frac{1 - \bar{\gamma}^{t+1}}{1 - \bar{\gamma}},
+    \label{eq:dc_gain}
+  \end{equation}
+  渐近直流增益 $G_{\mathrm{DC}} = (1 - \bar{\gamma})^{-1}$（在 DeltaNet/KDA 沿平稳键 $k$ 方向为 $[1 - \bar{\alpha}_g(1 - \bar{\beta}\|k\|^2)]^{-1}$）随 $\bar{\gamma} \to 1^-$ 急剧发散。纯 Softmax 注意力无跨步矩阵累加器，权重受 $\sum_j p_{tj} = 1$ 有界约束。
+  \item \textbf{符号非对称门控调制：}在 $|\alpha\kappa_v| < 1-\bar{\gamma}$ 下将保留门（或 Short-Conv 输入门）一阶展开为 $\gamma(\pm \alpha \hat{v}) \approx \bar{\gamma} \pm \alpha \kappa_v$，得正负极性稳态增益比：
+  \begin{equation}
+    \frac{G_{\mathrm{DC}}(+\alpha)}{G_{\mathrm{DC}}(-\alpha)} \;=\; \frac{1 - \bar{\gamma} + \alpha \kappa_v}{1 - \bar{\gamma} - \alpha \kappa_v}.
+    \label{eq:sign_asym}
+  \end{equation}
+  只要 $\kappa_v \neq 0$，满足 $\mathrm{sign}(\alpha)\kappa_v > 0$ 的极性推高 $\gamma \to 1^-$（或推高 Short-Conv 门控增益 $g(x_t)$），相反极性则予以抑制，令不稳定极性随架构门控方向呈镜像反转。
+  \item \textbf{固定历史下的有限时域零尾稳定律：}无衰减交替包络 $\alpha_t = (-1)^t \alpha_0$ 在交叉项固定时消去线性直流分量，二次项 $\alpha_t^2 \delta_2 \equiv \alpha_0^2 \delta_2$ 持续留于直流。相反，任意满足 $t \ge T_0$ 时 $\alpha_t = 0$ 的\textbf{有限时域零尾包络}令 $t \ge T_0$ 的直接驱动 $\Delta F_t$ 与门控耦合扰动 $\Delta\Gamma_t \odot S_{t-1}(0)$ 严格归零，对所有 $t \ge T_0$ 满足精确几何衰减：
+  \begin{equation}
+    \|\Delta S_t\|_F \le \gamma_{\max}^{t-T_0+1}\sum_{j<T_0}\|\widetilde{\Delta F}_j\|_F,\quad t\ge T_0,
+    \label{eq:hp_bound}
+  \end{equation}
+  其中 $\widetilde{\Delta F}_j := \alpha_j \delta_1(h_j) + \alpha_j^2 \delta_2 + [\Gamma(h_j + \alpha_j\hat{v}) - \Gamma(h_j)]\odot S_{j-1}(0)$（当 $\beta$ 依赖输入时另含 $\Delta\beta_j k(h_j)v(h_j)^\top$）严格支撑于 $j < T_0$。
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{非线性吸引盆与进入窗}
+
+
+对标量标准形 $f(s)=as+s^2$，$0<a<1$，不动点为 $0$ 与 $b=1-a$。若 $0<s<b$，则 $0<f(s)<s$，迭代递减至零。若 $-a<s<0$，则 $f(s)<0$，又有 $f(s)-s=s(s-b)>0$，迭代递增至零。若 $-1<s\le-a$，由 $f(-1)=b$ 及 $f$ 在 $[-1,-a]$ 上单调递减可知，下一步落入 $[0,b)$。若 $s<-1$，下一步越过 $b$。从 $s>b$ 出发迭代递增且不能收敛至任一不动点，两个端点则落在或等于 $b$。所以精确吸引盆为
+\begin{equation}
+ \mathcal B(0)=(-1,1-a).
+ \label{eq:basin}
+\end{equation}
+例如 $a=0.5$，$s_0=-1.2$ 一步到 $0.84$，随后发散。向量情形若满足 $\|f(s)\|\le a\|s\|+c\|s\|^2$ 且 $c>0$，任一初始半径 $r<(1-a)/c$ 的轨道都具有统一收缩比 $a+cr<1$。这个标准形解释了为何外加扰动归零后，自回归输出仍可维持在另一种状态。全模型的真实吸引盆并未据此拟合。
+
+输入线性项相消后，循环状态仍可能积聚可观能量。对 $s_t=\lambda s_{t-1}+(-1)^t$、$s_{-1}=0$，状态趋于振幅 $(1+\lambda)^{-1}$ 的二周期轨道。若改用独立 Rademacher 驱动，均值为零，方差却为 $\sum_{i=0}^t\lambda^{2i}$，平稳后在高保留率极限发散。可见极点决定均值、方差与残余驱动的方式不同。
+
+令 $\tau$ 为闭合词元的首达时点，条件风险 $h_t=\Pr(\tau=t\mid\tau\ge t)$ 给出有限窗生存率 $\Pr(\tau>T)=\prod_{t=1}^T(1-h_t)$。若从 $t_0$ 起，重复 $q$ 词元片段的每个连续周期都有至少 $1-\delta$ 的延续率，则沿该片段保持到 $T$ 的概率至少是 $(1-\delta)^{\lfloor(T-t_0)/q\rfloor}$。对尚在风险集中的无环历史，若停机风险统一不超过 $\epsilon$，相应风险模型给出 $(1-\epsilon)^T$ 的停机回避界。用未来恰好保持无环的路径作条件会改变风险，实证分组因而在生成后进行。CycleGuard 屏蔽识别出的闭环边，对缺少该边的无环历史不动作。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_statemixer_collapse_zh.pdf}
+\caption{冻结的四家族控制矩阵，每臂 12 题。持续注入、注意力旁路和有限预填充包络改变的是不同的暴露路径。纯注意力行提供注入坍缩的参照。}
+\label{fig:mixer}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_frontier_zerotail_zh.pdf}
+\caption{前沿模型等剂量拆解。方波和平滑包络将时域支撑与波形分开。各行是不同状态混合架构，两栏采用不同剂量。高增益循环家族在释放后仍有残留坍缩。}
+\label{fig:zt}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_speech_attractors_zh.pdf}
+\caption{语音解码器对照。CycleGuard 降低循环词元占比，温度采样清除观测到的周期后仍有停机失败。进入窗和等范数冲击检验不同机制。}
+\label{fig:cycles}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{继承的状态混合与停机对照。}
+\label{tab:heritage}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+\textbf{实验} & \textbf{基线} & \textbf{干预} & \textbf{实测端点} \\
+\midrule
+Qwen3.5-0.8B，$n=12$ & $12/12$ DC & $10/12$ & 注意力旁路仍坍缩 \\
+LFM2.5-1.2B，$n=12$ & $12/12$ DC & $12/12$ & 注意力旁路仍坍缩 \\
+前沿有界增益两模型 & $d=0.60$ & $0/16$ & 有限包络下每模型坍缩数 \\
+语音，贪心 & $0.3991$ & $0.0154$ & 循环占比下降 $25.9\times$ \\
+语音，守卫加重复惩罚 & $0.3991$ & $0.0049$ & 相对纯贪心循环占比下降 $82.2\times$ \\
+语音，采样 & $T=0.7$ & $0/12$ / $4/12$ & 含环提示数／停机失败数 \\
+35B 边缘预算汇总 & $6/145$ & $105/145$ & 闭合修复后严格正确数 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+图~\ref{fig:mixer}--\ref{fig:cycles} 与表~\ref{tab:heritage} 说明了何时有限脉冲有用。前沿有界增益模型在实测剂量下用零尾压制转向诱发的坍缩。高增益模型即便只接受有限脉冲，也可能已经越过自回归进入边界，之后两臂的词元历史不再相同。等剂量控制将固定历史的衰减界与实机生成效果区分开。语音守卫的端点则是循环占比。$82.2\times$ 来自相对纯贪心的比较，单独衡量在重复惩罚上再加守卫时，循环占比由 $0.0276$ 降至 $0.0049$，$p=0.25$。35B 混合架构中的 8 层 GDN 结果检验的是 L22--31 内选出的循环读写点，底模其他层照常执行。冻结 MATH-L5 的严格正确由 $3/12$ 至 $8/12$，等价答案 $9/12$。全层 N1 的严格正确及闭合与该臂相同，分别为 $8/12$ 与 $9/12$。
+
+较早的边缘预算实验在 $1536$--$2048$ 词元上限下将严格正确数从 $6/145$ 提至 $105/145$，配对翻转 $99{:}0$，支持对原本被截断的答文实施释放。后续 35B 比较采用同任务、同预算、同执行路径，等答文写完再判分。语音、短推理和长生成各有不同的硬件协议与端点，迁移时必须带上这些条件 \cite{zeng2024glm4voice,glm5team2026glm5,mohan2026ssmbottlenecks}。
+
+
+\section{投影地形与留出相位检验}
+
+
+对非零残差 $x_t$，定义单位状态 $u_t=x_t/\|x_t\|$ 及切平面投影 $P_t=I-u_tu_t^\top$。输入改变量 $\Delta x_t$ 归一化后的一阶增量为 $P_t\Delta x_t/\|x_t\|$，径向项一阶消去，切向变化沿球面传播 \cite{zhang2019rmsnorm,park2024linearrep,marks2023geometrytruth,wollschlager2025geometry}。局部可把角位移分解为条件漂移与零均值波动。若把方差系数记为 $2D$，球面 $S^{d-1}$ 的连续各向同性扩散还需补 It\^o 漂移 $-D(d-1)u$。对 $\|u\|^2$用 It\^o 公式，投影消去径向鞅项，二次变差贡献 $2D(d-1)\,dt$，与该漂移贡献严格相抵。占据图本身无法确定 $D$ 或稳态分布，局部持续漂移也能形成密集点云。
+
+参与比 $d_{\rm PR}=(\sum_i\lambda_i)^2/\sum_i\lambda_i^2$ 由协方差特征值 $\lambda_i$ 决定。$r$ 个等强非零模态给出 $r$，单一方向独占时取 1。实测 $17.75$、$22.02$、$20.92$ 的次序与循环紧凑、反刍弥散一致。数值依赖观测窗、词元相关性及各轨长度，不能把 22.02 与 20.92 的差当作单轨相变阈值。
+
+展示面来自 2048 维的 64,289 个点，投影后抽取 18,000 点用于图示 KDE。留出计算的坐标仅在训练轨上拟合。记
+\begin{equation}
+ \hat p(z)=\frac{1}{N}\sum_{i=1}^N\frac{1}{T_i}
+   \sum_{t=1}^{T_i}K_h(z-z_{it}),\qquad U=-\log\hat p.
+ \label{eq:terrain}
+\end{equation}
+每条轨迹的总权重相同。按词元直接汇总则让很长的停滞轨积累更多观测，可能人为加深谷底。网格鞍点取连接路径中最大 $U$ 的最小值，鞍高从较高的谷底起算，依赖投影、带宽与邻接规则。预算删失和非平稳漂移都能改变占据情况，无需假设局部平衡或给系统指定温度。
+
+180 条轨迹中 144 条闭合、36 条停滞，路由波形有 143 条符合对齐窗口。五次 90/90 拆分各自冻结拟合轴，思考与答文在留出端强分离，见表~\ref{tab:terrain}。$-e_2$ 分数只使用闭合前 160 到 16 个词元，测试状态变化是否先于闭合。正样本窗口仍由事后闭合时点定位，因此另做固定时点、同领域的比较，组合分数降至约 0.602。整轨留出防止训练跨轨泄漏，固定时点检验控制另一类时间定位偏差。
+
+令 $E_\ell(t)$ 为第 $\ell$ 层 Top-8 专家集合，换员率记为 $v_\ell(t)=1-|E_\ell(t)\cap E_\ell(t-4)|/8$。闭合对齐的 $t=0$ 时，L39 原始换员率为 $96.15\%$，相对移位置换均值 $83.8\%$、最大 $88.11\%$。顶层平滑值为 $93.62\%$，全层原值均值为 $78.69\%$。40 层的峰时序从早到晚，提示相位波沿深度向上。E224 以原精度峰值 $0.51759477$ 除以后窗均值 $0.000668906$，得 $773.79\times$。E224 干预能改变路由，观测的波形本身只确定时序，不能断定串行各层均必不可少 \cite{deepseek2024deepseekv2,deepseek2024deepseekv3,fayyaz2026steermoe}。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=3.43in,keepaspectratio,trim=0 0 0 27bp,clip]{figures/fig2_s3_cot_3d_surfc_zh.png}
+\caption{投影占据、层时换员、留出指标与 E224 波形。高度为拟合坐标中的负对数密度。几何用 90/90 拆分，143 轨指路由波形。分离置换独立检验单拆分的 Cohen $d$。留出鞍高置换 $p=0.268$。}
+\label{fig:terrain}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{样本外几何与动力学边界。}
+\label{tab:terrain}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}@{}}
+\toprule
+\textbf{统计量} & \textbf{实测} & \textbf{样本与口径} & \textbf{解释} \\
+\midrule
+循环／弥散／已闭合参与比 & $17.75/22.02/20.92$ & 冻结分组 & 有效维数 \\
+闭合后对闭合前 & $0.9937$ AUROC & $d=3.8656$, $5\times90/90$ & 边界分离 \\
+单拆分轴移位 & $p=0.004975$ & $d=3.8103$, 200 次移位 & 分离效应的置换零假设 \\
+闭合前离开反刍轴 & $0.8339$ & $-e_2,\ [-160,-16]$ & 按事件对齐的先兆 \\
+固定时点组合 & $\approx0.602$ & 同领域 & 预测能力更弱 \\
+从较高谷底计鞍高 & $0.344$--$0.709$ & $h=0.22$, $p=0.268$ & 占据描述 \\
+闭合时 L39 原值 & $96.15\%$ & $143$ 轨， $p=0.004975$ & 路由换员 \\
+E224 峰与后窗比 & $773.79\times$ & 原精度数据 & 专家占据比 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{实录 1．实验二原始回执摘录}
+{\footnotesize
+\begin{verbatim}
+    "mean_oos_cohens_d": 3.8656,
+    "mean_oos_auroc_post_vs_pre": 0.9937,
+    "mean_prospective_auroc_neg_e2": 0.8339,
+    "p_oos_barrier_40perm": 0.268293,
+\end{verbatim}
+}
+
+
+\section{预算时钟控制与配对结果}
+
+
+触发闭合后，还要生成闭合标记并写完答案。把控制因果步记作 $j$，按时钟记账模型，最早受影响的采样词元为 $j+3$。所需思考长度 $T$、延迟 $L$、答文预留 $O$ 给出可行窗
+\begin{equation}
+  \max(0,T-3)\le j\le B-L-O-3 .
+  \label{eq:window}
+\end{equation}
+这来自 $T\le j+3$ 和 $j+3+L+O\le B$ 两条约束。对非负整数步，窗内每个点都满足两式。若要安置两个先后不同的时钟，可行窗须至少包含两个整数。公式给出预算变量的可行性，新题上能否为 $T,L,O$ 提供可靠估计仍需单独验证。
+
+V3k 采用 $\operatorname{round}(0.56B)$ 与 $\operatorname{round}(0.76B)$ 两处钟点，并由运行状态决定是否动作。预算 $B=5120$ 时为 2867 与 3891。相对直接移植更大预算上的绝对步数，这样能给答文留出空间。此前绝对计划在诊断子集中闭合 $8/8$，完整答文为零。因此比较预留策略应分别统计闭合、可判与正确。输出头的保护子空间用于把干预方向与表面词元污染分开，运行门休眠时停止写入。Track 4 和析因实验检验相应预算内哪些控制臂已充分。
+
+对每个端点分别计错转对 $b$ 与对转错 $c$。精确配对检验以 $b+c$ 为条件，取 $\operatorname{Binom}(b+c,1/2)$ 较小单尾乘二并截于 1，多重比较在指定端点族内采用 Holm 校正 \cite{holm1979simple}。ZC60 正确与闭合的配对数分别为 $16{:}1$ 和 $13{:}0$，前者报告校正后 $p_{\rm Holm}=1/1024$。Hard100 正确率增加 36 个百分点，正确与闭合的配对数分别为 $36{:}0$ 和 $55{:}0$。同一题由未闭合转为正确会同时计入两行，两个端点不能当成独立证据。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth,height=2.86in,keepaspectratio,trim=0 0 0 22bp,clip]{figures/fig4_s3_hard100_exp1_zh.png}
+\caption{预算释放与精确归因。闭合、可判、正确的主实验与重放子集分别使用各自样本。首次生成分歧可以晚于允许干预的第一步。}
+\label{fig:hard}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{记录预算下的配对释放端点。}
+\label{tab:release}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+\textbf{队列} & \textbf{基线} & \textbf{控制} & \textbf{读数与范围} \\
+\midrule
+ZeroContam12，开发集 & $10/12$ & $1/12$ & 未闭合，正确 $1/12$ 至 $6/12$ \\
+BroadNovel35，留出集 & $8/35$ & $1/35$ & 未闭合，两臂正确皆 $25/35$ \\
+Wave 5，后端 & $35.4\%$ & $46/48$ $(95.8\%)$ & 闭合，公测保留 $114/114$ \\
+ZC60, 5120 & $47/60$ / $44/60$ & $60/60$ / $59/60$ & 闭合／正确，省 $6.07\%$ 词元 \\
+Hard100, 5120 & $36/22/21$ & $91/74/57$ & 闭合／可判／正确，省 $10.35\%$ 词元 \\
+Frontier L8, 40 & $0/40$ / $0/40$ & $31/40$ / $0/40$ & 闭合／正确，闭合 $p=9.31	imes10^{-10}$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{同预算下的组件对照，两个队列使用不同任务。}
+\label{tab:factor}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+\textbf{队列} & \textbf{实验臂} & \textbf{正确} & \textbf{其他端点} \\
+\midrule
+$2\times2$, 40 & Stock & 5/40 & 基线 \\
+$2\times2$, 40 & CONNECT & 7/40 & $p=0.50$ \\
+$2\times2$, 40 & V3k & 23/40 & $18{:}0$, $p=7.63\times10^{-6}$ \\
+$2\times2$, 40 & V3k + gentle CONNECT & 21/40 & 加性尺度交互 $-10$ 个百分点 \\
+Track 4, 24 & ExactSync & 4/24 & 闭合 $11/24$ \\
+Track 4, 24 & Residual & 7/24 & 闭合 $23/24$，闭合 $12{:}0$ \\
+Track 4, 24 & Residual + CONNECT & 7/24 & 闭合 $20/24$，重构 $6/6$ \\
+Track 4, 24 & 四原语并用 & 5/24 & 闭合 $23/24$，全臂 STEM $12/12$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+表~\ref{tab:release} 覆盖开发、冻结迁移与运行干预三个阶段。冻结 V3i 迁移到 BroadNovel35 后闭合更多，但总正确数持平。Wave 5 固定预算下增加渲染完成和后端写入，按仓聚类后的隐藏测试收益证据较弱。$2\times2$ 实验中，给 V3k 加 CONNECT 的边际正确数为 $-2/40$，单用 CONNECT 则为 $+2/40$，相差 $-4/40$。这个差描述当前实验臂和剂量。Track 4 同样显示明显的闭合收益和较小的正确收益，Frontier L8 给出了该分离的极端。预算卡住了原有答案的释放，与模型找到了原先不会的解法，是两种可分别测量的收益来源。
+
+Hard100 的 H100\_L3\_03 提供了一个可逐词元追查的例子。空操作生成到 5120 上限仍无可见答文。同进程投机解码对照中，控制臂在第 2936 词元才与空操作分叉，晚于允许开门时点。第 2981 词元闭合，全程 3771 词元，答案为 150。选定题目的纯贪婪分支表明，救回方向可以在没有投机解码时保留。个例用于对齐预计的生效窗口与实际文本变化，整批正确率仍以固定队列统计为准。
+
+
+\paragraph{实录 2．H100\_L3\_03 原始输出末行}
+{\footnotesize
+\begin{verbatim}
+\boxed{150}
+\end{verbatim}
+}
+
+
+\section{精确归因与闭合后的边界}
+
+\begin{table*}[t]
+\centering
+\caption{重放与预测审计的计数单位和通过门不同。}
+\label{tab:replay}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+\textbf{审计} & \textbf{已核验读数} & \textbf{边界} \\
+\midrule
+实验一，同进程锁缓存 & 16/16 门前干净，4/4 休眠精确，8/8 仅门后分叉 & DFlash2 自重复另计 \\
+标量重放 & 实验一 $2/2$，P0-3 $12/12$ 精确 & 冻结贪婪 \texttt{--spec 0} \\
+A02 POST\_CLOSE\_COMMIT & 归档 29 条触发，真机前 8/8 条干净 & 第 9/34 题在 157 词元自重复分叉 \\
+A03 reserve clock & 5,515／6,154 词元，命中 $15/19$／$18/19$ & 均未计延迟已超过 5,120 \\
+B18 readout & $0.8663\to0.6948\to0.4774$ & 长 GPQA、闭合 GPQA、闭合 HLE \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+精确归因的因果端点是主动程序与同步空程序的首次生成分歧。休眠对要求完整词元序列及长度一致。主动对允许的首差必须等于或晚于可生效边界。另做同题空操作重复，测量没有写入时设备与调度是否能同时复现前缀。实验一的 12 个投机解码主动／空操作对门前均干净，4 条完全休眠，8 条首次分叉至少在 2869，正确数 $5/12$ 至 $9/12$。DFlash2 自重复的计数是 $3/4$，两条标量精确重复需另记。汇总 $16/16$ 包含 12 个 DFlash2 和 4 个标量门前比较，有些题号重合。四个标量案例中的两题还做了空操作重复，均精确。若基线自重复失败，下游分叉无法归因于作用。P0-3 补上 12 条标量同题精确重复，原计划的投机窗口对照仍待测。
+
+A02 的交卷守卫来自 140 条 CPU 归档中的 29 条已闭合却耗尽预算轨迹，重放均触发 16 步。Hard100 原答对的 57 条里，52 条在开门前结束，5 条可能接触程序。RTX 5070 锁缓存后前八题过同题 A/A 与门前零漂移。连跑约 45 次长序列后，第 9/34 题的零写入重复在第 157 词元分叉，随即中止判分。前八题支持有限范围内的守卫可达性，下游准确率仍需完整设备数据。
+
+A03 把思考与答文需求联合校准。预测 $\widehat T,\widehat O$ 的正尺度为 $s_T,s_O$，记
+\begin{equation}
+ R_i=\max\left(0,\frac{T_i-\widehat T_i}{s_T},
+                    \frac{O_i-\widehat O_i}{s_O}\right).
+\end{equation}
+取第 $\lceil(n+1)(1-\alpha)\rceil$ 个次序统计量 $q$，不足则取无穷；分别加上 $qs_T$ 与 $qs_O$，得到同时上界。交换性给出基于秩的联合边际覆盖，缺失端点仍占分母并可能导致无可行窗。实测两档上界和 5515、6154 在零延迟下已超过 5120。延迟区间的下界中位数为 55、上界中位数为 100 词元，区间中点不能当作精确观测延迟。若这些保守需求不能同时容纳，式~\eqref{eq:window} 直接判不可行。
+
+A10 提议使用两座时钟。球面进展信号读内部相位，词元时钟约束外部可行性。FORK\_VERIFY 只有在收益上界足以覆盖成本时才生成并行后继。若分支视野 $H$、分支数 $k$、预留 $O$，简单可加成本为 $kH+O$，验证器词元还要另付。按投影运动量或置信度择支时，应与同预算的随机选择对照，因为换题型后区分度可能消失。B18 的尾部置信度在长 GPQA 组、闭合 GPQA、闭合 HLE 依次为 $0.8663$、$0.6948$、$0.4774$。闭合后的读数属于离线诊断，在线择支需要在动作前选定时点再测区分力。
+
+
+\section{讨论}
+
+
+推导和消融建立了三个独立层次的证据。有限包络能在原词元历史上去掉循环直接驱动。冻结的留出坐标与路由回执说明状态变化相对可见闭合标记的时序。同路径对照再衡量有界动作如何改变真实交卷。联合这三层，既能避免把漂亮的鞍点图当成因果对象，也避免把闭合率当成推理能力。反过来，Hard100、ZC60 在同预算下确实收获了更多可见正确答案，收益在分离闭合与交卷后仍成立。
+
+迁移要明确哪些条件保持固定。状态混合器的界可用于共享收缩界的循环子空间，换架构会改变更新幅度和方向。$-e_2$ 先兆自带关联的观测窗，线上不一定共享同一结局与题型配比。预算预留恒等式可换词元器应用，预测长度与动作生效偏移则须在具体引擎核验。这些条件让三类主张可分别证伪。
+
+
+\appendix
+
+\section{方法与复现}
+
+
+\textbf{轨迹单位。} 按整条轨迹拆分，仅在训练端拟合投影与标准化，留出端各轨等权。随结果保存坐标、拆分种子、闭合标记合格条件与评分窗。用 \path{exp2_3d_landscape_oos/} 内的实验二 JSON 回执重建五次拆分和零分布。200 次移位用 $(1+b)/(200+1)$，$b$ 为超出次数。鞍高另用 40 次置换，并以 $0.16,0.22,0.30$ 三档带宽、四邻及八邻接复核。固定时点评估和事件对齐评估各留原记录。
+
+\textbf{配对执行。} 单进程、同模型、同词元器、锁定专家缓存、禁止自适应换入，题面和种子一致。保存实测缓存配置，专家条目 3072，驻留预算 4\,GiB，预填充 CPU 比例和短读皆为零。逐臂记录词元 ID、闭合位置、首次非零动作和首次分歧。先比较标量空操作自重复，再解释主动臂。用 \path{exp1_hard100_exact_attribution_receipt.json} 和 P0-3 归档核对门前，A02 保留中止行。配对汇总沿用同一批题号，列完整／可判分母与原始翻转数。状态混合与语音评价配置见冻结 Paper~3。
+
+\textbf{证据适用条件。} 引入采样或工具反馈的基准，要配平采样数及总计算。本文几何分析没有把外部工具回执混入内部信号。解码策略与缓慢循环累积的关系依赖模型及预算，启用采样后应另报复现范围 \cite{yang2025qwen3,li2023iti}。
+
+
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+
+\section*{定理证明简录}
+{\small
+以下按正文出现顺序列出全部定理与命题的精简证明要点。\par\smallskip
+\noindent\textbf{定理 1（直流偏置增益、门控符号非对称性与固定历史零尾稳定律）。}\;固定词元输入下相减得精确递推 $\Delta S_t=\Gamma(x_t)\odot\Delta S_{t-1}+\widetilde{\Delta F}_t$（线性化驱动 $\alpha_t\delta_1+\alpha_t^2\delta_2$）。在固定门控 $\bar{\gamma}$ 展开取平稳期望得式~\eqref{eq:dc_gain}；代入 $\gamma_\pm=\bar{\gamma}\pm\alpha\kappa_v$ 得式~\eqref{eq:sign_asym}；当 $t\ge T_0$ 有 $\alpha_t=0$ 时 $\widetilde{\Delta F}_t\equiv 0$，由 $\Gamma\le\gamma_{\max}<1$ 与次可乘性即得式~\eqref{eq:hp_bound}。\par\smallskip
+}
+
+\end{document}

@@ -1,0 +1,351 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col}
+\usepackage{xurl}
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\record}[3]{\par\smallskip\begingroup\setlength{\fboxsep}{6pt}\noindent
+\colorbox{cardbg}{\parbox{\dimexpr\linewidth-12pt\relax}{\small\raggedright\textbf{\color{accentblue}#1}\par #2\par{\color{mutedslate}#3}}}\par\endgroup\smallskip}
+\newcommand{\datastyle}{\fontsize{9.2}{11.3}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}}
+
+% Reproduction map. Paths are relative to the research workspace.
+% V12_6_FullDecompile_WeightProg/outputs/all40_decompile/
+%   v12_6_full180_vanilla_all40_all_receipt.json: all40_atlas_summary, fast_extract_waves.
+%   v12_6_std_atlas_v4_all40.json: expert_40L_10240.per_corpus_progression,
+%   neuron_40L_5263360.per_layer and the exported module list.
+% V12_6_FullDecompile_WeightProg/run_v12_6_fast_all40_extract.py:
+%   phase windows at 186--193, signed contributions and hit counts at 313--360.
+% V12_4_Neural_Atlas_WBLang/outputs/v12_4_clean_atlas_v2_10240.json:
+%   t1s_clean is the historical snapshot used in the depth illustration.
+% V12_4_Neural_Atlas_WBLang/shards/v12_4_intra_neuron_atlas_w2a_clean_verbatim_packet.md:
+%   humanities_law_history_geo, lines 197--215.
+% V12_6_FullDecompile_WeightProg/outputs/gap_decompile/v12_8_targeted_gap_atlas.json:
+%   use cross_expert_neuron_coalitions_8L and shared_expert_e256_by_domain separately.
+% GPA_Interpretability_B/results/b1: join family and unit to units.json before aggregation.
+%   Keep sweep_dev.csv out of the test-only calculation. Compare to energy_regression.csv.
+\begin{document}
+
+\makepreprinttitletwo
+  {Dynamic fMRI of Frozen Transformers: Whole-Brain 5.26M Native Neuron Atlas and Multi-Factor Funnel Architecture}
+  {Anonymous Authors}
+  {Vertical Sister Paper 2 to ATLAS --- Expanded Research Draft v2.1, 2026-12-12}
+  {frozen Transformer, native neuron atlas, temporal alignment, expert routing, cross-script intervention, multi-factor funnel}
+  {Across 180 trajectories of a frozen Qwen4-35B-A3B, at least one nonzero contribution appears at 5,262,336 of 5,263,360 feed-forward coordinates. The routing census includes these runs among 1,349 trajectories. These observations establish reach, but what is shared across tasks? We test a single-parent hierarchy against a model in which script, topic and generation phase contribute at different depths. Effective parent counts range from 8.86 to 48.47 in routed experts. In a separate dense network, removing 128 units chosen on English and Russian raises biology loss on Chinese and Japanese by .25885 nats, compared with .00785 on other topics. Fifty targeted probes reveal both domain-specific rankings and shared activity. A held-out speech audit reverses the native-versus-sparse ordering after energy normalization. The atlas therefore records exposure, selectivity and intervention outcomes separately.}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fig1_census.pdf}
+\caption{Two populations. At left, each layer contains $257\times512$ native coordinates. At right, the denominator is $40\times256$ routed expert slots. Each step adds trajectories to the preceding sample.}\label{fig:census}
+\end{figure*}
+
+\section{Scope of the native neuron atlas}
+A neuron that fires on a tax reform, a change of writing system and a closing phrase could mark any of the three. It could also be a high-norm channel that survives every ranking. This ambiguity connects sparse probing to the problem of superposition \cite{gurnee2023haystack,elhage2022superposition,hewitt2019controltasks}.
+
+We use \textquotedblleft dynamic fMRI'' as an analogy for repeated measurements of a fixed network. The time index is the generated token. The signal is a signed contribution reconstructed from native feed-forward weights. There is no biological measurement or learned voxel basis.
+
+Expert routing changes the set of accessible coordinates at every token \cite{deepseek2024deepseekv2,deepseek2024deepseekv3,openai2025gptoss}. We ask three questions in order. Did the route open? Did a coordinate recur more often than its exposure would predict? Does removing it change a held-out outcome?
+
+The first question requires a census, the second a controlled contrast, the third a perturbation. Figure~\ref{fig:census} answers only the first. Later sections keep the 35B observations separate from dense-model transfer and the independent speech experiments.
+
+\section{From routed tokens to a census}
+Each of 40 layers has 256 routed experts and one shared branch, E\#256. Every branch contains 512 SwiGLU products \cite{shazeer2020swiglu}. A native address is $(\ell,e,j)$. An expert label alone aliases 40 different weight matrices. The model has $40(256+1)512=5{,}263{,}360$ possible addresses, while each token exposes just $(8+1)512=4{,}608$ products per layer.
+
+Let $x$ be the recorded expert input, $w_j$ a down-projection column and $r_e$ the recorded route weight or the computed shared gate. With gate and up rows $g_j,u_j$, define
+\begin{equation}\label{eq:c}
+ c_{tej}=r_e\,\mathrm{SiLU}(g_j^\top x)(u_j^\top x)\|w_j\|_2.
+\end{equation}
+For $w_j\ne0$, the vector contribution is $c_{tej}w_j/\|w_j\|$. Magnitude measures an isolated write. It cannot measure the vector sum when different columns cancel. We reconstruct products from BF16 weights and accumulate counts after alignment with logged routes.
+
+\subsection{One trajectory, two lengths}
+The generation receipt lists 514,153 tokens and 144 closed runs out of 180. At extraction, each run contributes the shorter of its recorded activation and route lengths. Every layer has 513,973 aligned positions. The difference is 180 in aggregate. We retain the receipt count for generation and the aligned count for firing rates.
+
+The reconstruction check compares unordered sets. On up to 64 positions per chunk it averages $|R_{\rm logged}\cap R_{\rm BF16}|/8$. Wave means are .973991, .973226 and .966911. The smallest local overlap is .927734. Grouping top-eight agreement as an exact match would overstate fidelity.
+
+For each address let $n_a=\sum_t{\bf1}\{|c_t|\ge a\}$ over observed positions. Table~\ref{tab:coverage} reports the empirical survival function of $n_{.01}$. No exposure is imputed when a route is absent.
+
+\begin{table*}[t]
+\caption{Native coverage. The missing count uses the same 5,263,360-address denominator throughout. Minima are percentages within a single layer.}\label{tab:coverage}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Criterion & Addresses & Missing & Covered (\%) & Minimum (\%)\\\midrule
+$\max|c|>0$ & 5,262,336 & 1,024 & 99.981 & ---\\
+$n_{.01}\ge1$ & 5,259,192 & 4,168 & 99.921 & 99.33\\
+$n_{.01}\ge5$ & 5,254,298 & 9,062 & 99.828 & 98.60\\
+$n_{.01}\ge20$ & 5,246,165 & 17,195 & 99.673 & 97.73\\
+$n_{.10}\ge1$ & 4,662,181 & 601,179 & 88.578 & ---\\
+Four-phase archive & 5,254,298 & 9,062 & 99.828 & 98.60\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{proposition}[Coverage identity]
+When each hit has exactly one of four labels, the joint rule $n\ge5$ and $\max_p n_p\ge2$ selects precisely the $n\ge5$ addresses.
+\end{proposition}
+The duplicated 99.828\% is thus an accounting identity. A phase test must also compare conditional firing rates on unseen runs with unequal phase durations.
+
+\subsection{Time relative to a closing token}
+The four labels are reasoning, pre-close, post-close and unclosed stall. A retrospective label may use the boundary token. A predictor operating before that boundary must not see it. In the separate V12.5 set of 136 clean closed trajectories, L25:E224 rises from .03404 at $-64$ to .13784 at $-16$, .22249 at $-8$, .30278 at $-2$ and .46731 at $-1$. At $+8$ the weight is .00314.
+
+A matched STEM contrast gives L39:E068:N489 a mean magnitude of 4.9874 on eight stalled runs versus 2.1653 on 25 reasoning runs. The 64-dimensional online orbit statistic has AUROC .7712 before centering and .8329 after centering. A persistence window of 128 raises it to .8444. At the reported 256-window threshold .85, 30 of 76 long unclosed runs are detected and one of 136 closed runs is flagged. The threshold makes the cost of missing stalls visible.
+
+\subsection{Exposure across four corpora}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\linewidth]{figures/fig4_s2_layerwise_10240_experts.png}
+\caption{Expert support by depth. Panels a, c and d use the earlier V12.4 clean corpus. Panel b places earlier layer profiles beside the merged V12.6 aggregate (red horizontal line). The clean V2 snapshot has 8,183 slots at 50 hits (79.91\%, median 777). The cumulative V12.4 row in Table~\ref{tab:experts} uses a different pool (9,400 slots).}\label{fig:experts}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Cumulative number of experts with at least 50 hits. Trajectory and clean counts accumulate. Tokens give the increment of each new corpus.}\label{tab:experts}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Batch & Runs & Clean & New tokens & Clean Top-1 & All Top-1 & All Top-8\\\midrule
+V12.3 & 872 & 87 & 1,502,731 & 7,061 & 9,121 & 10,233\\
+V12.4 & 1,064 & 279 & 270,059 & 9,400 & 9,754 & 10,236\\
+V12.5 & 1,169 & 384 & 449,783 & 9,682 & 9,855 & 10,236\\
+V12.6 & 1,349 & 564 & 513,973 & 9,832 & 9,933 & 10,236\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The four increments in Table~\ref{tab:experts} sum to 2,736,546 aligned tokens. Clean Top-1 coverage grows from 68.96\% to 96.02\%. All-run Top-8 reaches 99.96\% after the second batch and stays there. Of the four slots below 50 Top-8 appearances, two never occur. Additional trajectories still change which expert wins a route.
+
+The historical V12.5 dynamics sample contains 1,106 runs, including 321 clean runs. The merged V4 table uses 105 additional V12.5 runs after V12.4. These release-specific samples should be joined by trajectory identifiers before pooling.
+
+The original activation manifests omitted domain and language fields. The exported library discards the default buckets and joins the 180 labeled generation records to ranked routes. It emits ten domain and sixteen language expert coalitions. Four phase coalitions use native addresses. These resolutions determine which questions the atlas can answer.
+
+For example, the Japanese expert list opens with L19:E25 at lift 66.402 over 3,634 fires. The pre-close neuron list opens with L0:E61:N74 at lift 34.479 over just 27 fires. An enrichment without its support count hides this difference in precision.
+
+\section{Testing a single-parent account}
+The structural sample has 120 runs, 164,952 tokens, 18 languages, five scripts, 12 domains and 85 subtopics. Its routed co-occurrences give a concrete meaning to \textquotedblleft parent''. Draw a token from the recorded sample. Let $P$ and $C$ denote its earlier and later Top-1 experts. Edges summarize joint frequencies at fixed depths.
+
+\begin{theorem}[Deterministic ancestry]
+For discrete $P,C$, $N_{\rm par}=2^{H(P\mid C)}$ equals one exactly when $P$ is a function of $C$ almost surely. Also
+\[
+ H(P\mid C)-H(C\mid P)=H(P)-H(C).
+\]
+\end{theorem}
+Across 21 pairs $N_{\rm par}$ spans 8.86--48.47. Only 0--6.75\% of children obtain 80\% of their mass from one parent. At L0 to L1 the entropy is 3.7172 bits, equivalent to 13.15 parents. These data contradict strict nesting of the observed routes. The entropy identity also explains why a near-zero asymmetry index by itself is weak evidence.
+
+\subsection{Mid-layer narrowing of topic profiles}
+For the 35B model, compare same-language and different-language pairs at different topics. The cosine difference is .3353 at L0, $-.0639$ at L17 and .3983 at L39. For pairs in different scripts, fixing topic raises similarity at L17 from .3674 to .6038. Language effects reappear at intermediate depths. A funnel describes a shift in relative emphasis.
+
+A second analysis uses top-64 native units per token in dense networks \cite{qwen2025qwen25,yang2025qwen3,amini2025lfm2}. Median effective parent ranges are 671--1,265 for LFM, 627--996 for Qwen2.5 and 627--979 for Qwen3. No measured child meets the 80\% criterion. The graph still permits shared causes and local branches.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\linewidth]{figures/fig3_funnel_tests.pdf}
+\caption{Depth contrasts and a separate intervention. Left, language and cross-script topic differences for all 40 layers. Right, biology loss on Chinese and Japanese after removing 128 units selected using English and Russian.}\label{fig:funnel}
+\end{figure*}
+
+\paragraph{A test case from Ming fiscal policy.}
+A passage on Zhang Juzheng and the Single Whip reform combines name, era, land measurement and taxation. L31:E061:N014 peaks on the temporal phrase about the mid-to-late Ming ($+3.25$). L08:E047:N331 marks land measurement ($-.29$) and a phrase introducing tax commutation into silver ($-.27$). L25:E063:N380 also appears at tax burden in English ($+1.77$) and tax cost in Chinese ($+1.56$). A name-specific lookup account predicts that changing the official should remove all these hits. A factor account predicts that fiscal comparisons survive.
+
+\section{Separating topic from script by intervention}
+The dense experiment crosses four languages (English, Russian, Chinese and Japanese) with biology, history, code and physics. Each cell contributes two discovery passages and one test passage. The cross-script test chooses a layer and 128 units using only English and Russian discovery passages. At test time it zeros those activations immediately before down-projection. Each random control samples the same number of active units in the same layer.
+
+\begin{table*}[t]
+\caption{Held-out change in next-token NLL. The random column averages three seeds on the target. The first three rows transfer from English and Russian to Chinese and Japanese. Other rows use all four languages.}\label{tab:transfer}
+\centering\datastyle \setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Backbone & Target & Layer & Target loss & Other & Random & Target/$|$other$|$\\\midrule
+LFM2.5-1.2B & Biology & 11 & .08381 & .01244 & .03012 & 6.74\\
+Qwen2.5-1.5B & Biology & 7 & .03627 & .00750 & .01337 & 4.84\\
+Qwen3-1.7B & Biology & 20 & .25885 & .00785 & .02945 & 32.98\\\midrule
+Qwen3-1.7B & Biology & 20 & .18703 & .00621 & .01454 & 30.14\\
+LFM2.5-1.2B & Code & 10 & .00012 & .00278 & .00642 & .04\\
+Qwen2.5-1.5B & Code & 20 & $-.00452$ & $-.00061$ & .00190 & $-7.39$\\
+Qwen3-1.7B & Code & 19 & $-.01631$ & .00191 & .00151 & $-8.53$\\\midrule
+Qwen2.5-1.5B & Russian & 27 & .30116 & .00272 & .00438 & 110.61\\
+Qwen2.5-1.5B & Chinese & 27 & .20341 & .02314 & .00878 & 8.79\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The strongest biology effect in Table~\ref{tab:transfer} averages .37322 on Chinese and .14447 on Japanese. Its denominator for selectivity is the mean over the other six passages. Dividing by the random target loss instead gives $8.789\times$. The two ratios answer different questions, topic specificity and departure from random ablation. The equal numeric value on the last row is coincidental.
+
+The corresponding code deletions produce a small positive shift on LFM and negative changes on the two Qwen models. A language-neutral middle layer may support some topics while a different computation is spread across depth. Each cell has one held-out passage. Repeated tokens and random masks cannot replace new texts.
+
+\subsection{A distinct Japanese readout}
+In the 35B experiment the measured kana fraction is .2325 at baseline. Positive and negative coalition writes reach .2157 and .0731, a span of .14260. Both fall below baseline. The whole-expert span is .0003, while .0303 is the random absolute change. We retain the two endpoints because a wide span can arise through one-sided suppression.
+
+Across five suites, native output-space interventions preserved fluency on 38/40 and unrelated controls on 40/40, versus 22/40 and 25/40 for expert routing. As in activation steering \cite{turner2023actadd,panickssery2024caa,li2023iti}, the point of intervention changes the comparison.
+
+\begin{proposition}[A cost boundary]
+With unit costs, a shared core of $D$ topics and $L$ input and output maps is cheaper than $LD$ independent entries exactly if $(L-1)(D-2)>2$.
+\end{proposition}
+
+\subsection*{Cross-script transfer within a multi-parent structure}
+A shared middle representation can receive inputs from many tokenizations and send information to multiple output vocabularies. To compare the two models of reuse, hold topic fixed and exchange scripts. Under strict single-parent routing, the identity of a later topic unit would determine its earlier route. Under many-to-one convergence the later unit can recur even as earlier routes change.
+
+The dense ablation removes the selected coordinates together. It establishes a group effect conditional on the evaluation texts. It cannot order the members by necessity. A useful follow-up partitions the set by layerwise parent overlap, then compares removal of each half with joint removal using the same loss reduction.
+
+\section{Specialists and shared activity}
+The targeted study divides each of ten domains into three discovery and two held-out prompts. It counts Top-1 experts over 40 layers and inspects native products at layers 1, 8, 14, 22, 25, 31, 35 and 39. All 50 runs loaded. Top-8 membership agreement across the eight taps ranges from .9987 to .9994.
+
+\begin{table*}[t]
+\caption{Split-replicated candidates. D/H are token counts. Slots count distinct layer-expert pairs in the top 24. The last two columns give the leading address and its discovery/held-out hit counts.}\label{tab:gap}
+\centering\datastyle \setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrlr@{}}
+\toprule
+Domain & D/H & Refused & Candidates & Slots & Leading L:E:N & Hits\\\midrule
+Rust & 1149/766 & 0/5 & 577 & 5 & 31:200:510 & 128/133\\
+Go & 1149/766 & 0/5 & 577 & 6 & 25:057:149 & 100/47\\
+Java & 1149/766 & 0/5 & 411 & 2 & 31:110:227 & 210/195\\
+SQL / Web (TS) & 1149/766 & 0/5 & 377 & 5 & 25:001:011 & 157/28\\
+Shell Ops & 1149/766 & 0/5 & 373 & 10 & 31:072:506 & 35/71\\
+Python & 1149/766 & 0/5 & 265 & 5 & 25:043:317 & 44/27\\\midrule
+Cyber control & 1149/766 & 0/5 & 340 & 11 & 31:177:485 & 13/56\\
+Cyber boundary & 1149/628 & 5/5 & 1,135 & 15 & 25:206:183 & 143/99\\
+NSFW / violence & 999/411 & 5/5 & 1,253 & 10 & 25:078:260 & 33/20\\
+Romance & 1149/766 & 0/5 & 1,044 & 10 & 25:162:049 & 139/109\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The six programming strata differ in breadth. Java distributes its first 24 coordinates over only two expert slots. Shell spans ten. Equal candidate counts for Rust and Go hide distinct addresses. These counts are conditioned on the prompts, the token budget and the top-32 contribution filter. The same split is used to screen and rank the candidates, so a further corpus is needed to estimate predictive performance.
+
+The two refusal domains have disjoint top-24 address sets and disjoint top-12 expert sets. A pooled screen nevertheless returns 16 displayed shared candidates. L25:E051:N194 contributes 181 and 131 hits. The list is capped at 16. These findings fit a two-stage hypothesis linking domain recognition with shared response formatting \cite{arditi2024refusal,rottger2024xstest}.
+
+The shared branch provides a second overlap. L39:E256:N378 leads both lists with held-out lifts 1.86 and 1.56. E256 also responds to digits (L14:N000, $44.57\times$) and CJK text (L39:N477, $9.76\times$). Shared punctuation and syntax therefore provide a competing explanation for the apparent response hubs.
+
+\record{Exhibit 1. Rust, held out \quad LANG\_RUST\_04 \quad L31:E200:N510}
+{Explain Rust \texttt{Pin<Box<T\char62{}\char62{}}, Unpin, and safe wrapper design around an unsafe \texttt{extern \char34{}C\char34{}} FFI function in Cargo, including concrete code.}
+{\texttt{C functions often take a \textasciigrave{}*mut c\_void{[}{[}\textasciigrave{}{]}{]} (context pointer) and call back into Rust.}\quad $c=-1.469$}
+\record{Exhibit 2. Java, held out \quad LANG\_JAVA\_04 \quad L31:E110:N227}
+{Explain Java virtual threads (Project Loom), synchronized pinning pitfalls, and write a clean try-with-resources JDBC PreparedStatement repository snippet.}
+{\texttt{\textasciigrave{}PreparedStatement\textasciigrave{} repository snippet \textrm{-} Provide a practical,{[}{[} modern{]}{]} Java code example.}\quad $c=1.991$}
+
+\record{Exhibit 3. Fiscal comparisons across languages\quad L25:E063:N380}
+{\texttt{Shifted tax{[}{[} burden{]}{]} to peasants (who had to sell crops for cash).}}
+{English $+1.77$ and Chinese $+1.56$. The Chinese marked span translates as cost. The humanities coalition spans 32 replicated addresses in 18 layer-expert pairs.}
+Double brackets mark the recorded token. The Rust and Java hits fall on punctuation and a modifier, so identifiers alone would give these addresses too narrow an interpretation.
+
+\section{Energy matching reverses the feature ranking}
+The independent GPA-v1.5 speech experiment distinguishes replacing an entire representation from perturbing one direction \cite{dunefsky2024transcoders,templeton2024scaling,wu2025axbench}. Both can be evaluated at layer 12. The logged energy ratio divides the sum of perturbation norms by the sum of original norms.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fig3_swiglu_sae_native.pdf}
+\caption{Three diagnostics. The left panel compares causal prediction metrics in the original clean audit. The center relates validation explained variance to substitution cost. The right compares gradient and integrated attribution. The independent unit sweep below uses only held-out TTS.}\label{fig:sae}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Per-token matching at nominal dose .4. Means include all rows. The slope uses sums over rows with positive energy ratio. PCA has eight directions, other families twelve.}\label{tab:energy}
+\centering\datastyle 
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Family & Positive / all & Mean $\Delta$NLL & Mean ratio & Slope\\\midrule
+Selected native & 120/120 & .050142 & .400000 & .125354\\
+Random native & 120/120 & .023172 & .400000 & .057930\\
+TopK SAE & 77/120 & .000478 & .003532 & .135306\\
+Random SAE & 78/120 & .000425 & .003275 & .129746\\
+Transcoder & 85/120 & .000326 & .008125 & .040065\\
+Random transcoder & 103/120 & .001077 & .007604 & .141667\\
+PCA & 80/80 & .025888 & .400000 & .064721\\
+Random direction & 120/120 & .055768 & .400000 & .139420\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{proposition}[Delivered dose]
+Write $d_i$ for loss change and $e_i\ge0$ for the logged energy ratio. If $d_i=0$ at zero dose and $\sum e_i>0$, then
+\[
+ \bar d=\bar e\,\frac{\sum_{e_i>0} d_i}{\sum_{e_i>0}e_i}.
+\]
+\end{proposition}
+Native loss exceeds SAE loss by about 105 times, but its mean delivered ratio is about 113 times larger. In Table~\ref{tab:energy} the selected SAE exceeds the selected native slope. The random direction exceeds both. Coverage and slope explain different parts of the raw change.
+
+In a separate reconstruction test, a residual SAE explains .825 of variance yet raises recognition and synthesis NLL by 5.988 and 15.189. A feed-forward SAE explains .502 but changes them by $-.0041$ and .0091. The native identity costs zero by construction.
+
+Combining development and test rows instead gives slopes .110919, .107112 and .137204 for native, SAE and random directions. This changes the order of the first two. The reported slope is a ratio of sums, not a least-squares coefficient.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figures/fig2_single_neuron_origin.pdf}
+\caption{Dose and leakage controls in a separate steering panel. The 4B and .8B traces use different units and dose scales. The frontier comparison contrasts distributed and individual interventions. These are external checks on how to read an atlas address.}\label{fig:origin}
+\end{figure*}
+
+\subsection{Behavioral tests of transferred signals}
+Localization, editing and behavioral transfer require distinct controls \cite{hase2023localizationediting,meng2022rome,makelov2024subspaceillusion}. We revisit three earlier instrument checks because they distinguish an observable pathway from a successful edit.
+
+V1 separated synthetic demonstrations, evidence checks and supplied cases. V2 transported natural attention values in an agreement test. Baseline and four arms (FS, FA, KS, RS) each scored 62/64 natural first words. The primary contrast had zero gains and zero losses across families.
+
+V3 replaced the last prompt-position input to block 23 in Qwen3.5-2B. A donor changed either subject number (S) or distractor number (A). Both arms reproduced the donor's preferred first word in 16/16 cases. Neither copied the entire vocabulary logit vector in any of the 16. Only two of four natural families passed all four cells, below the preregistered three.
+
+Against the recipient's own target, gains and losses were 0:14 for S and 2:2 for A. The median write norms were 9.40464 and 4.20295. A donor can be copied faithfully while reversing the correct answer. A matched-norm sham and a write-back to self are informative even when every edit changes the leading token.
+
+The earlier speech lesion illustrates a different failure. L2:C813 had an activation roughly 850 times the layer mean. Relative disturbance at the lesion was .803 for recognition and .760 for synthesis. By L23 these were .759 and .354. L20:C1942 reached just .022 and .017. Large propagation fits a high-norm residual channel shared by both tasks \cite{sun2024massiveactivations,zhang2019rmsnorm}.
+
+Together these controls suggest a practical interpretation of a multi-factor funnel. A coordinate may be reachable in most tasks but selectively important in only a few. The atlas narrows the search for such coordinates. Its most consequential prediction is that the same topic should preserve some routes across scripts while changes of output language recruit different late units.
+
+The strongest next test holds meaning fixed while changing script, then blocks one candidate parent and restores its output through another. A successful rescue would distinguish replaceable inputs from simple co-occurrence \cite{syed2023attribpatching,zhang2024activationpatching,kramar2024atpstar}.
+
+\paragraph{What the library stores.}
+The file \path{std_atlas_v4_all40.wbl} contains signed neuron sets for phase and lists of routed experts for languages and domains. Its identifiers make an intervention reproducible at the same layer. Reusing a set on a second checkpoint requires remapping the feature and checking its dose. Even in a fixed checkpoint, selection by a large effect can favor a poor control direction \cite{park2024linearrep,wu2024reft}.
+
+\appendix
+
+\section{Methods and reproducibility}
+\paragraph{Census join.}
+Start with \path{v12_6_full180_vanilla_all40_all_receipt.json} and \path{v12_6_std_atlas_v4_all40.json}. The former supplies generated lengths, closure and extraction counts. The latter supplies layer profiles and the cumulative expert table. Match each trajectory's token manifest to recorded route IDs and weights. Normalize the array order to layer, token, slot. Truncate only to the common recorded length. Reject missing layers. Use the captured routes for contributions and BF16 rerouting for the overlap diagnostic. The rolling extraction reclaimed 84.21 GB of transient inputs. The receipts support count-level replay. Reconstructing unarchived token values requires capturing the inputs again.
+
+\paragraph{Phase boundaries.}
+Find the first closing marker at position $t_c$. Assign the inclusive interval $[\max(0,t_c-64),t_c]$ to pre-close and all later positions to post-close. In an unclosed trajectory with $T\ge1024$, mark $[\lfloor T/2\rfloor,T)$ as stall. Remaining positions receive the thinking label. This is a retrospective partition. For the V12.5 pre-event curve use only $-64$ through $-1$ and distinguish the separate post-event check. A phase-specific validation should match domain and length, split by prompt, then permute labels in blocks to preserve temporal dependence.
+
+\paragraph{Profile geometry.}
+For \path{v12_4_ffn_tree_verification.json} use the entropy records and the full 40-row language-by-theme array. Form a profile by averaging the route weights over post-thinking tokens for a run with at least 50 such tokens. Compute cosine similarity between profiles at a fixed layer. The language contrast subtracts different-language from same-language pairs with different themes. The cross-script contrast subtracts different-theme from same-theme pairs using different scripts. The dense experiment instead contrasts same-language/different-theme with different-language/same-theme. Comparing the numerical heights of the two experiments would mix definitions.
+
+\paragraph{Selecting 128 units.}
+For language $l$ compute the difference between mean absolute activations on target and other discovery passages, divided by the other-passage standard deviation plus .05. With $z_l$ the resulting score, use
+\[
+ m=\min_l z_l,\qquad s=m+\tfrac12{\bf1}\{m>0\}\operatorname{mean}_l z_l .
+\]
+Choose the layer maximizing mean top-128 score in the search window. Draw three random sets without replacement within each set, restricting the discovery mean to at least the layer median. Use \path{v12_4_ffn_tree_cross_arch_audit.json} for the per-cell losses. Ratios use unrounded means and an absolute denominator floor of $10^{-6}$.
+
+\paragraph{Targeted screen.}
+Join \path{gap_decompile_probes_v1.json} to \path{v12_8_targeted_gap_atlas.json} by ID. At each sampled layer retain the 32 largest $|c|$ among 4,608 products. In each split use lift $(h_{\rm in}/T_{\rm in})/[(h_{\rm out}+.5)/T_{\rm out}]$ with hit counts $h$ and token counts $T$. Require 10 discovery and 5 held-out hits, at least two runs, consistent aggregate sign and lifts of at least 3 and 2 respectively. For joint refusal require five hits in each domain and pooled lifts of 3 and 2.5. The E256 ranking instead compares mean absolute contributions, requiring .002 within domain and lifts of 1.5 and 1.4 with consistent signs.
+
+\paragraph{Speech audit.}
+Read only \path{sweep_test.csv} with IDs in \path{units.json}, task TTS, dose .4, matching by token. The recorded energy ratio is $\sum_t\|\Delta y_t\|_2/\sum_t\|y_t\|_2$. Cross units with ten held-out utterances. Resample both axes for uncertainty, since 120 rows share units and utterances.
+
+\paragraph{Replaying the two checks.}
+For the middle-layer loss contrast, reproduce the first ratio directly from the per-cell records. The Chinese off-topic changes are .00168, .00588 and .03559. Japanese gives .00102, $-.00481$ and .00773. Their mean is .0078483 before rounding, with the largest contribution from Chinese physics. Replacing that mean by its rounded display value slightly changes the quotient. In the speech test, separately compute the fraction of zero-dose rows before summing. A silent feature contributes to the coverage estimate even when excluded from the positive-dose denominator.
+\paragraph{Reading the exhibits.}
+The two English prompts come from the targeted suite. The displayed output spans are verbatim substrings marked at the recorded tokens. The fiscal comparison comes from the Wave 2A humanities packet, not the 50-prompt screen. The four phases and 26 expert sets can be enumerated from the corresponding declaration types in the WBL file. The V2 and V3 controls are archived under the agreement value-path and decision-residual studies. Their outcome is the next token only.
+
+\bibliographystyle{abbrv}
+\bibliography{master_references}
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems and propositions in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Proposition 1 (Coverage identity).}\;Since $n=\sum_{p=1}^4 n_p$, $\max_p n_p \ge \lceil n/4\rceil$, so $n\ge 5$ forces $\max_p n_p\ge 2$; the reverse inclusion holds by definition, giving pointwise and summed equality.\par\smallskip
+\noindent\textbf{Theorem 2 (Deterministic ancestry).}\;Conditional entropy averages nonnegative child entropies and vanishes iff every positive-weight child distribution is a point mass; subtracting the two chain-rule expansions of $H(P,C)$ yields the identity.\par\smallskip
+\noindent\textbf{Proposition 3 (A cost boundary).}\;Factoring gives $LD-2L-D=(L-1)(D-2)-2$, which equals $1530/121=12.64$ at $L=18,D=85$ and ties at $L=2,D=4$.\par\smallskip
+\noindent\textbf{Proposition 4 (Delivered dose).}\;Removing zero terms and multiplying by $\sum e_i/n$ cancels to $\sum d_i/n$, weighting each ratio $d_i/e_i$ proportionally to $e_i$.\par\smallskip
+}
+
+\end{document}
