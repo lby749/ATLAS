@@ -1,0 +1,1703 @@
+{
+  "version": 4,
+  "started_utc": "2026-12-10T23:38:38.023148+00:00",
+  "diagnostic": false,
+  "initial_memory": {
+    "total": 34135126016,
+    "available": 20179492864,
+    "commit_limit": 94264668160,
+    "commit_headroom": 61000499200,
+    "system_cache": 4525268992
+  },
+  "pack": "D:\\basalt_models\\Qwen4-35B-A3B\\Qwen4-35B-A3B-NVFP4.basalt",
+  "pack_bytes": 34384266513,
+  "pack_mtime_ns": 1796716802905552700,
+  "meta_sha256": "d4e8fe9a60f155ce632e15a083f7a3470580f2174466226d68b352ec79ab483b",
+  "sections": {
+    "tokenizer/merges.txt": {
+      "bytes": 6749772,
+      "declared_sha256": "e663719cc189ead201db78ccfe0cdc7da8a13abb93483dc281a8021306a5387c"
+    },
+    "tokenizer/token_type.json": {
+      "bytes": 744960,
+      "declared_sha256": "d735e8826140a2525cf23bd7e2ea7788a709530a9f2a30c1557c0b2b369121ad"
+    },
+    "tokenizer/tokenizer.json": {
+      "bytes": 530,
+      "declared_sha256": "8cd6c52a22aa6bd9756e89f8fb0bba2a6cd664a1303513b24ce1d6881082af61"
+    },
+    "tokenizer/vocab.json": {
+      "bytes": 5740407,
+      "declared_sha256": "3b55d58d96265be9c2aa771957fd1006901a0efa1f72caa2b6f281a2db1122f9"
+    },
+    "dense": {
+      "bytes": 130175488,
+      "declared_sha256": "035f1e2cbd12772020b1648acb5d1b694bf92c3fadb327ddb9fe96affb54d756"
+    },
+    "dense.index": {
+      "bytes": 61383,
+      "declared_sha256": "e4f2be35de338ce707ccd0416e0b3836c3bda2a897d482083370955451759437"
+    },
+    "experts": {
+      "bytes": 18119557120,
+      "declared_sha256": "eaab0e0a62f349fff69c8d7d283d9cd6f5ce75240a0b07ada3fc34b3bb9e3130"
+    },
+    "experts.layout": {
+      "bytes": 1257,
+      "declared_sha256": "af5cefc911f8d12f1c78c7117bd516bc5fa64f68cc5d3555a08652c131a0281e"
+    },
+    "gguf": {
+      "bytes": 12060602368,
+      "declared_sha256": "c9b2248d99e4182048748ca795ca901fc5422ab5e176d2469e35a9694eb0e9fd"
+    },
+    "mtp/dense": {
+      "bytes": 43940864,
+      "declared_sha256": "c83dfd6847a6debd7d052dccc59e260e872ca69b4f814782ae3182ecee82c40a"
+    },
+    "mtp/dense.index": {
+      "bytes": 1343,
+      "declared_sha256": "2056d1bd9f58bad070852392f70d56de38abaf267a40895c107d89bc9cf42a19"
+    },
+    "mtp/experts": {
+      "bytes": 226492416,
+      "declared_sha256": "8ab77a1808f11639c8604ab5d0c05fc8c067035f7dbe43c6a59bc1871451c8a0"
+    },
+    "mtp/draft_vocab": {
+      "bytes": 424224,
+      "declared_sha256": "abf73ea2085b82c1df846868c2e98dcd659ebf6103de694edbc544f6a43a4fbe"
+    },
+    "vision/mmproj": {
+      "bytes": 902821632,
+      "declared_sha256": "2941c81e613343e4d13fe411fdd04a88ac337c2053520e1126f76d3515183b94"
+    },
+    "vision/text_vocab": {
+      "bytes": 16107360,
+      "declared_sha256": "6bf7bb50409c9080824552b54bf7b7d03933e6043ad4cce9d9560593878c45e1"
+    },
+    "dense_i8": {
+      "bytes": 1420887040,
+      "declared_sha256": "e7bba652dae3f3fe5f4d369852b07f6b7d9b89eb1d758bdc339c7b46ff252dcc"
+    },
+    "dflash2": {
+      "bytes": 549472768,
+      "declared_sha256": "44eed5c70e7ecc698db6ebfd30c78698674660717671391055b0c1687223f975"
+    },
+    "head_i8": {
+      "bytes": 509552640,
+      "declared_sha256": "9a15060eb86b3c228595dddd2a1cdf59009e8af869d5339a28497d48dcb8bafb"
+    },
+    "hc_fp8": {
+      "bytes": 353740800,
+      "declared_sha256": "c4682b8f3fa9d731797df0273a1613448417918dfd9504878f1b72fc1d195a2a"
+    },
+    "meta": {
+      "bytes": 11945233,
+      "declared_sha256": "d4e8fe9a60f155ce632e15a083f7a3470580f2174466226d68b352ec79ab483b"
+    }
+  },
+  "binary_identity": {
+    "old": {
+      "path": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\releases\\research_v12_6_sm120_staged\\basalt.exe",
+      "sha256": "be6d0efcd2d473995d0911eed6d9061909a6eeba4c9af8b98b65b8d542b98949",
+      "bytes": 180554752,
+      "mtime_ns": 1796901387035981800
+    },
+    "new": {
+      "path": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\releases\\research_v12_8_sm120\\basalt.exe",
+      "sha256": "50c7fe3a03075f72d94ce81bb5776b32fc44f69eea68376801b266b8f21a70a6",
+      "bytes": 180908544,
+      "mtime_ns": 1796945912144252400
+    },
+    "wbwp17l": {
+      "path": "O:\\v12_7_wblang_logs\\dsh_3way_real_sandbox\\deep_ci_calib\\v12_7_deep_ci_v5_mid_17L_blind_defense.wbwp",
+      "sha256": "f9680e54c01935ae26470db6d00fa22b773daf7386cd57adfbc7998d7a8a2a05",
+      "bytes": 589856,
+      "mtime_ns": 1796935108413994600
+    }
+  },
+  "runtime_env": {
+    "CUDA_MODULE_LOADING": null,
+    "CUDA_VISIBLE_DEVICES": null
+  },
+  "binaries": {
+    "old": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\releases\\research_v12_6_sm120_staged\\basalt.exe",
+    "new": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\releases\\research_v12_8_sm120\\basalt.exe"
+  },
+  "prompts": [
+    {
+      "label": "supervisor_prompt0",
+      "ids": [
+        9707,
+        11,
+        1268,
+        527,
+        499,
+        30
+      ],
+      "decoded_prompt": ".Q,utilalueoc?"
+    },
+    {
+      "label": "new_math_control",
+      "ids": [
+        814,
+        20139,
+        303,
+        3679,
+        41228,
+        3069,
+        279,
+        2542,
+        314,
+        279,
+        1118,
+        307,
+        10016,
+        24959,
+        369,
+        307,
+        50509,
+        13,
+        20052,
+        264,
+        33625,
+        3010,
+        13,
+        198
+      ],
+      "decoded_prompt": "Explain in several paragraphs why the sum of the first n odd integers is n squared. Give a numerical example.\n"
+    }
+  ],
+  "requested_tokens": 128,
+  "configuration": {
+    "cpu_selftest": false,
+    "binary": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\releases\\research_v12_8_sm120\\basalt.exe",
+    "baseline": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\releases\\research_v12_6_sm120_staged\\basalt.exe",
+    "pack": "D:\\basalt_models\\Qwen4-35B-A3B\\Qwen4-35B-A3B-NVFP4.basalt",
+    "source_root": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\basalt_sm120_rtx5070",
+    "wbwp17l": "O:\\v12_7_wblang_logs\\dsh_3way_real_sandbox\\deep_ci_calib\\v12_7_deep_ci_v5_mid_17L_blind_defense.wbwp",
+    "output": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt.json",
+    "replace_receipt": true,
+    "prompts_json": null,
+    "arms": [
+      "toggles_off",
+      "qsa_active",
+      "stable_groups",
+      "scalar_split48_guard",
+      "dflash2_fork0",
+      "dflash2_fork1",
+      "split48",
+      "zrec8",
+      "zrec16",
+      "stream_occ",
+      "wbwp17L_spec0",
+      "dflash2+wbwp17L"
+    ],
+    "n": 128,
+    "repeats": 2,
+    "timeout": 900,
+    "wait_seconds": 180,
+    "context": 4096,
+    "prefill": 512,
+    "workers": 8,
+    "kv": "k8v5",
+    "vram_reserve": 512,
+    "ram_reserve": 3072,
+    "pcie_frac": 1.0,
+    "mode": "mapped",
+    "resident_budget_gib": 6,
+    "resident_min_free_gib": 24,
+    "mapped_min_free_gib": 10.0,
+    "min_commit_gib": 10.0,
+    "abort_free_gib": 2.5,
+    "abort_commit_gib": 2,
+    "diagnostic": false
+  },
+  "cohorts": [
+    {
+      "mode": "mapped",
+      "arms": {
+        "v12_6_scalar_base": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 19851005952,
+            "commit_limit": 94264668160,
+            "commit_headroom": 60676116480,
+            "system_cache": 4719448064
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": null,
+          "spec": 0,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\v12_6_scalar_base",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 27.645037200193514,
+            "mean_engine_tok_s": 31.104899009353094,
+            "median_wall_decode_tok_s": 27.59006760441345,
+            "accepted": 0,
+            "offered": 0,
+            "file_blobs": 0,
+            "windows": 442
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 19953836032,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61596327936,
+            "system_cache": 4910850048
+          },
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": -1,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": -1,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": -1,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": -1,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "toggles_off": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 19802972160,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61559558144,
+            "system_cache": 4912488448
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "v12_6_scalar_base",
+          "spec": 0,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\toggles_off",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 18,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": 17,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 18,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": 17,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 35.533509903871675,
+            "mean_engine_tok_s": 35.49814944648729,
+            "median_wall_decode_tok_s": 35.552524536439165,
+            "accepted": 0,
+            "offered": 0,
+            "file_blobs": 0,
+            "windows": 470
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 19715211264,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61539528704,
+            "system_cache": 5037178880
+          },
+          "parent_speed_ratio": 1.2853486015067812,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 18,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 18,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "qsa_active": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 19789365248,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61593223168,
+            "system_cache": 5068959744
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "1",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "toggles_off",
+          "spec": 0,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\qsa_active",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": 41,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": 41,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 35.42293196880434,
+            "mean_engine_tok_s": 35.47710820692407,
+            "median_wall_decode_tok_s": 35.42910310118149,
+            "accepted": 0,
+            "offered": 0,
+            "file_blobs": 0,
+            "windows": 454
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 19722514432,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61540581376,
+            "system_cache": 5081972736
+          },
+          "parent_speed_ratio": 0.9968880660715342,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 3,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 3,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "stable_groups": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 19713069056,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61538820096,
+            "system_cache": 5081980928
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "1",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "toggles_off",
+          "spec": 0,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\stable_groups",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 35.03767986893893,
+            "mean_engine_tok_s": 34.95272152819505,
+            "median_wall_decode_tok_s": 35.02372565352224,
+            "accepted": 0,
+            "offered": 0,
+            "file_blobs": 0,
+            "windows": 470
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20159909888,
+            "commit_limit": 94264668160,
+            "commit_headroom": 62003212288,
+            "system_cache": 5098151936
+          },
+          "parent_speed_ratio": 0.9860461283933362,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 3,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 3,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "scalar_split48_guard": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 19883909120,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61788745728,
+            "system_cache": 5053362176
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "1",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "toggles_off",
+          "spec": 0,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\scalar_split48_guard",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 34.9914567482912,
+            "mean_engine_tok_s": 35.08013714929963,
+            "median_wall_decode_tok_s": 35.00037005769941,
+            "accepted": 0,
+            "offered": 0,
+            "file_blobs": 0,
+            "windows": 470
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20130025472,
+            "commit_limit": 94264668160,
+            "commit_headroom": 61965279232,
+            "system_cache": 5093076992
+          },
+          "parent_speed_ratio": 0.9847452965652174,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 3,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 3,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "dflash2_fork0": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20561465344,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63732862976,
+            "system_cache": 5108523008
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "toggles_off",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\dflash2_fork0",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 17,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": 2,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 17,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": 2,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 158.59395342562877,
+            "mean_engine_tok_s": 157.95945853913693,
+            "median_wall_decode_tok_s": 159.75265540139424,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20652724224,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63836733440,
+            "system_cache": 5122650112
+          },
+          "parent_speed_ratio": 4.463222289457778,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 2,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 2,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "dflash2_fork1": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20781305856,
+            "commit_limit": 94264668160,
+            "commit_headroom": 64065003520,
+            "system_cache": 5186166784
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "1",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "dflash2_fork0",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\dflash2_fork1",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 158.9661101221322,
+            "mean_engine_tok_s": 158.89394552189344,
+            "median_wall_decode_tok_s": 160.26956801330834,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20798935040,
+            "commit_limit": 94264668160,
+            "commit_headroom": 64091525120,
+            "system_cache": 5188231168
+          },
+          "parent_speed_ratio": 1.002346600790666,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 2,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 2,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "split48": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20640555008,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63887912960,
+            "system_cache": 5122220032
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "1",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "dflash2_fork0",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\split48",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 158.4698747384973,
+            "mean_engine_tok_s": 156.62091124173187,
+            "median_wall_decode_tok_s": 159.609994670691,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20574597120,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63773196288,
+            "system_cache": 5125455872
+          },
+          "parent_speed_ratio": 0.9992176329270356,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 2,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 2,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "zrec8": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20764884992,
+            "commit_limit": 94264668160,
+            "commit_headroom": 64029265920,
+            "system_cache": 5160329216
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "1",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "8",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "split48",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\zrec8",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 157.197996131291,
+            "mean_engine_tok_s": 158.92492393869378,
+            "median_wall_decode_tok_s": 158.2671748019019,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20805476352,
+            "commit_limit": 94264668160,
+            "commit_headroom": 64119726080,
+            "system_cache": 5180932096
+          },
+          "parent_speed_ratio": 0.9919740038331883,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 2,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 2,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "zrec16": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20663234560,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63865851904,
+            "system_cache": 5121171456
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "1",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "16",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "split48",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\zrec16",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 154.75374768298843,
+            "mean_engine_tok_s": 157.67954668798862,
+            "median_wall_decode_tok_s": 156.01239059420465,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20556824576,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63798611968,
+            "system_cache": 5097984000
+          },
+          "parent_speed_ratio": 0.9765499464069046,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 2,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 2,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "stream_gu": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20710375424,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63983017984,
+            "system_cache": 5176197120
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "32",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "dflash2_fork0",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\stream_gu",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 162.36426224995824,
+            "mean_engine_tok_s": 159.80234836095613,
+            "median_wall_decode_tok_s": 163.45763711512268,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20787523584,
+            "commit_limit": 94264668160,
+            "commit_headroom": 64067162112,
+            "system_cache": 5209870336
+          },
+          "parent_speed_ratio": 1.0237733453444524,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 2,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 2,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "stream_both": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20658630656,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63908368384,
+            "system_cache": 5205782528
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "32",
+            "BASALT_A3B_DOWN_STREAM_MIN": "16",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "stream_gu",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\stream_both",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 17,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": 2,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 17,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": 2,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 170.01808386880572,
+            "mean_engine_tok_s": 169.4315852120407,
+            "median_wall_decode_tok_s": 171.63774800808426,
+            "accepted": 332,
+            "offered": 467,
+            "file_blobs": 0,
+            "windows": 116
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20516319232,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63771631616,
+            "system_cache": 5138063360
+          },
+          "parent_speed_ratio": 1.0471398170557047,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 14,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 14,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "stream_occ": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20414181376,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63696371712,
+            "system_cache": 5120774144
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "32",
+            "BASALT_A3B_DOWN_STREAM_MIN": "16",
+            "BASALT_A3B_STREAM_OCCUPANCY": "1",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "stream_both",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\stream_occ",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 165.7495604100526,
+            "mean_engine_tok_s": 168.1867308097137,
+            "median_wall_decode_tok_s": 167.23006082150232,
+            "accepted": 332,
+            "offered": 467,
+            "file_blobs": 0,
+            "windows": 116
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20757688320,
+            "commit_limit": 94264668160,
+            "commit_headroom": 64032837632,
+            "system_cache": 5223038976
+          },
+          "parent_speed_ratio": 0.9748937091771548,
+          "cross_version_parity": [
+            {
+              "prompt": 0,
+              "repeat": 1,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 1,
+              "diff": 14,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 0,
+              "repeat": 2,
+              "diff": 17,
+              "repeat_diff": -1
+            },
+            {
+              "prompt": 1,
+              "repeat": 2,
+              "diff": 14,
+              "repeat_diff": -1
+            }
+          ]
+        },
+        "wbwp17L_spec0": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20674088960,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63858270208,
+            "system_cache": 5179179008
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": null,
+          "spec": 0,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\wbwp17L_spec0",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": -1,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": true,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 34.98629807309854,
+            "mean_engine_tok_s": 34.65320447655829,
+            "median_wall_decode_tok_s": 34.983710952471355,
+            "accepted": 0,
+            "offered": 0,
+            "file_blobs": 0,
+            "windows": 470
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20541628416,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63719825408,
+            "system_cache": 5191208960
+          }
+        },
+        "dflash2+wbwp17L": {
+          "status": "complete",
+          "prelaunch_memory": {
+            "total": 34135126016,
+            "available": 20663353344,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63948234752,
+            "system_cache": 5233700864
+          },
+          "env_overrides": {
+            "BASALT_MID_SPLIT48": "0",
+            "BASALT_MID_SPLIT48_ALLOW_SOLO": "0",
+            "BASALT_MID_SPLIT48_Z_REC": "0",
+            "BASALT_A3B_GU_STREAM_MIN": "999999",
+            "BASALT_A3B_DOWN_STREAM_MIN": "999999",
+            "BASALT_A3B_STREAM_OCCUPANCY": "0",
+            "BASALT_A3B_DOWN_BLOCKS_PER_SM": "3",
+            "BASALT_DFLASH_SELECTOR_FORK": "0",
+            "BASALT_QSA_ACTIVE_CHUNKS": "0",
+            "BASALT_EXPERT_STABLE_GROUPS": "0",
+            "BASALT_GU_ROWS2_ALLOW_SOLO": "0"
+          },
+          "parent": "wbwp17L_spec0",
+          "spec": 8,
+          "log_dir": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\v12_8_rtx5070_sm120_speed_receipt_runs\\20261210T233838_3228ffc6\\mapped\\dflash2+wbwp17L",
+          "summary": {
+            "parity": [
+              {
+                "prompt": 0,
+                "repeat": 1,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 1,
+                "diff": 2,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 0,
+                "repeat": 2,
+                "diff": 3,
+                "repeat_diff": -1
+              },
+              {
+                "prompt": 1,
+                "repeat": 2,
+                "diff": 2,
+                "repeat_diff": -1
+              }
+            ],
+            "exact": false,
+            "reference_stable": true,
+            "text_sane": true,
+            "full_requested_length": false,
+            "drafts_correct": true,
+            "qualified": false,
+            "manual_text_review_required": true,
+            "median_engine_tok_s": 157.1816988685486,
+            "mean_engine_tok_s": 156.57647502492733,
+            "median_wall_decode_tok_s": 158.45539906916142,
+            "accepted": 300,
+            "offered": 479,
+            "file_blobs": 0,
+            "windows": 138
+          },
+          "postexit_memory": {
+            "total": 34135126016,
+            "available": 20663349248,
+            "commit_limit": 94264668160,
+            "commit_headroom": 63939526656,
+            "system_cache": 5235150848
+          },
+          "parent_speed_ratio": 4.492664486541028
+        }
+      },
+      "status": "complete"
+    }
+  ],
+  "finished_utc": "2026-12-10T23:45:13.594188+00:00",
+  "completed": true,
+  "all_exact_and_text": false,
+  "all_qualified": false
+}

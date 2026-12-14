@@ -1,0 +1,201 @@
+{
+  "chrome": "158.0.8127.108",
+  "mat_sha256": "912ae88dc2e59d9f04cdd0a1e4eb76e01204732bd11472deccd561d1ba40d9ae",
+  "checks": {
+    "fig1_s1_rmsnorm_dit_en": {
+      "texts": 78,
+      "spans": 6,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        540.0
+      ],
+      "png": [
+        2880,
+        1440
+      ],
+      "fonts": [
+        "CambriaMath",
+        "SegoeUI",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 1223,
+      "embedded_fonts": true,
+      "forbidden_terms": 0,
+      "text_pairs": 3003,
+      "sha256": {
+        "svg": "186a96195a6eb4d405075477e0dd194be37512e9e3f80568378950c96ce57b6a",
+        "png": "11e58321c143950e235c9cd70e089441970c438e1605be04145e01ff55515c3e",
+        "pdf": "e36180a40cb3d0d224c72feecdf67cd0eced1c2846156fabb351fbf5a128e13f"
+      }
+    },
+    "fig1_s1_rmsnorm_dit_zh": {
+      "texts": 78,
+      "spans": 6,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        540.0
+      ],
+      "png": [
+        2880,
+        1440
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 1223,
+      "embedded_fonts": true,
+      "forbidden_terms": 0,
+      "text_pairs": 3003,
+      "sha256": {
+        "svg": "6b91d79a3e6313dde99bd41af239064c77d9b77a0523e6fd8a8dd4e4646dde6e",
+        "png": "4fd6106154fa880d77033614971793b933983e258a933ec2dcc90b21bc9317ad",
+        "pdf": "a084546775b5c7b6aca438d4d5f4f225fce3c20b0297ea5d9a8fee5bffb1bc7e"
+      }
+    },
+    "fig1_s3_cot_physics_en": {
+      "texts": 75,
+      "spans": 1,
+      "overlaps": [],
+      "outside": [],
+      "curve_points": 145,
+      "max_absolute_weight_error": 1.6254358969902682e-15,
+      "peak_offset": -1,
+      "peak": 0.5175947709517046,
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        540.0
+      ],
+      "png": [
+        2880,
+        1440
+      ],
+      "fonts": [
+        "CambriaMath",
+        "SegoeUI",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 1906,
+      "embedded_fonts": true,
+      "forbidden_terms": 0,
+      "text_pairs": 2775,
+      "sha256": {
+        "svg": "45aaad2c632ba5a2aaa3123ce3f098c8793a85c192d688bbbc8828a836d8b027",
+        "png": "f9272c87955a57ce4c23f276e804ab0e05c748b2856b7553a057cb2eafd2f772",
+        "pdf": "40c2b0fa934dee2bcd82233f58df9f22a41b51cd2bc4b49d8fc7aa4aac7cfd43"
+      }
+    },
+    "fig1_s3_cot_physics_zh": {
+      "texts": 75,
+      "spans": 1,
+      "overlaps": [],
+      "outside": [],
+      "curve_points": 145,
+      "max_absolute_weight_error": 1.6254358969902682e-15,
+      "peak_offset": -1,
+      "peak": 0.5175947709517046,
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        540.0
+      ],
+      "png": [
+        2880,
+        1440
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 1906,
+      "embedded_fonts": true,
+      "forbidden_terms": 0,
+      "text_pairs": 2775,
+      "sha256": {
+        "svg": "6604e5cfaa1096103c076baa0668917a0acdd020c655cf657affc4c393ca6a45",
+        "png": "795bb85a65594a6eac399eaf11a82e24834333cfd61ad38ec83cf146e94286dc",
+        "pdf": "1198189e14c26b35ad2cbde7efe26fcfa240f73f1fa8eefc5d67cb56256452dd"
+      }
+    },
+    "fig6_s4_forging_seq_en": {
+      "texts": 106,
+      "spans": 8,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        540.0
+      ],
+      "png": [
+        2880,
+        1440
+      ],
+      "fonts": [
+        "CambriaMath",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 418,
+      "embedded_fonts": true,
+      "forbidden_terms": 0,
+      "text_pairs": 5565,
+      "sha256": {
+        "svg": "40b10ab092377dcc1eb0e0d30c8bc2bc421a8f50b2be76ae769487b615497a65",
+        "png": "753fada6a0137b7bb4915b43b59f04c6f8d5aac6daa332f978d1badd40e446f2",
+        "pdf": "e3aa8d9b4d8d6478164bb1e41aa14f68133b69b4fe98774d0e6083f9345a1823"
+      }
+    },
+    "fig6_s4_forging_seq_zh": {
+      "texts": 106,
+      "spans": 8,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        540.0
+      ],
+      "png": [
+        2880,
+        1440
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 418,
+      "embedded_fonts": true,
+      "forbidden_terms": 0,
+      "text_pairs": 5565,
+      "sha256": {
+        "svg": "5cf7ca151033a85242c050e2765014eff0020f1a071c8dd93df3ab8136190e80",
+        "png": "0f777a7cc9905253af812c655babccbd09f6d85f8c63e625432f07d0aa6fad57",
+        "pdf": "d8865f82baf2ead5e59c7400ea7ebf1e66d4c3c76a114397bc66912c9e8b05e1"
+      }
+    }
+  }
+}

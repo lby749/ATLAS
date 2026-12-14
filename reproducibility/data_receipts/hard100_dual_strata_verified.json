@@ -1,0 +1,25 @@
+{
+  "n_total": 100,
+  "source_base_jsonl": "O:\\v12_7_wblang_logs\\hard100\\v12_7_hard100_heldout_exactsync_zerobank_b5120.jsonl",
+  "source_test_jsonl": "O:\\v12_7_wblang_logs\\hard100\\v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+  "strata": {
+    "stock_unclosed": {
+      "n": 64,
+      "base_correct": 0,
+      "test_correct": 21,
+      "test_closed": 55,
+      "wins": 21,
+      "losses": 0,
+      "mcnemar_exact_p": 9.5367431640625e-07
+    },
+    "stock_closed": {
+      "n": 36,
+      "base_correct": 21,
+      "test_correct": 36,
+      "test_closed": 36,
+      "wins": 15,
+      "losses": 0,
+      "mcnemar_exact_p": 6.103515625e-05
+    }
+  }
+}

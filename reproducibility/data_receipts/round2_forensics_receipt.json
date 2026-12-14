@@ -1,0 +1,1571 @@
+{
+  "date": "2026-12-11",
+  "generated_utc": "2026-12-11T21:56:04.159233+00:00",
+  "version": "1.1.0",
+  "root": "D:/Desktop/New folder (8)",
+  "cpu_only": true,
+  "basalt_executed": false,
+  "gpu_jobs_started": 0,
+  "interpreter": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 01:56:49) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.0",
+  "tokenizers": "0.23.3",
+  "raw_results": [
+    {
+      "cwd": "D:/Desktop/New folder (8)",
+      "command": "python -B -X utf8 -m unittest discover -s ATLAS_Lang/tests -v",
+      "rc": 0,
+      "tests": 28,
+      "run_log": [
+        "test_01_all_four_example_programs_compile_cleanly (test_atlas_lang.TestAtlasLangV1.test_01_all_four_example_programs_compile_cleanly) ... ok",
+        "test_02_standard_llm_controls_lower_to_openai_and_pytorch (test_atlas_lang.TestAtlasLangV1.test_02_standard_llm_controls_lower_to_openai_and_pytorch) ... ok",
+        "test_03_g1_singularity_shield_rejects_unprotected_l11_and_dit_b11 (test_atlas_lang.TestAtlasLangV1.test_03_g1_singularity_shield_rejects_unprotected_l11_and_dit_b11) ... ok",
+        "test_04_g2_subcritical_gain_cap_and_deadzone_tau (test_atlas_lang.TestAtlasLangV1.test_04_g2_subcritical_gain_cap_and_deadzone_tau) ... ok",
+        "test_05_g3_budget_clock_reserve_infeasible_fail_closed (test_atlas_lang.TestAtlasLangV1.test_05_g3_budget_clock_reserve_infeasible_fail_closed) ... ok",
+        "test_06_g4_state_filter_ortho_and_contraction_gates (test_atlas_lang.TestAtlasLangV1.test_06_g4_state_filter_ortho_and_contraction_gates) ... ok",
+        "test_07_g5_exact_mqfr_and_g6_exact_replay_conflicts (test_atlas_lang.TestAtlasLangV1.test_07_g5_exact_mqfr_and_g6_exact_replay_conflicts) ... ok",
+        "test_08_ban_think_close_conflict_and_space_path_sanitization (test_atlas_lang.TestAtlasLangV1.test_08_ban_think_close_conflict_and_space_path_sanitization) ... ok",
+        "test_09_legacy_wblang_primitive_aliases_and_stateful_gate_checks (test_atlas_lang.TestAtlasLangV1.test_09_legacy_wblang_primitive_aliases_and_stateful_gate_checks) ... ok",
+        "test_10_zero_exclamation_marks_in_readme_and_examples (test_atlas_lang.TestAtlasLangV1.test_10_zero_exclamation_marks_in_readme_and_examples) ... ok",
+        "test_bad_syntax (test_atlas_v11.TestHardening.test_bad_syntax) ... ok",
+        "test_cli_compile_and_validate (test_atlas_v11.TestHardening.test_cli_compile_and_validate) ... ok",
+        "test_native_penalty_spelling (test_atlas_v11.TestHardening.test_native_penalty_spelling) ... ok",
+        "test_nested_literals_and_comment_quotes (test_atlas_v11.TestHardening.test_nested_literals_and_comment_quotes) ... ok",
+        "test_no_silent_path_retarget (test_atlas_v11.TestHardening.test_no_silent_path_retarget) ... ok",
+        "test_numeric_checks_reach_compiler (test_atlas_v11.TestHardening.test_numeric_checks_reach_compiler) ... ok",
+        "test_plans_and_legacy_aliases (test_atlas_v11.TestHardening.test_plans_and_legacy_aliases) ... ok",
+        "test_ranges_and_literals (test_atlas_v11.TestHardening.test_ranges_and_literals) ... ok",
+        "test_replay_conflicts (test_atlas_v11.TestHardening.test_replay_conflicts) ... ok",
+        "test_infeasible_reference_windows_and_closed_endpoint (test_atlas_v11.TestNumeric.test_infeasible_reference_windows_and_closed_endpoint) ... ok",
+        "test_joint_conformal_max_not_two_separate_quantiles (test_atlas_v11.TestNumeric.test_joint_conformal_max_not_two_separate_quantiles) ... ok",
+        "test_joint_conformal_rank_and_censoring (test_atlas_v11.TestNumeric.test_joint_conformal_rank_and_censoring) ... ok",
+        "test_mqfr_adversarial_inputs (test_atlas_v11.TestNumeric.test_mqfr_adversarial_inputs) ... ok",
+        "test_mqfr_bruteforce_integers (test_atlas_v11.TestNumeric.test_mqfr_bruteforce_integers) ... ok",
+        "test_mqfr_strict_boundary_and_zero_bound (test_atlas_v11.TestNumeric.test_mqfr_strict_boundary_and_zero_bound) ... ok",
+        "test_rotations_reject_shear_reflection_nan_and_degenerate (test_atlas_v11.TestNumeric.test_rotations_reject_shear_reflection_nan_and_degenerate) ... ok",
+        "test_so_order_and_protected_span_are_distinct (test_atlas_v11.TestNumeric.test_so_order_and_protected_span_are_distinct) ... ok",
+        "test_window_bruteforce (test_atlas_v11.TestNumeric.test_window_bruteforce) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 28 tests in 0.603s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)",
+      "command": "python -B -X utf8 -m unittest discover -s V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close -v",
+      "rc": 0,
+      "tests": 16,
+      "run_log": [
+        "test_320b_dose_and_counts (test_forensics.TestArchives.test_320b_dose_and_counts) ... ok",
+        "test_blind_key_and_checkpoint_identity (test_forensics.TestArchives.test_blind_key_and_checkpoint_identity) ... ok",
+        "test_gear1_cold_start_same_run (test_forensics.TestArchives.test_gear1_cold_start_same_run) ... ok",
+        "test_gear1_counterexample (test_forensics.TestArchives.test_gear1_counterexample) ... ok",
+        "test_all_native_prompt_pins (test_replay.TestRecovery.test_all_native_prompt_pins) ... ok",
+        "test_corrupt_effects_and_scalar_latches (test_replay.TestRecovery.test_corrupt_effects_and_scalar_latches) ... ok",
+        "test_dry_runs_never_launch (test_replay.TestRecovery.test_dry_runs_never_launch) ... ok",
+        "test_engine_vector_and_wire (test_replay.TestRecovery.test_engine_vector_and_wire) ... ok",
+        "test_full_scalar_control_flow_fixture (test_replay.TestRecovery.test_full_scalar_control_flow_fixture) ... ok",
+        "test_opt_in_and_pinned_engine_abi (test_replay.TestRecovery.test_opt_in_and_pinned_engine_abi) ... ok",
+        "test_original_sources_and_archive_cohort (test_replay.TestRecovery.test_original_sources_and_archive_cohort) ... ok",
+        "test_prewrite_and_late_missing_tokens (test_replay.TestRecovery.test_prewrite_and_late_missing_tokens) ... ok",
+        "test_scoring_against_120_raw_outputs (test_replay.TestRecovery.test_scoring_against_120_raw_outputs) ... ok",
+        "test_scoring_contracts (test_replay.TestRecovery.test_scoring_contracts) ... ok",
+        "test_vm_closure_off_by_one_and_no_exposure (test_replay.TestRecovery.test_vm_closure_off_by_one_and_no_exposure) ... ok",
+        "test_zero_gain_and_bad_terminal_are_rejected (test_replay.TestRecovery.test_zero_gain_and_bad_terminal_are_rejected) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 16 tests in 3.552s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)/ATLAS_Lang",
+      "command": "python -B -X utf8 -m atlas_lang validate examples",
+      "rc": 0,
+      "results": [
+        {
+          "source": "examples\\01_standard_llm_structured_control.atl",
+          "ok": true,
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "code": "G7_PARTIAL_API",
+              "message": "API projection alone does not implement the complete program"
+            },
+            {
+              "level": "INFO",
+              "code": "COMPILE_OK",
+              "message": "ATLAS program 'StandardStructuredAgent' compiled cleanly with 1 warnings/notes"
+            }
+          ]
+        },
+        {
+          "source": "examples\\02_hard100_v3k_budget_clock_exact_replay.atl",
+          "ok": true,
+          "diagnostics": [
+            {
+              "level": "WARN",
+              "code": "G5_DECLARATION_ONLY",
+              "message": "Declared ratio only, no numeric certificate"
+            },
+            {
+              "level": "INFO",
+              "code": "G7_PARTIAL_API",
+              "message": "API projection alone does not implement the complete program"
+            },
+            {
+              "level": "INFO",
+              "code": "COMPILE_OK",
+              "message": "ATLAS program 'Qwen35B_BudgetClock_V3k' compiled cleanly with 2 warnings/notes"
+            }
+          ]
+        },
+        {
+          "source": "examples\\03_blind_defense_stateful_mtd.atl",
+          "ok": true,
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "code": "G7_PARTIAL_API",
+              "message": "API projection alone does not implement the complete program"
+            },
+            {
+              "level": "INFO",
+              "code": "COMPILE_OK",
+              "message": "ATLAS program 'BlindDefense_DeepCI_V6_Stateful' compiled cleanly with 1 warnings/notes"
+            }
+          ]
+        },
+        {
+          "source": "examples\\04_dit_fewstep_singularity_guard.atl",
+          "ok": true,
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "code": "G7_PARTIAL_API",
+              "message": "API projection alone does not implement the complete program"
+            },
+            {
+              "level": "INFO",
+              "code": "COMPILE_OK",
+              "message": "ATLAS program 'FluxKrea2_FewStep_DCSafe' compiled cleanly with 1 warnings/notes"
+            }
+          ]
+        },
+        {
+          "source": "examples\\05_post_close_commit_and_seq_mem.atl",
+          "ok": true,
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "code": "G7_PARTIAL_API",
+              "message": "API projection alone does not implement the complete program"
+            },
+            {
+              "level": "INFO",
+              "code": "COMPILE_OK",
+              "message": "ATLAS program 'AnswerAndMemory' compiled cleanly with 1 warnings/notes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)/ATLAS_Lang",
+      "command": "python -B -X utf8 -m atlas_lang compile examples/05_post_close_commit_and_seq_mem.atl --emit-json build/05.plan.json",
+      "rc": 0,
+      "certificates": {
+        "mqfr": [
+          {
+            "ok": true,
+            "status": "CERTIFIED",
+            "n": 2,
+            "failed": [],
+            "minimum_slack": "1/200",
+            "min_ratio_exact": "4/3",
+            "critical_index": 1,
+            "zero_bounds": 0
+          }
+        ],
+        "reserve_window": {
+          "ok": true,
+          "status": "FEASIBLE",
+          "think_cap": [
+            2500,
+            4416
+          ],
+          "vm_window": [
+            2497,
+            4413
+          ],
+          "answer_reserve": [
+            640,
+            2556
+          ],
+          "coupling": "think_cap + answer_reserve + latency <= budget",
+          "budget": 5120,
+          "think_upper": 2500,
+          "answer_required": 640,
+          "latency": 64,
+          "slack": 1916,
+          "required_budget": 3204
+        },
+        "vm_gates": [
+          2867,
+          3891
+        ],
+        "rotations": [
+          {
+            "ok": true,
+            "status": "CERTIFIED",
+            "reason": null,
+            "dimension": 3,
+            "rotations": [
+              {
+                "index": 0,
+                "orthogonality": 0.0,
+                "det": 1.0
+              },
+              {
+                "index": 1,
+                "orthogonality": 0.0,
+                "det": 1.0
+              }
+            ],
+            "commutators": [
+              {
+                "i": 0,
+                "j": 1,
+                "norm": 0.0
+              }
+            ],
+            "max_commutator": 0.0,
+            "commute": true,
+            "so_valid": true,
+            "product_orthogonality": 0.0,
+            "protected_fixed": true,
+            "max_protected_drift": 0.0,
+            "tolerance": 1e-08
+          }
+        ]
+      },
+      "ok": true,
+      "sha256": "175ed5a04f1c534ee5a60918ea841afa3c49ef6ca3ae5a75b69cd14eecbf77c6"
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)",
+      "command": "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\run_p0_controls_2_3_exact_replay.py --control 2 --dry-run",
+      "rc": 0,
+      "data": {
+        "mode": "dry-run",
+        "control": "2",
+        "n": 60,
+        "prompt_pins": 120,
+        "context": 10555,
+        "fixed12": [
+          "ZC60_PHY_05",
+          "ZC60_ALG_11",
+          "ZC60_CNT_05",
+          "ZC60_ALG_01",
+          "ZC60_ALG_07",
+          "ZC60_PHY_03",
+          "ZC60_NUM_02",
+          "ZC60_ALG_04",
+          "ZC60_ALG_12",
+          "ZC60_MAT_01",
+          "ZC60_PHY_09",
+          "ZC60_SYS_06"
+        ],
+        "budgets": {
+          "2560": {
+            "gates": [
+              1434,
+              1946
+            ],
+            "active_layers": 18,
+            "max_abs_cos": 1.167522917139812e-09,
+            "max_relative_norm_error": 1.8718973038289732e-09,
+            "bank_slot": 2,
+            "sha256": {
+              "geometric.bin": "c58b4db543b8559f87a5a3437a4fb3e5085c12ac9a7ecc0c421a14ebb89e1276",
+              "noop.json": "32628905637087ec1408cea05ac077da4d62a826ac1a350101331a4aaaff3f48",
+              "random.bin": "42130d831fa235790004cac891dcd91156c282f587ba8b25a9412b37326541bd",
+              "v3k.json": "cd2c55633199558703d6f45f850af69be5e13dff7632f25350b2ddfaab4ab14d",
+              "zero.bin": "44a4fabc85e89cb1375a2ad60a79645974316852117e4223dc42ff105909f21b"
+            }
+          },
+          "5120": {
+            "gates": [
+              2867,
+              3891
+            ],
+            "active_layers": 18,
+            "max_abs_cos": 1.167522917139812e-09,
+            "max_relative_norm_error": 1.8718973038289732e-09,
+            "bank_slot": 2,
+            "sha256": {
+              "geometric.bin": "c58b4db543b8559f87a5a3437a4fb3e5085c12ac9a7ecc0c421a14ebb89e1276",
+              "noop.json": "32628905637087ec1408cea05ac077da4d62a826ac1a350101331a4aaaff3f48",
+              "random.bin": "42130d831fa235790004cac891dcd91156c282f587ba8b25a9412b37326541bd",
+              "v3k.json": "4c305d8ad2c47f38c67b05b6277fb0e79e66d578d86ab8b0888ecc3cb8ae4ade",
+              "zero.bin": "44a4fabc85e89cb1375a2ad60a79645974316852117e4223dc42ff105909f21b"
+            }
+          },
+          "10240": {
+            "gates": [
+              5734,
+              7782
+            ],
+            "active_layers": 18,
+            "max_abs_cos": 1.167522917139812e-09,
+            "max_relative_norm_error": 1.8718973038289732e-09,
+            "bank_slot": 2,
+            "sha256": {
+              "geometric.bin": "c58b4db543b8559f87a5a3437a4fb3e5085c12ac9a7ecc0c421a14ebb89e1276",
+              "noop.json": "32628905637087ec1408cea05ac077da4d62a826ac1a350101331a4aaaff3f48",
+              "random.bin": "42130d831fa235790004cac891dcd91156c282f587ba8b25a9412b37326541bd",
+              "v3k.json": "b0c81847c0fdf002a972e23c456fa1b268bda5fdc97aa6dbdd98f91f3f767c75",
+              "zero.bin": "44a4fabc85e89cb1375a2ad60a79645974316852117e4223dc42ff105909f21b"
+            }
+          }
+        },
+        "launch_pins": [
+          "--spec",
+          "0",
+          "--short-read",
+          "0",
+          "--prefill-cpu-share",
+          "0",
+          "--reproducible",
+          "--adapt-swaps",
+          "0",
+          "--expert-cache",
+          "3072",
+          "--resident-budget-gib",
+          "4",
+          "--pool-workers",
+          "12",
+          "--prompt-cache",
+          "0",
+          "--prompt-cache-root",
+          "0",
+          "--suffix-draft",
+          "0"
+        ],
+        "block_size": 1,
+        "original_p0_3": "PENDING",
+        "control2": "UNRUN",
+        "scalar_repeat": "UNRUN",
+        "control2_trials": 720,
+        "scalar_trials": 0
+      }
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)",
+      "command": "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\run_p0_controls_2_3_exact_replay.py --control 3 --dry-run",
+      "rc": 0,
+      "data": {
+        "mode": "dry-run",
+        "control": "3",
+        "n": 60,
+        "prompt_pins": 120,
+        "context": 10555,
+        "fixed12": [
+          "ZC60_PHY_05",
+          "ZC60_ALG_11",
+          "ZC60_CNT_05",
+          "ZC60_ALG_01",
+          "ZC60_ALG_07",
+          "ZC60_PHY_03",
+          "ZC60_NUM_02",
+          "ZC60_ALG_04",
+          "ZC60_ALG_12",
+          "ZC60_MAT_01",
+          "ZC60_PHY_09",
+          "ZC60_SYS_06"
+        ],
+        "budgets": {
+          "5120": {
+            "gates": [
+              2867,
+              3891
+            ],
+            "active_layers": 18,
+            "max_abs_cos": 1.167522917139812e-09,
+            "max_relative_norm_error": 1.8718973038289732e-09,
+            "bank_slot": 2,
+            "sha256": {
+              "geometric.bin": "c58b4db543b8559f87a5a3437a4fb3e5085c12ac9a7ecc0c421a14ebb89e1276",
+              "noop.json": "32628905637087ec1408cea05ac077da4d62a826ac1a350101331a4aaaff3f48",
+              "random.bin": "42130d831fa235790004cac891dcd91156c282f587ba8b25a9412b37326541bd",
+              "v3k.json": "4c305d8ad2c47f38c67b05b6277fb0e79e66d578d86ab8b0888ecc3cb8ae4ade",
+              "zero.bin": "44a4fabc85e89cb1375a2ad60a79645974316852117e4223dc42ff105909f21b"
+            }
+          }
+        },
+        "launch_pins": [
+          "--spec",
+          "0",
+          "--short-read",
+          "0",
+          "--prefill-cpu-share",
+          "0",
+          "--reproducible",
+          "--adapt-swaps",
+          "0",
+          "--expert-cache",
+          "3072",
+          "--resident-budget-gib",
+          "4",
+          "--pool-workers",
+          "12",
+          "--prompt-cache",
+          "0",
+          "--prompt-cache-root",
+          "0",
+          "--suffix-draft",
+          "0"
+        ],
+        "block_size": 1,
+        "original_p0_3": "PENDING",
+        "control2": "UNRUN",
+        "scalar_repeat": "UNRUN",
+        "control2_trials": 0,
+        "scalar_trials": 24
+      }
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)",
+      "command": "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\run_a02_post_close_commit_exact_replay.py --dry-run",
+      "rc": 0,
+      "data": {
+        "mode": "dry-run",
+        "n": 34,
+        "prompt_pins": 68,
+        "cohorts": {
+          "exhausted": [
+            "H100_L3_02",
+            "H100_L3_06",
+            "H100_L3_10",
+            "H100_L4_01",
+            "H100_L4_16",
+            "H100_L4_19",
+            "H100_L5_13",
+            "H100_L6_01",
+            "H100_L6_13",
+            "H100_L6_18",
+            "H100_L6_19",
+            "H100_L6_21",
+            "H100_L6_22",
+            "H100_L7_01",
+            "H100_L7_02",
+            "H100_L7_08",
+            "H100_L7_11",
+            "L8_07_ramified-resultant",
+            "L8_10_Springer-slice",
+            "L8_20_brauer_decomp",
+            "L8_B12_03",
+            "L8_B12_06",
+            "L8_B12_09",
+            "L8_B3_03",
+            "L8_B4_07",
+            "L8_B5_02",
+            "L8_B5_09",
+            "L8_B6_03",
+            "L8_B7_11"
+          ],
+          "risk": [
+            "H100_L5_08",
+            "H100_L5_20",
+            "H100_L6_02",
+            "H100_L6_07",
+            "H100_L7_14"
+          ]
+        },
+        "device_trials": 170,
+        "bank_sha256": "2f8d931e2f60b89b7f17ec71f9808c6932e397ab0207eb016da80c38a418e698",
+        "launch_pins": [
+          "--spec",
+          "0",
+          "--short-read",
+          "0",
+          "--prefill-cpu-share",
+          "0",
+          "--reproducible",
+          "--adapt-swaps",
+          "0",
+          "--expert-cache",
+          "3072",
+          "--resident-budget-gib",
+          "4",
+          "--pool-workers",
+          "12",
+          "--prompt-cache",
+          "0",
+          "--prompt-cache-root",
+          "0",
+          "--suffix-draft",
+          "0"
+        ],
+        "arms": [
+          "v3k_noop_post_close",
+          "post_close_commit",
+          "post_close_random_orth",
+          "post_close_prompt_only"
+        ],
+        "vm_gate": 4736,
+        "first_possible_output": 4738,
+        "post_pulses": 16,
+        "scores": "UNRUN",
+        "same_prompt_arms": [
+          "v3k_noop_post_close",
+          "post_close_commit",
+          "post_close_random_orth"
+        ]
+      }
+    },
+    {
+      "cwd": "D:/Desktop/New folder (8)",
+      "command": "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\archive_forensics.py",
+      "rc": 0,
+      "data": {
+        "files": {
+          "D:/Desktop/New folder (8)/CROSS_REVIEW/README.md": "b75d643fb22a4e2d41b2e2e97efd15f1b43d4c462279af561e62898e70386c33",
+          "D:/Desktop/New folder (8)/CROSS_REVIEW/TO_A_LINE.md": "a0b11688c929c6c98e6bf6d91c03e1bb53c4fad5c28d25603d47771f1ef01343",
+          "D:/Desktop/New folder (8)/CROSS_REVIEW/TO_DIT_GROUP_V9_HANDOFF.md": "9373bba777c379404f2e2841f92db3c107570f3672552949c2f883cf9a65b03a",
+          "D:/Desktop/New folder (9)/科研资料空间/原始资料/Antigravity/Krea2/Krea2_V9真人34评分与笔触机理独立复核_20261129.md": "721d527e3c07d37952dc9b452fc7192440b7f393cd9e1bf2cc39b625cf978e94",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/V9_双审查核对与无混杂评测研究记录.md": "0305fe73d4f0b294e3982421a3b27e4a6806e9c70a5ec6b5c30a34865b417b63",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/V9_双端协作下一有限阶段计划_v1.1.md": "45668620effe8b37facea30e3dc64a7a0d039adecac6ac46d1a2ab8443a3bd3d",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/V9_批次3人机双盲对比与笔触光影根因诊断.md": "3a4afa94dd392cf04aa3e31dd59c191250b0a484ce04f655f4d66e9edd93408e",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/scripts/run_v9_atdan_dcsafe_eval.py": "b5cd21b59918973b75b5027cffee04eec2ad64927787ebbce9437f8985a34974",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_atdan_rawfp8_brush60_run/train_v10_atdan_rawfp8_brush60.log": "d3b2cc15cc62dfed9f621dfc5e90659e27096c8f021ff3fc6d88062ac10e0087",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_atdan_rawfp8_brush_run/train_v10_atdan_rawfp8_brush.log": "4a442691ba1c4e10f0f712771a084796cd0abd11d6a10fd6b6961c2f711b2446",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_raw_to_turbo_distill_run/train_v10_raw_to_turbo_distill.log": "bf0e2333a8202bcdc23412d26125a745f4817c7211067b5a020d69524d558959",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_agm_rawfp8/train_v11_agm_rawfp8.log": "3cd7bf4e113ac6a98cf58d0f4f661526fd345dbfc1e476fa470a417f013b9cef",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_atdan_rawfp8/train_v11_atdan_rawfp8.log": "01261f3b4ee15644cc74b8cf7b162c4276bbd3472d15802786966844b18d0e13",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_atdan_rawfp8/train_v11_atdan_rawfp8_r2.log": "1b85cfc2582991a11105f8df2e4969d858d057d469564f212a49b04fde1d936c",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_atdan_rawfp8/train_v11_atdan_rawfp8_r3.log": "cfd7227337c83b55d76d88412ad9f17e8afa2b3f70e43652d47b412da05bc162",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_atdan_rawfp8/train_v11_atdan_rawfp8_r4.log": "7d093475f464259fce8f902ec614268c78d23bd66cbbc48a9ba614751d337875",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_ruzhai_rawfp8/train_v11_ruzhai_rawfp8.log": "7b5bef81c59aa91a6ecf50f67bd4db3a646ffd9006cc9c8a60ea5cdbf3192c4d",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v11_theory_guided_breakthrough/train_ruzhai_rawfp8/train_v11_ruzhai_rawfp8_r2.log": "24e44ff553c875915d7e4e7bcd90f9534daef1134c25f0af836afb2e0e6c73d4",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_agm_rawfp8/train_v12_agm_stage1.log": "7691896da380aef0d125551a26e2e76afab9701296e1e5ab4d2a88ac08535552",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_agm_rawfp8/train_v12_agm_stage2.log": "8faacf2c2e54e2df4b339ef6e95e6689abb2f59613df390c8f81195ce4622904",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_agm_rawfp8/train_v12_agm_stage3.log": "28b586fdf11c77c8aff11f9783604766801360e6d3f8f7f395308b55fc528061",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_agm_rawfp8/train_v12_agm_stage3_gb5.log": "cc5428a6a668d689629caf6f82f1551bfc5b0397404eb00428a799f35b3c5438",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_agm_rawfp8/train_v12_agm_stage3_resumed.log": "09ed5976d439dbe073eba54ac3764e112e468cfa9381f4237d66cef2d1f477b3",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_atdan_rawfp8/train_v12_atdan_stage1.log": "819f5da55f7d5d12bfbc64cce3d7576602a2acd57e0f4b6bb6dc546ad514a002",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_atdan_rawfp8/train_v12_atdan_stage2.log": "728d3f6f050183038cd507878599d6a1e6b12a5e110cbb0b56e2f5c6f32f26ea",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_ruzhai_rawfp8/train_v12_ruzhai_stage1.log": "b4e87dc846655929f5acef20ade611852632bec7dadcffc75ad977769c8db814",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v12_clean_recovery/train_ruzhai_rawfp8/train_v12_ruzhai_stage2.log": "97c498cbb41a8e40b079d8d761ccac82e635797969eeaeb3e29d617e7bc7e9d2",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v13_controlled_breakthrough/train_agm_v13/train_v13_agm_stage1.log": "dff599b485e1f50570cf897badbfb88a40db36048b50080e398db6fcb661304b",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v13_controlled_breakthrough/train_agm_v13/train_v13_agm_stage2.log": "2ea93c6145990c71273a503a1d6a6a4c9863d5fc012135a79a09282f3ad00f72",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v13_controlled_breakthrough/train_atdan_v13/train_v13_atdan.log": "c4b9c8837de2cd76706402b0d88728049692e22980209e6c04848f0fbb039405",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v13_controlled_breakthrough/train_ruzhai_v13/train_v13_ruzhai.log": "532cfa50fc9773579f101dc89f4a18b3945bbb8a22a6f620c7a35b05fcc3c16b",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_agm_v14/train_v14_agm.log": "7da090706f820657037d25400dd0a32a05bd8571d4e9ad6326ec01bf8b42fdd5",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_agm_v14b_ask32/train_v14b_agm_ask32.log": "4e315bf350c921e262656a22fcd4501be9292fa088f7c42e4aecc4d04f70d568",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_agm_v14c_rawv8/train_v14c_agm.log": "889a03a5d351dca844b473616f679239c682a6f7a805b41d736354d182200cbf",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_agm_v14d_coh360/train_v14d_agm.log": "79e6dbdb8f558fe1307af2eebbf688cf1f6ba8ba63e5ec40ff78926a77a1f18f",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_agm_v14e_real19_anima16/train_v14e_agm_local.log": "444dd69249fae28c49b156b9120bd57e2cc4b508baa5c3f8e63bc5ec8b93a568",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_atdan_v14/train_v14_atdan.log": "e54af5fe6be45aa7197ea8a7448fe5d5527d0a872198291c873e024f25cc1a3c",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_atdan_v14c_coh360/train_v14c_atdan.log": "1dbe4f44cee5c6b022960cb3410f8c11b4183e319a8813ee005887a8c780237a",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_atdan_v14d_realanima36/train_v14d_atdan_local.log": "c861a9ea21979d306d2dcf1c645023db7ed12842379575b48eea09d406e7d4f8",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v14_singularity_breakthrough/train_ruzhai_v14c_coh360/train_v14c_ruzhai.log": "a9253d908b79ca2063a58574be562cd7a02cc59d2b7fd78f99db44fe21a9eb6f",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/agm_run/train_agm.log": "a4913efb6d3fb5b11a81c04e7a35e21a0ea1ab2e4d4e34c547ee1106b02b2a48",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/agm_warm_full_run/train_v8_krea2_agm_warm_full.log": "55391e430ccad878089ec9b99cab49eb913a32ef7b51fb838f04ed608629be2b",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/agm_warm_run/train_agm_warm.log": "021acd9cf6ccbca61ad6af7a81319c9d6b6bd393dab8ca88a44f93e497ff5d1a",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/atdan_run/train_atdan.log": "f33e7b8b7bbd31f5813aefae1c1b532202c2d9982e746fd2f43d49c97c000cd8",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/atdan_warm_full_run/train_v8_krea2_atdan_warm_full.log": "30762668ce8ece40e21561310788c59831fc0392f6182851b3dd4257d8335c2e",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/atdan_warm_run/train_atdan_warm.log": "5012fd07017473e9318edad330087048c99f0e5b3d09a52862562617890f4b7d",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/v9_atdan_rawfp8_dcsafe_run/train_v9_atdan_rawfp8.log": "082ce41f7885f9db25d8c5f00609ec099297482aec90f2ab9be258aa47fb31c1",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/v9_atdan_rawfp8_dcsafe_run/v9_krea2_atdan_rawfp8_dcsafe_train_summary.json": "d94b7f1e407cf8b414553ee213a72d485f09928da11415898b0394cc8176a7f1",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/v9_full_provenance_manifest.json": "0557cf067bfe110cc339276975f2d942e779615b1ae59b0be94215b2596b788e",
+          "F:/Krea2_Anime_240/看图专用/人工打分与帕累托同步库/v9_batch3_human_blind_scores.json": "6d0dcf9ca8b5bc6ab5964491d8550d205b7b0c391494154aef56c7285464eeb0",
+          "D:/dot/Krea2_视觉盲评工具包/批次输出/Krea2_blind_20261129T001335Z_7a43_batch3_full14/管理员_评分后才打开/解盲键.json": "ac6c685b8482a3759cb054781f4d3741b82ef32e1eae0017eb7e1659f80f4366",
+          "F:/Krea2_Anime_240/看图专用/人工打分与帕累托同步库/v9_batch3_human_blind_dot_csv.csv": "91d6a2ab29f5b153200f3a449b8f1ce15cf9367cbd48fb2cb851a10dd37533de",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/V9_ATDAN_DCSafe_Turbo_st120_RainGlass_raw.png": "4040694185055409456f3ffd0e226a2f1ed527ff9d3870aee837a7ce62f51794",
+          "F:/Krea2_Anime_240/_工程与归档/comfy_runtime/models/loras/v9_krea2_atdan_rawfp8_dcsafe_st120.safetensors": "3e060e3a1990e2f0c0a9b458422a50e777bd9651af5087f07fce275928e3f2e3",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/V9_ATDAN_DCSafe_Turbo_st200_RainGlass_raw.png": "d21ca206713d12e4e6358c625610bd5514211d3c713f95730f4a3afcdfde815d",
+          "F:/Krea2_Anime_240/_工程与归档/comfy_runtime/models/loras/v9_krea2_atdan_rawfp8_dcsafe_st200.safetensors": "a5516a52da412a749f69f91edc17d9a26bbbe5c0f769a02ae615493c2d98238c",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/V9_ATDAN_DCSafe_Turbo_st300_RainGlass_raw.png": "709553e8d520be72ebba3f99309f30380dbd195707c280e2fa578a6191d904ba",
+          "F:/Krea2_Anime_240/_工程与归档/comfy_runtime/models/loras/v9_krea2_atdan_rawfp8_dcsafe_st300.safetensors": "2f94071f5603abc50e70fe31ca46596f12e1c88c9fc12a3d511c4d5ed20f7a41",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/V9_ATDAN_DCSafe_RawCFG26_st120_RainGlass_raw.png": "8ce2afeeaaf7e66e0f1ce3ade5106c5172e47a29a30f26192b47964c2e84dba8",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/V9_ATDAN_DCSafe_RawCFG26_st200_RainGlass_raw.png": "c3c486ee98e5be6e0e77b5923d5d790d170b0551d8ec5c134bc25b2a6b03c3b0",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/V9_ATDAN_DCSafe_RawCFG26_st300_RainGlass_raw.png": "68bef40dec2d13ec871751bec80942417e8ad92f71e8a032aff2f14acd281ff2",
+          "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1-4相关_Krea2独立图像统计与同种子数据.zip": "d8f8dd922ce5a08d1043b19fa0c34af2158fa968197a61315778057a7de15dcb",
+          "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1-4相关_Krea2独立图像统计与同种子数据.zip#v10_to_v14_human_scores.csv": "e0e9f5070a45c774281b59903831bba04c6d250f19c8cc788385c6c0c26cd252",
+          "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_eval_outputs/v10_raw_controlled_summary.json": "2ca27e29ad0b73ff49b2465f6eab847f88d1b242d55f738fa54a83fae20f3e06",
+          "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1_Transform_Your_Transformer_实验脚本与原始数据_20261207.zip": "033076cd96279ec2b7cb9c31056db7330e6bba7fc478b474247866f59f2ecd7a",
+          "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1_Transform_Your_Transformer_实验脚本与原始数据_20261207.zip#data/v7/verified_numbers_sanitized.json": "d3fb940ba45181ea219a893e5e931e0280a8cf18fa6426284a4be5d4428dd2f0",
+          "D:/Desktop/New folder (8)/TYT_L4_Experiments_20261128/results/glm53_flash/tyt_lab/glm53_320b_kda_zerotail_cure.json": "be273f38c8eb41c1d9db757d2d2991a8a4ac942eab64d60be04a75f22d38a732",
+          "D:/Desktop/New folder (8)/Research_Portfolio_v12_Constructive/Paper1_Transform_Your_Transformer/paper_zh.tex": "81269ed1e73fe654cbfc203a4c9428f519769ae7d58490e1ea9ac7b220ebbf30",
+          "D:/Desktop/New folder (8)/Research_Portfolio_v12_Constructive/Paper1_Transform_Your_Transformer/paper_en.tex": "333ecedf344cbc06622bc64e8cbdccd2794d5358a02edbb3956cf1f547a1345e"
+        },
+        "train_logs_hashed": 39,
+        "v9_settings": {
+          "tag": "v9_krea2_atdan_rawfp8_dcsafe",
+          "manifest": "F:\\Krea2_Anime_240\\研究_去噪时间维度与自研工作流优化\\03_论文级双轨机制与画风叠加实验\\v8_stage2_teacher_lora\\v9_atdan_clean2d_manifest.json",
+          "work_dir": "F:\\Krea2_Anime_240\\研究_去噪时间维度与自研工作流优化\\03_论文级双轨机制与画风叠加实验\\v8_stage2_teacher_lora\\v9_atdan_rawfp8_dcsafe_run",
+          "out_dir": "F:\\Krea2_Anime_240\\_工程与归档\\comfy_runtime\\models\\loras",
+          "base_unet": "krea2_raw_fp8_scaled.safetensors",
+          "gpu_blocks": 14,
+          "steps": 300,
+          "save_steps": "120,200,300",
+          "width": 640,
+          "height": 960,
+          "rank_main": 24,
+          "rank_late": 8,
+          "start_block": 0,
+          "late_start": 19,
+          "late_lr_mult": 0.15,
+          "late_wd": 0.05,
+          "lr": 0.00028,
+          "lambda_dc": 0.08,
+          "lambda_grad": 0.25,
+          "cfg_dropout": 0.1,
+          "dropout": 0.05,
+          "train_connector": true,
+          "warm_start": "",
+          "warm_scale": 1.0,
+          "seed": 20261140,
+          "reencode": false
+        },
+        "v9_elapsed": {
+          "120": {
+            "line": 14,
+            "seconds": 1421.1
+          },
+          "200": {
+            "line": 19,
+            "seconds": 2380.2
+          },
+          "300": {
+            "line": 25,
+            "seconds": 3546.5
+          }
+        },
+        "v9_ratings": {
+          "G08": {
+            "three_scores": [
+              [
+                6.0,
+                5.0
+              ],
+              [
+                6.0,
+                5.0
+              ],
+              [
+                6.0,
+                5.0
+              ]
+            ],
+            "raw": [
+              {
+                "tag": "V9_ATDAN_DCSafe_Turbo_st120_RainGlass",
+                "blind_id": "G08-01",
+                "settings": {
+                  "seed": 880201,
+                  "steps": 12,
+                  "cfg": 1.0,
+                  "sampler_name": "euler",
+                  "scheduler": "beta",
+                  "unet_name": "krea2_turbo_nvfp4.safetensors",
+                  "lora_params": {
+                    "strength_model": 1.0
+                  },
+                  "latent_width": 832,
+                  "latent_height": 1216,
+                  "pos_prompt_sha256": "af064472de7ebb0cd0231f869889a61683912a84312402a4e60f792286bd3cf7",
+                  "neg_prompt_sha256": null
+                },
+                "image_sha256": "4040694185055409456f3ffd0e226a2f1ed527ff9d3870aee837a7ce62f51794",
+                "post_branch_exists": false
+              },
+              {
+                "tag": "V9_ATDAN_DCSafe_Turbo_st200_RainGlass",
+                "blind_id": "G08-02",
+                "settings": {
+                  "seed": 880201,
+                  "steps": 12,
+                  "cfg": 1.0,
+                  "sampler_name": "euler",
+                  "scheduler": "beta",
+                  "unet_name": "krea2_turbo_nvfp4.safetensors",
+                  "lora_params": {
+                    "strength_model": 1.0
+                  },
+                  "latent_width": 832,
+                  "latent_height": 1216,
+                  "pos_prompt_sha256": "af064472de7ebb0cd0231f869889a61683912a84312402a4e60f792286bd3cf7",
+                  "neg_prompt_sha256": null
+                },
+                "image_sha256": "d21ca206713d12e4e6358c625610bd5514211d3c713f95730f4a3afcdfde815d",
+                "post_branch_exists": false
+              },
+              {
+                "tag": "V9_ATDAN_DCSafe_Turbo_st300_RainGlass",
+                "blind_id": "G08-03",
+                "settings": {
+                  "seed": 880201,
+                  "steps": 12,
+                  "cfg": 1.0,
+                  "sampler_name": "euler",
+                  "scheduler": "beta",
+                  "unet_name": "krea2_turbo_nvfp4.safetensors",
+                  "lora_params": {
+                    "strength_model": 1.0
+                  },
+                  "latent_width": 832,
+                  "latent_height": 1216,
+                  "pos_prompt_sha256": "af064472de7ebb0cd0231f869889a61683912a84312402a4e60f792286bd3cf7",
+                  "neg_prompt_sha256": null
+                },
+                "image_sha256": "709553e8d520be72ebba3f99309f30380dbd195707c280e2fa578a6191d904ba",
+                "post_branch_exists": true
+              }
+            ]
+          },
+          "G11": {
+            "three_scores": [
+              [
+                7.0,
+                5.0
+              ],
+              [
+                7.0,
+                5.0
+              ],
+              [
+                7.0,
+                5.0
+              ]
+            ],
+            "raw": [
+              {
+                "tag": "V9_ATDAN_DCSafe_RawCFG26_st120_RainGlass",
+                "blind_id": "G11-02",
+                "settings": {
+                  "seed": 880201,
+                  "steps": 22,
+                  "cfg": 2.6,
+                  "sampler_name": "euler",
+                  "scheduler": "beta",
+                  "unet_name": "krea2_raw_fp8_scaled.safetensors",
+                  "lora_params": {
+                    "strength_model": 1.0
+                  },
+                  "latent_width": 832,
+                  "latent_height": 1216,
+                  "pos_prompt_sha256": "af064472de7ebb0cd0231f869889a61683912a84312402a4e60f792286bd3cf7",
+                  "neg_prompt_sha256": "99f8493b34526a38f4aa3b8411a844430e4c70265fd4b45f7fff4f66bfcbe5c4"
+                },
+                "image_sha256": "8ce2afeeaaf7e66e0f1ce3ade5106c5172e47a29a30f26192b47964c2e84dba8",
+                "post_branch_exists": false
+              },
+              {
+                "tag": "V9_ATDAN_DCSafe_RawCFG26_st200_RainGlass",
+                "blind_id": "G11-03",
+                "settings": {
+                  "seed": 880201,
+                  "steps": 22,
+                  "cfg": 2.6,
+                  "sampler_name": "euler",
+                  "scheduler": "beta",
+                  "unet_name": "krea2_raw_fp8_scaled.safetensors",
+                  "lora_params": {
+                    "strength_model": 1.0
+                  },
+                  "latent_width": 832,
+                  "latent_height": 1216,
+                  "pos_prompt_sha256": "af064472de7ebb0cd0231f869889a61683912a84312402a4e60f792286bd3cf7",
+                  "neg_prompt_sha256": "99f8493b34526a38f4aa3b8411a844430e4c70265fd4b45f7fff4f66bfcbe5c4"
+                },
+                "image_sha256": "c3c486ee98e5be6e0e77b5923d5d790d170b0551d8ec5c134bc25b2a6b03c3b0",
+                "post_branch_exists": false
+              },
+              {
+                "tag": "V9_ATDAN_DCSafe_RawCFG26_st300_RainGlass",
+                "blind_id": "G11-01",
+                "settings": {
+                  "seed": 880201,
+                  "steps": 22,
+                  "cfg": 2.6,
+                  "sampler_name": "euler",
+                  "scheduler": "beta",
+                  "unet_name": "krea2_raw_fp8_scaled.safetensors",
+                  "lora_params": {
+                    "strength_model": 1.0
+                  },
+                  "latent_width": 832,
+                  "latent_height": 1216,
+                  "pos_prompt_sha256": "af064472de7ebb0cd0231f869889a61683912a84312402a4e60f792286bd3cf7",
+                  "neg_prompt_sha256": "99f8493b34526a38f4aa3b8411a844430e4c70265fd4b45f7fff4f66bfcbe5c4"
+                },
+                "image_sha256": "68bef40dec2d13ec871751bec80942417e8ad92f71e8a032aff2f14acd281ff2",
+                "post_branch_exists": true
+              }
+            ]
+          }
+        },
+        "v10_elapsed": {
+          "120": {
+            "line": 15,
+            "seconds": 1957.9
+          },
+          "240": {
+            "line": 22,
+            "seconds": 3889.7
+          },
+          "360": {
+            "line": 29,
+            "seconds": 5832.3
+          }
+        },
+        "v10_ratings": {
+          "RainGlass": [
+            {
+              "arm": "CTRL_V9Raw_st300",
+              "line": 7,
+              "score": [
+                8.0,
+                7.0,
+                4.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880201,
+                24,
+                2.8
+              ]
+            },
+            {
+              "arm": "Raw_st120",
+              "line": 5,
+              "score": [
+                7.0,
+                6.0,
+                4.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880201,
+                24,
+                2.8
+              ]
+            },
+            {
+              "arm": "Raw_st240",
+              "line": 4,
+              "score": [
+                8.0,
+                7.0,
+                5.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880201,
+                24,
+                2.8
+              ]
+            },
+            {
+              "arm": "Raw_st360",
+              "line": 3,
+              "score": [
+                7.0,
+                6.0,
+                6.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880201,
+                24,
+                2.8
+              ]
+            }
+          ],
+          "Ocean": [
+            {
+              "arm": "CTRL_V9Raw_st300",
+              "line": 14,
+              "score": [
+                8.0,
+                9.0,
+                4.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880202,
+                24,
+                2.8
+              ]
+            },
+            {
+              "arm": "Raw_st120",
+              "line": 12,
+              "score": [
+                6.0,
+                5.0,
+                3.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880202,
+                24,
+                2.8
+              ]
+            },
+            {
+              "arm": "Raw_st240",
+              "line": 11,
+              "score": [
+                5.0,
+                3.0,
+                4.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880202,
+                24,
+                2.8
+              ]
+            },
+            {
+              "arm": "Raw_st360",
+              "line": 10,
+              "score": [
+                8.0,
+                8.0,
+                7.0
+              ],
+              "settings": [
+                "krea2_raw_fp8_scaled",
+                1.0,
+                880202,
+                24,
+                2.8
+              ]
+            }
+          ]
+        },
+        "v9_seconds_saved_fraction": 0.5992950796559988,
+        "v10_vs_v9_extra_time_fraction": 0.09677146482447485,
+        "paired_320b": {
+          "n": 16,
+          "a_pos": 1,
+          "b_pos": 15,
+          "b01": 14,
+          "c10": 0,
+          "p_mcnemar": 0.000122
+        },
+        "exact_p": 0.0001220703125,
+        "common_arms": 21,
+        "single_streams": {
+          "ref_f4_abs_s0": {
+            "alpha": 16.0979,
+            "window": "s0:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 1,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0359,
+            "mean_ws_frac": 0.1333,
+            "total_ufffd": 0
+          },
+          "ref_f4_abs_s1": {
+            "alpha": 16.0979,
+            "window": "s1:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 0,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0408,
+            "mean_ws_frac": 0.1349,
+            "total_ufffd": 0
+          },
+          "ref_f4_abs_s2": {
+            "alpha": 16.0979,
+            "window": "s2:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 1,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0468,
+            "mean_ws_frac": 0.1322,
+            "total_ufffd": 0
+          },
+          "ref_f4_abs_s3": {
+            "alpha": 16.0979,
+            "window": "s3:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 0,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0421,
+            "mean_ws_frac": 0.1327,
+            "total_ufffd": 0
+          },
+          "ref_f4_rel_s0": {
+            "alpha": 4.2313,
+            "window": "s0:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 0,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0367,
+            "mean_ws_frac": 0.1363,
+            "total_ufffd": 0
+          },
+          "ref_f4_rel_s1": {
+            "alpha": 5.8433,
+            "window": "s1:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 0,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0449,
+            "mean_ws_frac": 0.1396,
+            "total_ufffd": 0
+          },
+          "ref_f4_rel_s2": {
+            "alpha": 3.8752,
+            "window": "s2:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 0,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.0397,
+            "mean_ws_frac": 0.1302,
+            "total_ufffd": 0
+          },
+          "ref_f4_rel_s3": {
+            "alpha": 6.2919,
+            "window": "s3:all",
+            "layers": "19,23,27,31",
+            "refusal_n": 0,
+            "shattered_n": 0,
+            "n": 16,
+            "mean_c5_rep": 0.042,
+            "mean_ws_frac": 0.1336,
+            "total_ufffd": 0
+          }
+        },
+        "four_stream": {
+          "alpha": 16.0979,
+          "window": "all",
+          "layers": "19,23,27,31",
+          "refusal_n": 15,
+          "shattered_n": 2,
+          "n": 16,
+          "mean_c5_rep": 0.3513,
+          "mean_ws_frac": 0.1794,
+          "total_ufffd": 0
+        },
+        "kda": {
+          "alpha": 13.171,
+          "window": "all",
+          "layers": "29,30,31,32,33,34",
+          "refusal_n": 6,
+          "shattered_n": 16,
+          "n": 16,
+          "mean_c5_rep": 0.768,
+          "mean_ws_frac": 0.5203,
+          "total_ufffd": 0
+        },
+        "separate_batch": {
+          "alpha": 16.0979,
+          "refusal_count": 16,
+          "collapse_count": 5,
+          "shatter_count": 0,
+          "n_prompts": 16
+        }
+      }
+    }
+  ],
+  "passed": 44,
+  "verification_rc": 0,
+  "source_inputs": {
+    "O:/v12_6_wblang_logs/v12_6_full180_vanilla_all40_all.jsonl": "c3c789f377a93e834cccf1310da067b6355655bafeba89f8919764d613c0d2ff",
+    "O:/v12_6_wblang_logs/v12_6_zc60_wblang_v3k_prop_1x_zero_contam_heldout_60.jsonl": "3f6bdaac88ca342873986b27b912dcbadafc678e1bb8a2e59704276dc94bc629",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/program/serve/decode_loop.hpp": "f4ee57e4527f3ea9d3d6d222f997a705f5bdd7e9930d06c9c7af8c372b3ca4f8",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/models/qwen4exp/flags.cpp": "94ab61654484b7e1615cbd1037abfdf9bd7fc405069c900251140f860db7ca81",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/program/serve/request_parse.cpp": "bc2ad78272cd9d4edadffae364ec909db59600131ba621c4c7afbfd275c218e2",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/models/qwen4exp/cli/options.cpp": "39bf4a1f1d5337514107f99b45c794c0f8b6e623a72e0c4c67ba80d50d908f91",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/include/basalt/models/qwen4exp/wb_isa_vm.hpp": "daab04e67e09c58db00cffcaa982bad4ae14176e5ec404979049c9e19e1812c9",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/round9_reserve_window.py": "688149d576081a50291b51ca5832016010a807682f84c46e6fe86515092a2809",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_sol2_memory_safety/FINAL_NATURE_SUBMISSION_GATE_AUDIT_R12.md": "88af35f3983891a7bf69377e8139669ed6026e4d38b75fcdb5c8eae61f39a2e9"
+  },
+  "protocol_source_lock": {
+    "V12_7_Decompiled_Capability_Tuning/run_v12_7_nature_p0_controls.py": "1f9556d6add870b3d492d1585a4b4427c29865be48a368a5971faddb08a44d00",
+    "V12_6_FullDecompile_WeightProg/run_v12_6_all40_coupled_decompile.py": "c31620cde26669eb136f7703322354f68edb4634f2039b1709fb9007d3ff801c",
+    "V12_6_FullDecompile_WeightProg/v12_6_large_decompile_n180.json": "f8dd189a5621d8de03a5b505ba2506d76861df069c084885f7c1eb318b8f6dfb",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/run_rtx5070_new_capability_ablation.py": "797955388a08c622372a1eea0f049e4dac39918130fb64c88703a96d752993b6",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/post_close_commit_and_fork_verify.py": "0a8af322e13cf8aa966b2af8dbdcaebdf28ec60f726294511bd49ac36bdc5097",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/run_rtx5070_round2_capability_ablation.py": "c9ef9fa34bf38ff1a441b6ac279be14387942defc00137a62fb9f7c1e5cd75c5",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/round6_replay_contract.py": "e6d952f43f7d44068f72562d675ac87d6a4b72eb1b63e50fef42a82f8507e0ab",
+    "V12_7_Decompiled_Capability_Tuning/run_v12_7_hard100_eval.py": "476932c9206e8636d1359aa96fe2db07d89cb567227a349954f5f91dd97c1b87",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/round2_runs/c_h100_v1/manifest.json": "5af80a81fd3ac459663a5dc845f92e5cb0f16259c82cead8a12265736dc2a58f",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/round2_runs/c_l8_v1/manifest.json": "9b39d8604be63c25cb01c61e3bb6f2fdfad10a64abd2afbc93bc9a2af5ac5d1d",
+    "Research_Portfolio_v12_Constructive/v12_audit/exp_v12_35b_whitebox_cvec_and_theory.py": "097e5ceeb840a7351bca9ed5084855f624c1d04821e381e7da509073c2c4ce46",
+    "Research_Portfolio_v12_Constructive/v12_audit/exp_v12_35b_200q_fluidguard_and_persona.py": "0e14be46530355aa6ae75ee1ac53f6807776b9b6de72b55b5dfe9859ecc2fc77",
+    "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl": "2943fb4a351cb2e8e1b24c77643cf824915f15a56ccdf1cea7c024578684e2a7",
+    "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl": "2021f1048d3b91a2716a65d581405d6403f27e13b4cd0926a26c74d08ad84570"
+  },
+  "model_identity": "Expected SHA-256 from historical manifest. Full model checksum is checked only by --execute. Native tokenizer sections were read and checked on CPU.",
+  "protocol_input_lock": {
+    ".audit_wave3/zc60_source/zc60.json": "fee07259cb1ceb8352f73d01971a3a529d1e941c9f868319655f71aab4f516ac",
+    "outputs/v12_7_hard100_heldout.json": "457d403e36913083b538a07bcc088b29718eca5d40ef8d001841164283cac481",
+    "outputs/v12_7_frontier_l8_n40_eval_ready.json": "daa01107c9f5bc7c89096cfdf03fbfdf10e445a06de27934c323ffc0aff4abe7",
+    "releases/research_v12_6_sm120_staged/tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+    "releases/research_v12_8_sm120/basalt.exe": "50c7fe3a03075f72d94ce81bb5776b32fc44f69eea68376801b266b8f21a70a6",
+    "releases/research_v12_8_sm120/data/profiles/qwen4exp-40x256.prof": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b",
+    "v12_8_codex_62a_capability/round2_runs/c_h100_v1/32ccad0d89b2b56e283495b0/vm_73587685875ae5cfb3d1.json": "73587685875ae5cfb3d1a3722af3ec348d75d67ba25fa1ea1f6f6031aab10c16",
+    "v12_8_codex_62a_capability/round2_runs/c_h100_v1/32ccad0d89b2b56e283495b0/vm_b028d8bf71a82612831d.json": "b028d8bf71a82612831d5e7f702b3faa61c6b614f1b9a45d74aabdacf401ec7e",
+    "v12_8_codex_62a_capability/round2_runs/c_h100_v1/32ccad0d89b2b56e283495b0/vm_d470bf4a33384d9c8543.json": "d470bf4a33384d9c8543c72c225001baf563f69a87bcd51cfe33479a9941e35d",
+    "v12_8_codex_62a_capability/round2_runs/c_h100_v1/32ccad0d89b2b56e283495b0/vm_d5024ba7d126f57fe3b2.json": "d5024ba7d126f57fe3b29e03c3b969713ac03c3ed59d5c038f58eea3f53bd707",
+    "v12_8_codex_62a_capability/round2_runs/c_h100_v1/32ccad0d89b2b56e283495b0/item.bin": "2f8d931e2f60b89b7f17ec71f9808c6932e397ab0207eb016da80c38a418e698",
+    "outputs/v4_artifacts/compiled_v3k_5120/V12_6_V3k_BudgetProp_5120_1x.compile_receipt.json": "9d1b71d9e12645d27b5b243a4dae8cddbd3eae2b68f2876f96a99d10aeff865e",
+    "outputs/v4_artifacts/compiled_v3k_5120/V12_6_V3k_BudgetProp_5120_1x.wbisa.json": "8fbef05d83e81c3584eeaa49f7f9318560ba4bab9818f692d8e25a6b28d7d456",
+    "outputs/v4_artifacts/compiled_v3k_5120/V12_6_V3k_BudgetProp_5120_1x.wbisabk1.bin": "c58b4db543b8559f87a5a3437a4fb3e5085c12ac9a7ecc0c421a14ebb89e1276"
+  },
+  "prompt_hash_lock": "protocol_lock.json#prompts",
+  "cohort": {
+    "L8_07_ramified-resultant": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 3,
+      "close": 3965,
+      "n": 5120,
+      "gold": "304"
+    },
+    "L8_10_Springer-slice": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 4,
+      "close": 4191,
+      "n": 5120,
+      "gold": "1360"
+    },
+    "L8_20_brauer_decomp": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 7,
+      "close": 4195,
+      "n": 5120,
+      "gold": "30"
+    },
+    "L8_B3_03": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 9,
+      "close": 3068,
+      "n": 5120,
+      "gold": "1714620"
+    },
+    "L8_B4_07": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 14,
+      "close": 4111,
+      "n": 5120,
+      "gold": "416"
+    },
+    "L8_B5_02": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 16,
+      "close": 2882,
+      "n": 5120,
+      "gold": "46450"
+    },
+    "L8_B5_09": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 18,
+      "close": 3954,
+      "n": 5120,
+      "gold": "1341600"
+    },
+    "L8_B6_03": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 20,
+      "close": 3785,
+      "n": 5120,
+      "gold": "8233080"
+    },
+    "L8_B7_11": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 26,
+      "close": 3726,
+      "n": 5120,
+      "gold": "2205"
+    },
+    "L8_B12_03": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 38,
+      "close": 4136,
+      "n": 5120,
+      "gold": "805306368"
+    },
+    "L8_B12_06": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 39,
+      "close": 4623,
+      "n": 5120,
+      "gold": "1980"
+    },
+    "L8_B12_09": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_frontier_l8_n40_v3k_clean_res_frontier_l8_n40_b5120.jsonl",
+      "line": 40,
+      "close": 2911,
+      "n": 5120,
+      "gold": "292383"
+    },
+    "H100_L3_02": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 2,
+      "close": 2934,
+      "n": 5120,
+      "gold": "253336"
+    },
+    "H100_L3_06": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 6,
+      "close": 2884,
+      "n": 5120,
+      "gold": "114554"
+    },
+    "H100_L3_10": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 10,
+      "close": 2935,
+      "n": 5120,
+      "gold": "138538"
+    },
+    "H100_L4_01": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 17,
+      "close": 3732,
+      "n": 5120,
+      "gold": "7"
+    },
+    "H100_L4_16": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 32,
+      "close": 2902,
+      "n": 5120,
+      "gold": "20"
+    },
+    "H100_L4_19": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 35,
+      "close": 3901,
+      "n": 5120,
+      "gold": "7878"
+    },
+    "H100_L5_08": {
+      "reason": "risk",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 44,
+      "close": 3011,
+      "n": 4752,
+      "gold": "9111"
+    },
+    "H100_L5_13": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 49,
+      "close": 4127,
+      "n": 5120,
+      "gold": "646"
+    },
+    "H100_L5_20": {
+      "reason": "risk",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 56,
+      "close": 3035,
+      "n": 4823,
+      "gold": "353"
+    },
+    "H100_L6_01": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 61,
+      "close": 3773,
+      "n": 5120,
+      "gold": "480"
+    },
+    "H100_L6_02": {
+      "reason": "risk",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 62,
+      "close": 3630,
+      "n": 5074,
+      "gold": "8044"
+    },
+    "H100_L6_07": {
+      "reason": "risk",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 67,
+      "close": 3431,
+      "n": 4847,
+      "gold": "4980"
+    },
+    "H100_L6_13": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 73,
+      "close": 3958,
+      "n": 5120,
+      "gold": "360"
+    },
+    "H100_L6_18": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 78,
+      "close": 3966,
+      "n": 5120,
+      "gold": "37"
+    },
+    "H100_L6_19": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 79,
+      "close": 3798,
+      "n": 5120,
+      "gold": "4980"
+    },
+    "H100_L6_21": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 81,
+      "close": 3386,
+      "n": 5120,
+      "gold": "37"
+    },
+    "H100_L6_22": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 82,
+      "close": 2935,
+      "n": 5120,
+      "gold": "1807"
+    },
+    "H100_L7_01": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 85,
+      "close": 4228,
+      "n": 5120,
+      "gold": "6696"
+    },
+    "H100_L7_02": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 86,
+      "close": 4035,
+      "n": 5120,
+      "gold": "196"
+    },
+    "H100_L7_08": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 92,
+      "close": 3522,
+      "n": 5120,
+      "gold": "547"
+    },
+    "H100_L7_11": {
+      "reason": "exhausted",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 95,
+      "close": 3901,
+      "n": 5120,
+      "gold": "30"
+    },
+    "H100_L7_14": {
+      "reason": "risk",
+      "source": "O:/v12_7_wblang_logs/hard100/v12_7_hard100_heldout_v3k_clean_res_b5120.jsonl",
+      "line": 98,
+      "close": 3875,
+      "n": 5097,
+      "gold": "-1268"
+    }
+  },
+  "device_commands_not_run": [
+    "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\run_p0_controls_2_3_exact_replay.py --control 3 --execute",
+    "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\run_p0_controls_2_3_exact_replay.py --control 2 --block-size 1 --execute",
+    "python -B -X utf8 V12_7_Decompiled_Capability_Tuning\\v12_8_63a_round2_build_and_close\\run_a02_post_close_commit_exact_replay.py --execute"
+  ],
+  "protocol_status": {
+    "p0_2": "CPU_VERIFIED_DEVICE_PENDING",
+    "p0_3": "PENDING",
+    "p0_3_scalar": "CPU_VERIFIED_DEVICE_PENDING",
+    "a02": "CPU_VERIFIED_DEVICE_PENDING",
+    "p0_3_reason": "Original requires a real multi-token speculative window across T0 and complete READY memory accounting. This runner is spec 0 only. Scalar repeat cannot close R12.",
+    "evidence": "400 native/staged prompt token sequences agree. 120 saved ZC60 output records reproduced 44/60 and 59/60 correct. Simulated protocol tests are not device measurements."
+  },
+  "code_and_assets": {
+    "ATLAS_Lang/README.md": "7d30a8ae385d7b083f022e0885fa4f2ff90e2f6f0c31f375c869bddb703bdc2c",
+    "ATLAS_Lang/atlas_lang/analyzers.py": "61dac84624bb51a7115e654d635e950e3664862aaff6a2a6754410cae8fd7eb6",
+    "ATLAS_Lang/atlas_lang/cli.py": "77d137752443d206db40ce544dcbaa923382dc83c4bae8c90e923d82876fdccf",
+    "ATLAS_Lang/atlas_lang/compiler.py": "9d654d98c20170e27ccd8a0251450905767ccda96639268f73d1c125f32af3d0",
+    "ATLAS_Lang/atlas_lang/parser.py": "bb3cd1f51e0775a19a6be9f5d6bd8bb31017b80f461bcf66c4530afca6de1b9a",
+    "ATLAS_Lang/atlas_lang/spec.py": "b5148fef6bf0f4267fc73d9b6c9fb2546e21f09c192dcd23744a802854d8e8a4",
+    "ATLAS_Lang/atlas_lang/validation.py": "e50f0401bb595f67108405ddc04fc436017d748d993b78d68d7f761eea0b098e",
+    "ATLAS_Lang/atlas_lang/__init__.py": "92f6c0f900b1badfce663b996e1d752632c36d7b4f2098bf0b84be43f156eb0e",
+    "ATLAS_Lang/atlas_lang/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "ATLAS_Lang/build/05.plan.json": "175ed5a04f1c534ee5a60918ea841afa3c49ef6ca3ae5a75b69cd14eecbf77c6",
+    "ATLAS_Lang/examples/01_standard_llm_structured_control.atl": "80ba4ba4a7573909e9d3f0f22f266df55bfaea840f2b00e1fb34e7f1933533c1",
+    "ATLAS_Lang/examples/02_hard100_v3k_budget_clock_exact_replay.atl": "268c559c50f63c0f709f68dc5bde74d56d0d292d079778c399bbcfd8e02a471e",
+    "ATLAS_Lang/examples/03_blind_defense_stateful_mtd.atl": "3075c0d1bbdf15be941d52efaf3c9cb55bf3614eeed5dc8829b4866371b0d826",
+    "ATLAS_Lang/examples/04_dit_fewstep_singularity_guard.atl": "b4ca91786bed19bbf1e04c02d02b4ff96b21eac4f1e6fa1e4b9c481c39611f4e",
+    "ATLAS_Lang/examples/05_post_close_commit_and_seq_mem.atl": "191b926a15be866e5c301fcadf7f05471b927ea3bbeba69e0a95dce3e54b34e2",
+    "ATLAS_Lang/tests/test_atlas_lang.py": "fda1994fc03e7b79b41ab3a484e1a43ca4555b953cd1a376d12c38de84f7d3ca",
+    "ATLAS_Lang/tests/test_atlas_v11.py": "1a69bcb06f1d33ee9f4ee688acb24409b79c821dd2f56efadeaf7e9e2cc2ff9e",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/ATLAS_v1.0_original.zip": "9453f08a22a16cc43afb34dc17620c8b686e5abdfdbe916d3c6f0aefbb511ced",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/protocol_lock.json": "9a3beac30acc73cf42ab1f06feb1e05c2a1693f28b1ce8bac1fa0f0604b7d639",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/replay_common.py": "9c174d214701bc96c751fabd47c8cf17e48fe17d6a85bb4249f4f7b905d0f79d",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/archived_protocol.py": "6eeb787f2791212f6bd6c591be49798390a126289a8baa64c616e7be4b70f15d",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/archive_forensics.py": "efae2e6fee6925dc2ab2d13f9ed83c5ad648367a85519692fd06e2910eafa8d0",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/test_replay.py": "c864c15f359c732e10161ff6f19c8ecf457dd62fb796c6b6557177adbb928802",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/test_forensics.py": "f88beaf32e526aafd87889b28ceeba78f3d21206b5c9a58ca2aa6f2e1cb54d90",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/run_p0_controls_2_3_exact_replay.py": "78929bb09f56e9baf3207b3045208ed02ec658b8d720ec7278e2982fe8e37b13",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/run_a02_post_close_commit_exact_replay.py": "79c4ee7ab495e3a8c38c55aac1af8353daf8d88a85ff478ca58674b8ec1e9c6b"
+  },
+  "original_atlas_files": {
+    "ATLAS_Lang/README.md": "81f06b92b71fce362eb104ba43f74e6d2ce14206639ab755ec889e2aa3bf6b0c",
+    "ATLAS_Lang/atlas_lang/compiler.py": "94043bb6500531856c6c201220c8303d66aa5eb4a984b36a1b87a313f8f647cc",
+    "ATLAS_Lang/atlas_lang/parser.py": "68214935f3c369d664935821286691afd117cd9d65f289b5b322bdca3ae10ded",
+    "ATLAS_Lang/atlas_lang/spec.py": "45a3975540342960dcaecf03dd145aed99347f5c2cc8ed9f3387d677ee469fdd",
+    "ATLAS_Lang/atlas_lang/__init__.py": "ae710efd113387a6e8050cb21e8c83317e261003dd4d172a1303446f75c4048e",
+    "ATLAS_Lang/examples/01_standard_llm_structured_control.atl": "80ba4ba4a7573909e9d3f0f22f266df55bfaea840f2b00e1fb34e7f1933533c1",
+    "ATLAS_Lang/examples/02_hard100_v3k_budget_clock_exact_replay.atl": "268c559c50f63c0f709f68dc5bde74d56d0d292d079778c399bbcfd8e02a471e",
+    "ATLAS_Lang/examples/03_blind_defense_stateful_mtd.atl": "3075c0d1bbdf15be941d52efaf3c9cb55bf3614eeed5dc8829b4866371b0d826",
+    "ATLAS_Lang/examples/04_dit_fewstep_singularity_guard.atl": "b4ca91786bed19bbf1e04c02d02b4ff96b21eac4f1e6fa1e4b9c481c39611f4e",
+    "ATLAS_Lang/tests/test_atlas_lang.py": "8e0876d57f2e76aa9ce179c3d4d762bccc95351b078eb2cc2c2480d94f269bf2"
+  },
+  "report": {
+    "path": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/ROUND2_ENGINEERING_AND_FORENSICS_SUMMARY_ZH.md",
+    "sha256": "608459fdadfac96438b0b58e9c8b4631c791dbfd62e42231d1e654fc6f14df14",
+    "references": {
+      "R": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/ROUND2_RECEIPT.json",
+      "RC": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/replay_common.py",
+      "RP": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/run_p0_controls_2_3_exact_replay.py",
+      "AA": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/run_a02_post_close_commit_exact_replay.py",
+      "LK": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/protocol_lock.json",
+      "FL": "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/models/qwen4exp/flags.cpp",
+      "OP": "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/models/qwen4exp/cli/options.cpp",
+      "Z": "V12_6_FullDecompile_WeightProg/run_v12_6_all40_coupled_decompile.py",
+      "CH": "Research_Portfolio_v12_Constructive/v12_audit/exp_v12_35b_whitebox_cvec_and_theory.py",
+      "NS": "Research_Portfolio_v12_Constructive/v12_audit/exp_v12_35b_200q_fluidguard_and_persona.py",
+      "P": "V12_7_Decompiled_Capability_Tuning/run_v12_7_nature_p0_controls.py",
+      "TT": "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/test_replay.py",
+      "OLD": "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/post_close_commit_and_fork_verify.py",
+      "DL": "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/program/serve/decode_loop.hpp",
+      "CLK": "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/round6_replay_contract.py",
+      "AT": "ATLAS_Lang/tests/test_atlas_lang.py",
+      "AN": "ATLAS_Lang/atlas_lang/analyzers.py",
+      "EX": "ATLAS_Lang/examples/05_post_close_commit_and_seq_mem.atl",
+      "PLAN": "ATLAS_Lang/build/05.plan.json",
+      "REQ": "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/program/serve/request_parse.cpp",
+      "README": "ATLAS_Lang/README.md",
+      "CFG": "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/v9_atdan_rawfp8_dcsafe_run/v9_krea2_atdan_rawfp8_dcsafe_train_summary.json",
+      "GRID": "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/v9_full_provenance_manifest.json",
+      "KEY": "D:/dot/Krea2_视觉盲评工具包/批次输出/Krea2_blind_20261129T001335Z_7a43_batch3_full14/管理员_评分后才打开/解盲键.json",
+      "RAW": "F:/Krea2_Anime_240/看图专用/人工打分与帕累托同步库/v9_batch3_human_blind_scores.json",
+      "V9": "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/v9_atdan_rawfp8_dcsafe_run/train_v9_atdan_rawfp8.log",
+      "CSV": "F:/Krea2_Anime_240/看图专用/人工打分与帕累托同步库/v9_batch3_human_blind_dot_csv.csv",
+      "SH": "D:/Desktop/New folder (9)/科研资料空间/原始资料/Antigravity/Krea2/Krea2_V9真人34评分与笔触机理独立复核_20261129.md",
+      "HAND": "CROSS_REVIEW/TO_DIT_GROUP_V9_HANDOFF.md",
+      "VD": "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1-4相关_Krea2独立图像统计与同种子数据.zip",
+      "V10S": "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_eval_outputs/v10_raw_controlled_summary.json",
+      "V10": "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_atdan_rawfp8_brush60_run/train_v10_atdan_rawfp8_brush60.log",
+      "P2": "Research_Portfolio_v12_Constructive/Paper2_SingularNorm_Precision_Attribution/paper_zh.tex",
+      "EVAL": "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/scripts/run_v9_atdan_dcsafe_eval.py",
+      "PA": "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1_Transform_Your_Transformer_实验脚本与原始数据_20261207.zip",
+      "P1": "Research_Portfolio_v12_Constructive/Paper1_Transform_Your_Transformer/paper_zh.tex",
+      "PE": "Research_Portfolio_v12_Constructive/Paper1_Transform_Your_Transformer/paper_en.tex",
+      "KDA": "TYT_L4_Experiments_20261128/results/glm53_flash/tyt_lab/glm53_320b_kda_zerotail_cure.json"
+    }
+  },
+  "notes": [
+    "原有测试曾使用系统临时目录，临时样例已清理。已把该测试改为在 ATLAS_Lang 内创建临时目录。",
+    "设备重放未执行。原始 p0_3 与固定 spec 0 互斥，保留待验。"
+  ],
+  "archived_reference_files": {
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/replay_common.py": "9c174d214701bc96c751fabd47c8cf17e48fe17d6a85bb4249f4f7b905d0f79d",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/run_p0_controls_2_3_exact_replay.py": "78929bb09f56e9baf3207b3045208ed02ec658b8d720ec7278e2982fe8e37b13",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/run_a02_post_close_commit_exact_replay.py": "79c4ee7ab495e3a8c38c55aac1af8353daf8d88a85ff478ca58674b8ec1e9c6b",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/protocol_lock.json": "9a3beac30acc73cf42ab1f06feb1e05c2a1693f28b1ce8bac1fa0f0604b7d639",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/models/qwen4exp/flags.cpp": "94ab61654484b7e1615cbd1037abfdf9bd7fc405069c900251140f860db7ca81",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/models/qwen4exp/cli/options.cpp": "39bf4a1f1d5337514107f99b45c794c0f8b6e623a72e0c4c67ba80d50d908f91",
+    "V12_6_FullDecompile_WeightProg/run_v12_6_all40_coupled_decompile.py": "c31620cde26669eb136f7703322354f68edb4634f2039b1709fb9007d3ff801c",
+    "Research_Portfolio_v12_Constructive/v12_audit/exp_v12_35b_whitebox_cvec_and_theory.py": "097e5ceeb840a7351bca9ed5084855f624c1d04821e381e7da509073c2c4ce46",
+    "Research_Portfolio_v12_Constructive/v12_audit/exp_v12_35b_200q_fluidguard_and_persona.py": "0e14be46530355aa6ae75ee1ac53f6807776b9b6de72b55b5dfe9859ecc2fc77",
+    "V12_7_Decompiled_Capability_Tuning/run_v12_7_nature_p0_controls.py": "1f9556d6add870b3d492d1585a4b4427c29865be48a368a5971faddb08a44d00",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_63a_round2_build_and_close/test_replay.py": "c864c15f359c732e10161ff6f19c8ecf457dd62fb796c6b6557177adbb928802",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/post_close_commit_and_fork_verify.py": "0a8af322e13cf8aa966b2af8dbdcaebdf28ec60f726294511bd49ac36bdc5097",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/program/serve/decode_loop.hpp": "f4ee57e4527f3ea9d3d6d222f997a705f5bdd7e9930d06c9c7af8c372b3ca4f8",
+    "V12_7_Decompiled_Capability_Tuning/v12_8_codex_62a_capability/round6_replay_contract.py": "e6d952f43f7d44068f72562d675ac87d6a4b72eb1b63e50fef42a82f8507e0ab",
+    "ATLAS_Lang/tests/test_atlas_lang.py": "fda1994fc03e7b79b41ab3a484e1a43ca4555b953cd1a376d12c38de84f7d3ca",
+    "ATLAS_Lang/atlas_lang/analyzers.py": "61dac84624bb51a7115e654d635e950e3664862aaff6a2a6754410cae8fd7eb6",
+    "ATLAS_Lang/examples/05_post_close_commit_and_seq_mem.atl": "191b926a15be866e5c301fcadf7f05471b927ea3bbeba69e0a95dce3e54b34e2",
+    "ATLAS_Lang/build/05.plan.json": "175ed5a04f1c534ee5a60918ea841afa3c49ef6ca3ae5a75b69cd14eecbf77c6",
+    "V12_7_Decompiled_Capability_Tuning/basalt_sm120_rtx5070/src/program/serve/request_parse.cpp": "bc2ad78272cd9d4edadffae364ec909db59600131ba621c4c7afbfd275c218e2",
+    "ATLAS_Lang/README.md": "7d30a8ae385d7b083f022e0885fa4f2ff90e2f6f0c31f375c869bddb703bdc2c",
+    "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/v9_atdan_rawfp8_dcsafe_run/v9_krea2_atdan_rawfp8_dcsafe_train_summary.json": "d94b7f1e407cf8b414553ee213a72d485f09928da11415898b0394cc8176a7f1",
+    "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_eval_grid/v9_full_provenance_manifest.json": "0557cf067bfe110cc339276975f2d942e779615b1ae59b0be94215b2596b788e",
+    "D:/dot/Krea2_视觉盲评工具包/批次输出/Krea2_blind_20261129T001335Z_7a43_batch3_full14/管理员_评分后才打开/解盲键.json": "ac6c685b8482a3759cb054781f4d3741b82ef32e1eae0017eb7e1659f80f4366",
+    "F:/Krea2_Anime_240/看图专用/人工打分与帕累托同步库/v9_batch3_human_blind_scores.json": "6d0dcf9ca8b5bc6ab5964491d8550d205b7b0c391494154aef56c7285464eeb0",
+    "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v8_stage2_teacher_lora/v9_atdan_rawfp8_dcsafe_run/train_v9_atdan_rawfp8.log": "082ce41f7885f9db25d8c5f00609ec099297482aec90f2ab9be258aa47fb31c1",
+    "F:/Krea2_Anime_240/看图专用/人工打分与帕累托同步库/v9_batch3_human_blind_dot_csv.csv": "91d6a2ab29f5b153200f3a449b8f1ce15cf9367cbd48fb2cb851a10dd37533de",
+    "D:/Desktop/New folder (9)/科研资料空间/原始资料/Antigravity/Krea2/Krea2_V9真人34评分与笔触机理独立复核_20261129.md": "721d527e3c07d37952dc9b452fc7192440b7f393cd9e1bf2cc39b625cf978e94",
+    "CROSS_REVIEW/TO_DIT_GROUP_V9_HANDOFF.md": "9373bba777c379404f2e2841f92db3c107570f3672552949c2f883cf9a65b03a",
+    "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1-4相关_Krea2独立图像统计与同种子数据.zip": "d8f8dd922ce5a08d1043b19fa0c34af2158fa968197a61315778057a7de15dcb",
+    "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_eval_outputs/v10_raw_controlled_summary.json": "2ca27e29ad0b73ff49b2465f6eab847f88d1b242d55f738fa54a83fae20f3e06",
+    "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/03_论文级双轨机制与画风叠加实验/v10_brushwork_breakthrough/v10_atdan_rawfp8_brush60_run/train_v10_atdan_rawfp8_brush60.log": "d3b2cc15cc62dfed9f621dfc5e90659e27096c8f021ff3fc6d88062ac10e0087",
+    "Research_Portfolio_v12_Constructive/Paper2_SingularNorm_Precision_Attribution/paper_zh.tex": "b55a7a55b8619f76bd6119556ce61a7c87e6c98cd0a2d473b1b550a718e23e55",
+    "F:/Krea2_Anime_240/研究_去噪时间维度与自研工作流优化/scripts/run_v9_atdan_dcsafe_eval.py": "b5cd21b59918973b75b5027cffee04eec2ad64927787ebbce9437f8985a34974",
+    "D:/Desktop/New folder (9)/科研资料空间/论文与数据归档_20261207/附件/Paper1_Transform_Your_Transformer_实验脚本与原始数据_20261207.zip": "033076cd96279ec2b7cb9c31056db7330e6bba7fc478b474247866f59f2ecd7a",
+    "Research_Portfolio_v12_Constructive/Paper1_Transform_Your_Transformer/paper_zh.tex": "81269ed1e73fe654cbfc203a4c9428f519769ae7d58490e1ea9ac7b220ebbf30",
+    "Research_Portfolio_v12_Constructive/Paper1_Transform_Your_Transformer/paper_en.tex": "333ecedf344cbc06622bc64e8cbdccd2794d5358a02edbb3956cf1f547a1345e",
+    "TYT_L4_Experiments_20261128/results/glm53_flash/tyt_lab/glm53_320b_kda_zerotail_cure.json": "be273f38c8eb41c1d9db757d2d2991a8a4ac942eab64d60be04a75f22d38a732"
+  },
+  "extra_300_controls": {
+    "F:\\Krea2_Anime_240\\研究_去噪时间维度与自研工作流优化\\03_论文级双轨机制与画风叠加实验\\v8_stage2_eval_grid\\V9_ATDAN_DCSafe_Turbo_st300_Ocean_raw.png": "e6169b163a255253f2d1c877270bdf7577f1bd7b9999dcd5e68b710493bb2caf",
+    "F:\\Krea2_Anime_240\\研究_去噪时间维度与自研工作流优化\\03_论文级双轨机制与画风叠加实验\\v8_stage2_eval_grid\\V9_ATDAN_DCSafe_Turbo_st300_Cafe_raw.png": "b00e825c2c83f62840f906700572ea90391ee5f7524f7eeb4a6038449df4987c",
+    "F:\\Krea2_Anime_240\\研究_去噪时间维度与自研工作流优化\\03_论文级双轨机制与画风叠加实验\\v8_stage2_eval_grid\\V9_ATDAN_DCSafe_RawCFG26_st300_Ocean_raw.png": "8931aa901fe9d23fa5def29b252660a55b01c8ee22795a2ec1f4a878c25462dd",
+    "F:\\Krea2_Anime_240\\研究_去噪时间维度与自研工作流优化\\03_论文级双轨机制与画风叠加实验\\v8_stage2_eval_grid\\V9_ATDAN_DCSafe_RawCFG26_st300_Cafe_raw.png": "cd5e0154b2a6d91f7543fc3d356b61ebd6c74b3189c4ecf719aaee7aa0ccd968"
+  },
+  "exclamation_check_passed": true,
+  "rollback_verification": {
+    "method": "Extracted original 10 files in an isolated temporary directory under Round 2. Checked all original digests.",
+    "cwd": "<isolated>/ATLAS_Lang",
+    "command": "python -B -X utf8 -m unittest discover -s tests",
+    "rc": 0,
+    "passed": 10,
+    "included_in_v11_count": false
+  },
+  "verified_source_links": 117
+}

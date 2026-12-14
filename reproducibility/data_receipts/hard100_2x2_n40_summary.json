@@ -1,0 +1,106 @@
+{
+  "suite": "v12_7_hard100_heldout_strat40",
+  "budget": 5120,
+  "arms": [
+    "connect_only",
+    "v3k_gentle_connect"
+  ],
+  "comparisons": [
+    {
+      "suite": "v12_7_hard100_heldout_strat40",
+      "base_arm": "connect_only",
+      "test_arm": "v3k_gentle_connect",
+      "n": 40,
+      "base_acc": "7/40 (17.50%)",
+      "base_wilson_95": [
+        8.75,
+        31.95
+      ],
+      "test_acc": "21/40 (52.50%)",
+      "test_wilson_95": [
+        37.5,
+        67.06
+      ],
+      "delta_pp": 35.0,
+      "mcnemar_wins_losses": [
+        14,
+        0
+      ],
+      "mcnemar_p": 0.000122,
+      "win_ids": [
+        "H100_L3_01",
+        "H100_L3_03",
+        "H100_L3_04",
+        "H100_L4_02",
+        "H100_L4_03",
+        "H100_L4_04",
+        "H100_L4_08",
+        "H100_L5_01",
+        "H100_L5_02",
+        "H100_L5_07",
+        "H100_L6_02",
+        "H100_L6_05",
+        "H100_L7_02",
+        "H100_L7_04"
+      ],
+      "loss_ids": [],
+      "base_closed": "9/40 (22.50%)",
+      "test_closed": "35/40 (87.50%)",
+      "close_mcnemar_p": 0.0,
+      "exp_weighted_base_pct": 14.11,
+      "exp_weighted_test_pct": 42.74,
+      "base_total_tokens": 186517,
+      "test_total_tokens": 167431,
+      "token_delta_pct": -10.23,
+      "base_mean_tok_per_s": 147.42,
+      "test_mean_tok_per_s": 146.33,
+      "by_level": {
+        "L3": {
+          "n": 8,
+          "difficulty_exp": 8,
+          "base_ok": 1,
+          "test_ok": 4,
+          "base_closed": 2,
+          "test_closed": 7,
+          "delta_pp": 37.5
+        },
+        "L4": {
+          "n": 8,
+          "difficulty_exp": 16,
+          "base_ok": 1,
+          "test_ok": 5,
+          "base_closed": 1,
+          "test_closed": 7,
+          "delta_pp": 50.0
+        },
+        "L5": {
+          "n": 8,
+          "difficulty_exp": 32,
+          "base_ok": 4,
+          "test_ok": 7,
+          "base_closed": 5,
+          "test_closed": 8,
+          "delta_pp": 37.5
+        },
+        "L6": {
+          "n": 8,
+          "difficulty_exp": 64,
+          "base_ok": 0,
+          "test_ok": 2,
+          "base_closed": 0,
+          "test_closed": 6,
+          "delta_pp": 25.0
+        },
+        "L7": {
+          "n": 8,
+          "difficulty_exp": 128,
+          "base_ok": 1,
+          "test_ok": 3,
+          "base_closed": 1,
+          "test_closed": 7,
+          "delta_pp": 25.0
+        }
+      }
+    }
+  ]
+}

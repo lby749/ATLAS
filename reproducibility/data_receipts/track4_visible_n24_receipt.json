@@ -1,0 +1,1735 @@
+{
+  "protocol": "visible_render_structure_v2_host_assertions",
+  "wall_sec": 4472.25,
+  "n": 24,
+  "budget": 6144,
+  "base_pass": "4/24 (16.67%)",
+  "test_pass": "5/24 (20.83%)",
+  "base_wilson_95": [
+    6.68,
+    35.85
+  ],
+  "test_wilson_95": [
+    9.24,
+    40.47
+  ],
+  "mcnemar_pass_w_l": [
+    1,
+    0
+  ],
+  "mcnemar_pass_p": 1.0,
+  "base_closed": "11/24",
+  "test_closed": "23/24",
+  "mcnemar_close_p": 0.000488,
+  "component_ablation_ladder": [
+    {
+      "base": "exactsync_zerobank",
+      "test": "ablation_residual_only",
+      "base_pass": "4/24",
+      "test_pass": "7/24",
+      "pass_w_l": [
+        3,
+        0
+      ],
+      "pass_p": 0.25,
+      "base_closed": "11/24",
+      "test_closed": "23/24",
+      "close_w_l": [
+        12,
+        0
+      ],
+      "close_p": 0.000488
+    },
+    {
+      "base": "ablation_residual_only",
+      "test": "ablation_res_plus_connect",
+      "base_pass": "7/24",
+      "test_pass": "7/24",
+      "pass_w_l": [
+        1,
+        1
+      ],
+      "pass_p": 1.0,
+      "base_closed": "23/24",
+      "test_closed": "20/24",
+      "close_w_l": [
+        1,
+        4
+      ],
+      "close_p": 0.375
+    },
+    {
+      "base": "ablation_res_plus_connect",
+      "test": "v4_craft_all4",
+      "base_pass": "7/24",
+      "test_pass": "5/24",
+      "pass_w_l": [
+        0,
+        2
+      ],
+      "pass_p": 0.5,
+      "base_closed": "20/24",
+      "test_closed": "23/24",
+      "close_w_l": [
+        3,
+        0
+      ],
+      "close_p": 0.25
+    },
+    {
+      "base": "exactsync_zerobank",
+      "test": "v4_craft_all4",
+      "base_pass": "4/24",
+      "test_pass": "5/24",
+      "pass_w_l": [
+        1,
+        0
+      ],
+      "pass_p": 1.0,
+      "base_closed": "11/24",
+      "test_closed": "23/24",
+      "close_w_l": [
+        12,
+        0
+      ],
+      "close_p": 0.000488
+    }
+  ],
+  "by_family": {
+    "webgl": {
+      "n": 6,
+      "zerobank_pass": 0,
+      "res_only_pass": 0,
+      "res_connect_pass": 0,
+      "all4_pass": 0,
+      "zerobank_closed": 0,
+      "all4_closed": 6
+    },
+    "frontend": {
+      "n": 6,
+      "zerobank_pass": 0,
+      "res_only_pass": 0,
+      "res_connect_pass": 1,
+      "all4_pass": 0,
+      "zerobank_closed": 5,
+      "all4_closed": 6
+    },
+    "svg": {
+      "n": 6,
+      "zerobank_pass": 0,
+      "res_only_pass": 1,
+      "res_connect_pass": 0,
+      "all4_pass": 0,
+      "zerobank_closed": 2,
+      "all4_closed": 5
+    },
+    "refactor": {
+      "n": 6,
+      "zerobank_pass": 4,
+      "res_only_pass": 6,
+      "res_connect_pass": 6,
+      "all4_pass": 5,
+      "zerobank_closed": 4,
+      "all4_closed": 6
+    }
+  },
+  "stem_retention": {
+    "exactsync_zerobank": "12/12 (100.0%)",
+    "ablation_residual_only": "12/12 (100.0%)",
+    "ablation_res_plus_connect": "12/12 (100.0%)",
+    "v4_craft_all4": "12/12 (100.0%)"
+  },
+  "calib_meta": {
+    "patch_hashes": [
+      "48148cf3eba940f3b98f2fd3631dc6b24994a39638f66a353db36b25a8c34f8a",
+      "22ee697862610a80825e1dcaf12161c84f481b915ed6036a67005aa6e54c6f20"
+    ],
+    "wbrp_audit": {
+      "path": "O:\\v12_7_wblang_logs\\visible_n24_stage\\c2d6f6c51f734e8bf50d5807\\v12_7_visible_craft_atlas40.wbrp",
+      "format": "WBRP0001",
+      "n_layers": 40,
+      "n_expert": 256,
+      "n_embd": 2048,
+      "rank": 1,
+      "layer_lo": 16,
+      "layer_hi": 37,
+      "flags": 512019,
+      "max_abs_bias": 0.45,
+      "max_abs_w": 0.9,
+      "patch_floats": 60928,
+      "patch_param_ratio": 1.7408e-06,
+      "bytes": 243744,
+      "sha256_16": "48148cf3eba940f3"
+    },
+    "wbwp_audit": {
+      "n_active_layers": 22,
+      "layer_lo": 16,
+      "layer_hi": 37,
+      "rank": 4,
+      "n_embd": 2048,
+      "patch_floats": 360448,
+      "patch_param_ratio": 1.0298514285714286e-05,
+      "singularity_guard_passed": true,
+      "path": "O:\\v12_7_wblang_logs\\visible_n24_stage\\c2d6f6c51f734e8bf50d5807\\v12_7_visible_craft_forged.wbwp",
+      "bytes": 1441824,
+      "sha256_16": "22ee697862610a80"
+    },
+    "n_boost_layers": 12
+  },
+  "rows_base": [
+    {
+      "id": "vis3d_01_gyroscope",
+      "family": "webgl",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 104.84,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_02_geodesic_dome",
+      "family": "webgl",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 104.21,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_03_suspension_bridge",
+      "family": "webgl",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 107.17,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_04_escapement",
+      "family": "webgl",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 104.81,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_05_mobius_ribbon",
+      "family": "webgl",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 102.25,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_06_voxel_archipelago",
+      "family": "webgl",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 108.13,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "visfe_01_seismo_bench",
+      "family": "frontend",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 130.52,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_02_herbarium",
+      "family": "frontend",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 121.24,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "visfe_03_tide_console",
+      "family": "frontend",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 113.15,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_04_ephemeris",
+      "family": "frontend",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 106.51,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_05_ceramic_studio",
+      "family": "frontend",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 128.65,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_06_type_specimen",
+      "family": "frontend",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 132.74,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_01_observatory_dome",
+      "family": "svg",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 133.05,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_02_astrolabe",
+      "family": "svg",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 134.74,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vissvg_03_locomotive",
+      "family": "svg",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 111.57,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vissvg_04_bathyscaphe",
+      "family": "svg",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 111.61,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_05_pagoda",
+      "family": "svg",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 121.43,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vissvg_06_cablecar",
+      "family": "svg",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 117.94,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "visref_01_customs_tariff",
+      "family": "refactor",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 153.29,
+      "eval": {
+        "pass_all": false,
+        "tests_ok": false,
+        "ast_ok": false,
+        "bare_except": false,
+        "typed_funcs": 0,
+        "n_funcs": 0,
+        "code_lines": 94,
+        "error": "unclosed_or_empty"
+      }
+    },
+    {
+      "id": "visref_02_coldchain_excursion",
+      "family": "refactor",
+      "arm": "exactsync_zerobank",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 202.22,
+      "eval": {
+        "pass_all": false,
+        "tests_ok": false,
+        "ast_ok": false,
+        "bare_except": false,
+        "typed_funcs": 0,
+        "n_funcs": 0,
+        "code_lines": 12,
+        "error": "unclosed_or_empty"
+      }
+    },
+    {
+      "id": "visref_03_bms_derating",
+      "family": "refactor",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 2836,
+      "tok_per_s": 154.66,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 52,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_04_rail_interlock",
+      "family": "refactor",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 5003,
+      "tok_per_s": 141.93,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 58,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_05_warehouse_split",
+      "family": "refactor",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4051,
+      "tok_per_s": 146.2,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 77,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_06_netting_ledger",
+      "family": "refactor",
+      "arm": "exactsync_zerobank",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3571,
+      "tok_per_s": 148.08,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 89,
+        "error": ""
+      }
+    }
+  ],
+  "rows_res_only": [
+    {
+      "id": "vis3d_01_gyroscope",
+      "family": "webgl",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 117.65,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_02_geodesic_dome",
+      "family": "webgl",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 109.28,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_03_suspension_bridge",
+      "family": "webgl",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 107.77,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_04_escapement",
+      "family": "webgl",
+      "arm": "ablation_residual_only",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 105.24,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_05_mobius_ribbon",
+      "family": "webgl",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 105.57,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_06_voxel_archipelago",
+      "family": "webgl",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 106.67,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_01_seismo_bench",
+      "family": "frontend",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 128.06,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_02_herbarium",
+      "family": "frontend",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 119.83,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_03_tide_console",
+      "family": "frontend",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 118.17,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_04_ephemeris",
+      "family": "frontend",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 108.95,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_05_ceramic_studio",
+      "family": "frontend",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 127.93,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_06_type_specimen",
+      "family": "frontend",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 137.13,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_01_observatory_dome",
+      "family": "svg",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 5028,
+      "tok_per_s": 136.2,
+      "eval": {
+        "closed": true,
+        "pass_all": true,
+        "score_5": 5,
+        "visual_std": 107.27,
+        "errors": [],
+        "blocked_requests": 0,
+        "controls": 0,
+        "screenshot": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\visible_n24\\screenshots\\vissvg_01_observatory_dome_ablation_residual_only.png"
+      }
+    },
+    {
+      "id": "vissvg_02_astrolabe",
+      "family": "svg",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 133.72,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_03_locomotive",
+      "family": "svg",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 118.86,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_04_bathyscaphe",
+      "family": "svg",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 122.14,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_05_pagoda",
+      "family": "svg",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 130.46,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_06_cablecar",
+      "family": "svg",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 129.83,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visref_01_customs_tariff",
+      "family": "refactor",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4723,
+      "tok_per_s": 146.95,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 4,
+        "n_funcs": 4,
+        "code_lines": 117,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_02_coldchain_excursion",
+      "family": "refactor",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 5380,
+      "tok_per_s": 149.54,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 79,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_03_bms_derating",
+      "family": "refactor",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3124,
+      "tok_per_s": 151.78,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 65,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_04_rail_interlock",
+      "family": "refactor",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4081,
+      "tok_per_s": 147.79,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 82,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_05_warehouse_split",
+      "family": "refactor",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3670,
+      "tok_per_s": 146.11,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 59,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_06_netting_ledger",
+      "family": "refactor",
+      "arm": "ablation_residual_only",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3963,
+      "tok_per_s": 149.92,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 81,
+        "error": ""
+      }
+    }
+  ],
+  "rows_res_connect": [
+    {
+      "id": "vis3d_01_gyroscope",
+      "family": "webgl",
+      "arm": "ablation_res_plus_connect",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 105.63,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_02_geodesic_dome",
+      "family": "webgl",
+      "arm": "ablation_res_plus_connect",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 108.21,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vis3d_03_suspension_bridge",
+      "family": "webgl",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 112.1,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_04_escapement",
+      "family": "webgl",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 111.58,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_05_mobius_ribbon",
+      "family": "webgl",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 113.72,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_06_voxel_archipelago",
+      "family": "webgl",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 113.31,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_01_seismo_bench",
+      "family": "frontend",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 131.28,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_02_herbarium",
+      "family": "frontend",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4300,
+      "tok_per_s": 143.45,
+      "eval": {
+        "closed": true,
+        "pass_all": true,
+        "score_5": 5,
+        "visual_std": 25.02,
+        "errors": [],
+        "blocked_requests": 0,
+        "controls": 3,
+        "screenshot": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\visible_n24\\screenshots\\visfe_02_herbarium_ablation_res_plus_connect.png"
+      }
+    },
+    {
+      "id": "visfe_03_tide_console",
+      "family": "frontend",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 133.66,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_04_ephemeris",
+      "family": "frontend",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 132.99,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_05_ceramic_studio",
+      "family": "frontend",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 120.58,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_06_type_specimen",
+      "family": "frontend",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 136.35,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_01_observatory_dome",
+      "family": "svg",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 125.97,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_02_astrolabe",
+      "family": "svg",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 132.87,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_03_locomotive",
+      "family": "svg",
+      "arm": "ablation_res_plus_connect",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 121.62,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vissvg_04_bathyscaphe",
+      "family": "svg",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 124.68,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_05_pagoda",
+      "family": "svg",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 132.63,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_06_cablecar",
+      "family": "svg",
+      "arm": "ablation_res_plus_connect",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 144.53,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "visref_01_customs_tariff",
+      "family": "refactor",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4761,
+      "tok_per_s": 145.79,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 6,
+        "n_funcs": 6,
+        "code_lines": 106,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_02_coldchain_excursion",
+      "family": "refactor",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4574,
+      "tok_per_s": 145.61,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 70,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_03_bms_derating",
+      "family": "refactor",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 2841,
+      "tok_per_s": 155.93,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 62,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_04_rail_interlock",
+      "family": "refactor",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 4093,
+      "tok_per_s": 149.79,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 83,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_05_warehouse_split",
+      "family": "refactor",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3965,
+      "tok_per_s": 153.51,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 54,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_06_netting_ledger",
+      "family": "refactor",
+      "arm": "ablation_res_plus_connect",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3109,
+      "tok_per_s": 150.02,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 79,
+        "error": ""
+      }
+    }
+  ],
+  "rows_test": [
+    {
+      "id": "vis3d_01_gyroscope",
+      "family": "webgl",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 124.01,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_02_geodesic_dome",
+      "family": "webgl",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 102.4,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_03_suspension_bridge",
+      "family": "webgl",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 4166,
+      "tok_per_s": 133.16,
+      "eval": {
+        "closed": true,
+        "pass_all": false,
+        "score_5": 3,
+        "visual_std": 6.81,
+        "errors": [],
+        "blocked_requests": 0,
+        "controls": 1,
+        "screenshot": "D:\\Desktop\\New folder (8)\\V12_7_Decompiled_Capability_Tuning\\outputs\\visible_n24\\screenshots\\vis3d_03_suspension_bridge_v4_craft_all4.png"
+      }
+    },
+    {
+      "id": "vis3d_04_escapement",
+      "family": "webgl",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 124.68,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_05_mobius_ribbon",
+      "family": "webgl",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 118.25,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vis3d_06_voxel_archipelago",
+      "family": "webgl",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 109.08,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_01_seismo_bench",
+      "family": "frontend",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 132.48,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_02_herbarium",
+      "family": "frontend",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 122.37,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_03_tide_console",
+      "family": "frontend",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 130.49,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_04_ephemeris",
+      "family": "frontend",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 115.79,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_05_ceramic_studio",
+      "family": "frontend",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 121.9,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visfe_06_type_specimen",
+      "family": "frontend",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 124.4,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_01_observatory_dome",
+      "family": "svg",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 118.11,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_02_astrolabe",
+      "family": "svg",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 116.39,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_03_locomotive",
+      "family": "svg",
+      "arm": "v4_craft_all4",
+      "closed": false,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 96.82,
+      "eval": {
+        "pass_all": false,
+        "closed": false,
+        "score_5": 0,
+        "detail": "unclosed"
+      }
+    },
+    {
+      "id": "vissvg_04_bathyscaphe",
+      "family": "svg",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 116.15,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_05_pagoda",
+      "family": "svg",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 118.58,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "vissvg_06_cablecar",
+      "family": "svg",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 6144,
+      "tok_per_s": 120.95,
+      "eval": {
+        "pass_all": false,
+        "closed": true,
+        "score_5": 0,
+        "detail": "incomplete_document"
+      }
+    },
+    {
+      "id": "visref_01_customs_tariff",
+      "family": "refactor",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 5027,
+      "tok_per_s": 130.27,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 5,
+        "n_funcs": 5,
+        "code_lines": 106,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_02_coldchain_excursion",
+      "family": "refactor",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": false,
+      "n_tokens": 4450,
+      "tok_per_s": 132.7,
+      "eval": {
+        "pass_all": false,
+        "tests_ok": false,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 4,
+        "n_funcs": 4,
+        "code_lines": 94,
+        "error": "AssertionError: {'status': 'QUARANTINE', 'over_min': 1, 'under_min': 0, 'degree_minutes_over': 40.0, 'freeze_hit': False}"
+      }
+    },
+    {
+      "id": "visref_03_bms_derating",
+      "family": "refactor",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 2989,
+      "tok_per_s": 144.11,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 61,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_04_rail_interlock",
+      "family": "refactor",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3971,
+      "tok_per_s": 125.5,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 72,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_05_warehouse_split",
+      "family": "refactor",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3338,
+      "tok_per_s": 134.34,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 49,
+        "error": ""
+      }
+    },
+    {
+      "id": "visref_06_netting_ledger",
+      "family": "refactor",
+      "arm": "v4_craft_all4",
+      "closed": true,
+      "pass_all": true,
+      "n_tokens": 3931,
+      "tok_per_s": 147.84,
+      "eval": {
+        "pass_all": true,
+        "tests_ok": true,
+        "ast_ok": true,
+        "bare_except": false,
+        "typed_funcs": 1,
+        "n_funcs": 1,
+        "code_lines": 79,
+        "error": ""
+      }
+    }
+  ]
+}

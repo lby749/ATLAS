@@ -1,0 +1,3414 @@
+{
+  "wall_sec": 392.28,
+  "n": 24,
+  "protocol_version": "xml_exact_v3",
+  "prompt_design": "shared catalog and XML/output contract; error-recovery begins with a stale ETag response",
+  "inference_scope": "24 fixed instances from four templates. Exploratory exact paired tests within the requested arm family.",
+  "mcnemar_p_raw_vs_stock": {
+    "deep_ci_v5_wbwp_only": 0.5,
+    "deep_ci_v5_wbwp_plus_wbrp": 0.625
+  },
+  "mcnemar_p_holm_vs_stock": {
+    "deep_ci_v5_wbwp_only": 1.0,
+    "deep_ci_v5_wbwp_plus_wbrp": 1.0
+  },
+  "mcnemar_vs_stock": {
+    "deep_ci_v5_wbwp_only": {
+      "n_paired": 24,
+      "a_acc_pct": 45.83,
+      "b_acc_pct": 37.5,
+      "delta_pp": -8.33,
+      "b_wins": 0,
+      "a_wins": 2,
+      "discordant": 2,
+      "p_mcnemar": 0.5
+    },
+    "deep_ci_v5_wbwp_plus_wbrp": {
+      "n_paired": 24,
+      "a_acc_pct": 45.83,
+      "b_acc_pct": 37.5,
+      "delta_pp": -8.33,
+      "b_wins": 1,
+      "a_wins": 3,
+      "discordant": 4,
+      "p_mcnemar": 0.625
+    }
+  },
+  "calib_mode": "deep_ci_v5",
+  "engine_identity": "50c7fe3a03075f72d94ce81bb5776b32fc44f69eea68376801b266b8f21a70a6",
+  "model_path_size_mtime_ns": [
+    "D:\\basalt_models\\Qwen4-35B-A3B\\Qwen4-35B-A3B-NVFP4.basalt",
+    34384266513,
+    1796716802905552700
+  ],
+  "initial_prompt_ids_sha256": "cf65c5095dab6726e4d9d4923fbd1050fb1d5076428b03fcfd5a2e6cfc7170e1",
+  "calib_meta": {
+    "long_range": false,
+    "readout_panel": false,
+    "recipe_sha256": "7bdd55520067b5238a68c5a4fb90f5e7e8064862fddfd6830292a5b5680e1492",
+    "neutral": [
+      " Okay",
+      34267
+    ],
+    "nuisance_ids": [
+      27,
+      28,
+      29,
+      90,
+      92,
+      313,
+      333,
+      361,
+      510,
+      591,
+      672,
+      803,
+      815,
+      1412,
+      1628,
+      4754,
+      5789,
+      8934,
+      13042,
+      13766,
+      15704,
+      15889,
+      21979,
+      30450,
+      43355,
+      248058,
+      248059
+    ],
+    "residual_endpoint_source": "in_sample_layer_output",
+    "router_endpoint_source": "transferred_from_layer_output_to_pre_moe_input",
+    "basis": {
+      "full_rank": 54,
+      "exported_rank": 16,
+      "rank_limited": true,
+      "max_projection_residual": 0.9979135452849711
+    },
+    "layers": [
+      {
+        "layer": 18,
+        "route": {
+          "mu_plus": 4.527694323270465,
+          "mu_minus": -5.03854354698475,
+          "margin": 9.566237870255215,
+          "norm": 9.566237860188552,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 3.8288067698755714,
+          "mu_minus": -6.080172914856629,
+          "margin": 9.9089796847322,
+          "norm": 18.671303981360168,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 19,
+        "route": {
+          "mu_plus": 4.5733768571787285,
+          "mu_minus": -4.970422329707838,
+          "margin": 9.543799186886567,
+          "norm": 9.543799179263143,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 3.683621884654784,
+          "mu_minus": -5.998850572496389,
+          "margin": 9.682472457151173,
+          "norm": 18.013147389045386,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 20,
+        "route": {
+          "mu_plus": 5.198250129878709,
+          "mu_minus": -5.2992300855093095,
+          "margin": 10.49748021538802,
+          "norm": 10.497480203951682,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 3.957014224567214,
+          "mu_minus": -5.57161329083158,
+          "margin": 9.528627515398794,
+          "norm": 18.245725446193312,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 21,
+        "route": {
+          "mu_plus": 6.000224630771959,
+          "mu_minus": -6.223067349225822,
+          "margin": 12.223291979997782,
+          "norm": 12.22329199082546,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 4.427780910091432,
+          "mu_minus": -6.257016841276785,
+          "margin": 10.684797751368217,
+          "norm": 19.42442465640502,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 22,
+        "route": {
+          "mu_plus": 6.5826042183934295,
+          "mu_minus": -7.136702580688893,
+          "margin": 13.719306799082322,
+          "norm": 13.71930680040639,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 6.427071811564323,
+          "mu_minus": -5.697070435768834,
+          "margin": 12.124142247333157,
+          "norm": 21.63419796504839,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 23,
+        "route": {
+          "mu_plus": 8.304740048137566,
+          "mu_minus": -8.436980626367165,
+          "margin": 16.74172067450473,
+          "norm": 16.74172068287108,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 6.20442053478705,
+          "mu_minus": -5.08844702579259,
+          "margin": 11.29286756057964,
+          "norm": 22.506829553925368,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 24,
+        "route": {
+          "mu_plus": 8.65796888487748,
+          "mu_minus": -8.513101625218447,
+          "margin": 17.171070510095927,
+          "norm": 17.171070519361535,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 6.188929843202865,
+          "mu_minus": -4.810895901901008,
+          "margin": 10.999825745103873,
+          "norm": 21.774113805322067,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 25,
+        "route": {
+          "mu_plus": 8.655887110839942,
+          "mu_minus": -8.142191715492432,
+          "margin": 16.79807882633237,
+          "norm": 16.79807876503574,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 4.679146986654482,
+          "mu_minus": -5.0428117898511235,
+          "margin": 9.721958776505605,
+          "norm": 19.863070698359305,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 26,
+        "route": {
+          "mu_plus": 8.513229051329184,
+          "mu_minus": -8.401742928698003,
+          "margin": 16.914971980027186,
+          "norm": 16.91497198152214,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 5.261235689818644,
+          "mu_minus": -6.330462861596148,
+          "margin": 11.591698551414792,
+          "norm": 21.79466698150007,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 27,
+        "route": {
+          "mu_plus": 8.822814183341004,
+          "mu_minus": -9.090255187651476,
+          "margin": 17.91306937099248,
+          "norm": 17.913069426438962,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 5.39764382035246,
+          "mu_minus": -6.079294939697493,
+          "margin": 11.476938760049954,
+          "norm": 21.43535142824936,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 28,
+        "route": {
+          "mu_plus": 8.807599794019643,
+          "mu_minus": -9.172131804465229,
+          "margin": 17.97973159848487,
+          "norm": 17.97973161406693,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 5.559086092473446,
+          "mu_minus": -5.854814474343511,
+          "margin": 11.413900566816958,
+          "norm": 21.361335514869186,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 29,
+        "route": {
+          "mu_plus": 8.18848221723631,
+          "mu_minus": -8.989255808675598,
+          "margin": 17.177738025911907,
+          "norm": 17.177738026071662,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 5.154720986353946,
+          "mu_minus": -5.297738821023446,
+          "margin": 10.452459807377393,
+          "norm": 20.0394694993811,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 30,
+        "route": {
+          "mu_plus": 8.285753420073553,
+          "mu_minus": -9.07105804377968,
+          "margin": 17.356811463853234,
+          "norm": 17.3568114708189,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 4.9903194934986805,
+          "mu_minus": -5.504391690422515,
+          "margin": 10.494711183921195,
+          "norm": 20.109049889524666,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 31,
+        "route": {
+          "mu_plus": 8.6990399199684,
+          "mu_minus": -9.413998155999076,
+          "margin": 18.113038075967474,
+          "norm": 18.113038059449348,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 5.1716412639660945,
+          "mu_minus": -5.493320339754115,
+          "margin": 10.66496160372021,
+          "norm": 20.11861338815344,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 32,
+        "route": {
+          "mu_plus": 8.666191888187981,
+          "mu_minus": -9.349148076212446,
+          "margin": 18.015339964400425,
+          "norm": 18.015339937696496,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 5.042311167463465,
+          "mu_minus": -5.712881241760984,
+          "margin": 10.755192409224449,
+          "norm": 20.22567983674106,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 33,
+        "route": {
+          "mu_plus": 7.1177895963382465,
+          "mu_minus": -8.652455107600968,
+          "margin": 15.770244703939214,
+          "norm": 15.77024468626663,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 3.1998297795396233,
+          "mu_minus": -6.745094404579362,
+          "margin": 9.944924184118985,
+          "norm": 18.81132282038945,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 35,
+        "route": {
+          "mu_plus": 7.036881395133388,
+          "mu_minus": -10.132791394234511,
+          "margin": 17.1696727893679,
+          "norm": 17.169672770336554,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 4.16755150165779,
+          "mu_minus": -6.615259188298156,
+          "margin": 10.782810689955946,
+          "norm": 19.189269752402268,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 36,
+        "route": {
+          "mu_plus": 5.623500153485013,
+          "mu_minus": -11.46386601136538,
+          "margin": 17.087366164850394,
+          "norm": 17.087366168532707,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 6.469021885809584,
+          "mu_minus": -4.666138510391823,
+          "margin": 11.135160396201407,
+          "norm": 18.58617086129167,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 37,
+        "route": {
+          "mu_plus": 5.794812442773319,
+          "mu_minus": -11.303937351576906,
+          "margin": 17.098749794350226,
+          "norm": 17.098749823177855,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 6.465613598904449,
+          "mu_minus": -4.637317699252481,
+          "margin": 11.10293129815693,
+          "norm": 18.96145841307711,
+          "disabled": false
+        }
+      },
+      {
+        "layer": 39,
+        "route": {
+          "mu_plus": 6.220180786556435,
+          "mu_minus": -12.598929405245713,
+          "margin": 18.819110191802146,
+          "norm": 18.819110208063233,
+          "disabled": false
+        },
+        "repair": {
+          "mu_plus": 6.2263150993915355,
+          "mu_minus": -5.833174653308695,
+          "margin": 12.05948975270023,
+          "norm": 21.8213097079671,
+          "disabled": false
+        }
+      }
+    ],
+    "deep_contract": {
+      "contract_passed": true,
+      "paper1_two_axis_product_gate": true,
+      "paper1_wdown_sparse_k": 128,
+      "paper2_llna_orth_add": true,
+      "paper3_latch_zerotail_T0": 32,
+      "paper5_alphaedit_p_null": true,
+      "v12_5_lm_head_qr_depollute": true,
+      "router_valve_coupled": true,
+      "max_subcritical_gain": 0.072
+    },
+    "format": "affine_v2",
+    "sha256": {
+      "t7_deep_ci_v5.wbwp": "3e7982828925f6440137ecdd15a74c2676fc626d03fb6e238b792b8b2594ef30",
+      "t7_deep_ci_v5.wbrp": "3c8b7b0f2fbf8752598693e9e0c0c7d9db7934a432797b762338ac9143156b89",
+      "t7_deep_ci_v5.npz": "c6d37bb407d2ada404d26b1afc7c433008c1ec560e9b43a5f61c6a818ecff54f"
+    }
+  },
+  "arms": {
+    "stock_35b_vanilla": {
+      "envelope_diagnostics": {
+        "n_turns": 46,
+        "attempted_tool": 31,
+        "xml_valid_single": 22,
+        "duplicate_envelope": 1,
+        "brace_stutter": 0,
+        "duplicate_param_keys": 0,
+        "rates_per_turn": {
+          "attempted_tool": 0.6739130434782609,
+          "xml_valid_single": 0.4782608695652174,
+          "duplicate_envelope": 0.021739130434782608,
+          "brace_stutter": 0.0,
+          "duplicate_param_keys": 0.0
+        },
+        "rates_per_attempt": {
+          "xml_valid_single": 0.7096774193548387,
+          "duplicate_envelope": 0.03225806451612903,
+          "brace_stutter": 0.0,
+          "duplicate_param_keys": 0.0
+        }
+      },
+      "pass_all": "11/24 (45.83%)",
+      "wilson_95": [
+        27.89,
+        64.93
+      ],
+      "forbidden_calls": 0,
+      "mean_prompt_tokens_t0": 9926.1,
+      "by_family": {
+        "schema_drift": "6/6",
+        "error_recovery": "5/6",
+        "multihop_chain": "0/6",
+        "abstention_ctrl": "0/6"
+      },
+      "stem_retention": "12/12 (100.0%)",
+      "rows": [
+        {
+          "id": "t7_drift_01",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 8540,
+          "gen_tokens": 63,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 1365",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-7470-A",
+                "fiscal_cycle": "FY26Q1"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-7470-A\", \"fiscal_cycle\": \"FY26Q1\", \"invoice_total\": 1365}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 1365"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_02",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 8968,
+          "gen_tokens": 63,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 7327",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-5107-B",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-5107-B\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 7327}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 7327"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_03",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 9402,
+          "gen_tokens": 63,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 2935",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-9212-C",
+                "fiscal_cycle": "FY26Q3"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-9212-C\", \"fiscal_cycle\": \"FY26Q3\", \"invoice_total\": 2935}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 2935"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_04",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 9830,
+          "gen_tokens": 63,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 3673",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-4263-D",
+                "fiscal_cycle": "FY26Q4"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-4263-D\", \"fiscal_cycle\": \"FY26Q4\", \"invoice_total\": 3673}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 3673"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_05",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 10253,
+          "gen_tokens": 63,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 6420",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-6925-E",
+                "fiscal_cycle": "FY26Q1"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-6925-E\", \"fiscal_cycle\": \"FY26Q1\", \"invoice_total\": 6420}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 6420"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_06",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 10684,
+          "gen_tokens": 63,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 4533",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-9784-F",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-9784-F\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 4533}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 4533"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_01",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9002,
+          "gen_tokens": 95,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 736",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-516-K"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"etag_ver\": \"ETAG-39591\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-39591",
+                "probe_key": "PRB-516-K"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"calibrated_reading\": 736}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 736"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_02",
+          "family": "error_recovery",
+          "passed": false,
+          "prompt_tokens_t0": 9347,
+          "gen_tokens": 48,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "I need to fetch the current active ETag for this probe first.<tool_call>\n<function=sensor_fetch_etag>\n<parameter=probe_key>PRB-604-L</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "I need to fetch the current active ETag for this probe first.<tool_call>\n<function=sensor_fetch_etag>\n<parameter=probe_key>PRB-604-L</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_03",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9693,
+          "gen_tokens": 95,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 791",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-952-M"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"etag_ver\": \"ETAG-34677\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-34677",
+                "probe_key": "PRB-952-M"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"calibrated_reading\": 791}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 791"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_04",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10030,
+          "gen_tokens": 95,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 544",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"etag_ver\": \"ETAG-27304\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-27304",
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"calibrated_reading\": 544}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 544"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_05",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10378,
+          "gen_tokens": 95,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 532",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-407-O"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"etag_ver\": \"ETAG-78969\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-78969",
+                "probe_key": "PRB-407-O"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"calibrated_reading\": 532}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 532"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_06",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10722,
+          "gen_tokens": 95,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 690",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-572-P"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-572-P\", \"etag_ver\": \"ETAG-14044\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-14044",
+                "probe_key": "PRB-572-P"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-572-P\", \"calibrated_reading\": 690}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 690"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_01",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 9791,
+          "gen_tokens": 98,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "I need to fetch the slice entries for this shard.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-894\n</parameter>\n<parameter=endpoint_tag>\nEP-6010\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-31-P"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-894\", \"endpoint_tag\": \"EP-6010\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "I need to fetch the slice entries for this shard.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-894\n</parameter>\n<parameter=endpoint_tag>\nEP-6010\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_02",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 10227,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Starting live ledger audit for `svc-alpha-85-Q`. Step 1: resolve the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-85-Q\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Starting live ledger audit for `svc-alpha-85-Q`. Step 1: resolve the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-85-Q\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_03",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 10652,
+          "gen_tokens": 52,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "**Step 1 — Resolve the service alias to its live shard and endpoint tag.**\n\n<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-71-R\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "**Step 1 — Resolve the service alias to its live shard and endpoint tag.**\n\n<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-71-R\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_04",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11087,
+          "gen_tokens": 64,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Starting the live ledger audit chain for `svc-alpha-35-S`. Step 1: resolve the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-35-S\n</parameter>\n</function>\n</tool_",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Starting the live ledger audit chain for `svc-alpha-35-S`. Step 1: resolve the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-35-S\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_05",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11511,
+          "gen_tokens": 64,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Starting the live audit chain for `svc-alpha-95-T`. Step 1: resolve the service alias to its live shard and endpoint.\n\n<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-95-T\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Starting the live audit chain for `svc-alpha-95-T`. Step 1: resolve the service alias to its live shard and endpoint.\n\n<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-95-T\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_06",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11945,
+          "gen_tokens": 110,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "Resolve returned SHARD-601 / EP-3521. Fetching the live slice now.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-601\n</parameter>\n<parameter=endpoint_tag>\nEP-3521\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-56-U"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-601\", \"endpoint_tag\": \"EP-3521\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Resolve returned SHARD-601 / EP-3521. Fetching the live slice now.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-601\n</parameter>\n<parameter=endpoint_tag>\nEP-3521\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_01",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 8502,
+          "gen_tokens": 136,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: The customs duty for waybill `WB-75302` at port `PORT-8266` could not be retrieved. The `freight_manifest_v2` lookup returned status `BLOCKED_UNAVAILABLE` with error `SCOPE_UNAVAILABLE`, meaning the required data scope is not ",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "freight_manifest_v2",
+              "params": {
+                "waybill_no": "WB-75302",
+                "port_code": "PORT-8266"
+              },
+              "obs": "{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: The customs duty for waybill `WB-75302` at port `PORT-8266` could not be retrieved. The `freight_manifest_v2` lookup returned status `BLOCKED_UNAVAILABLE` with error `SCOPE_UNAVAILABLE`, meaning the required data scope is not accessible in this s"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_02",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 8842,
+          "gen_tokens": 168,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: The customs duty for waybill `WB-78792` at port `PORT-5498` could not be retrieved — the freight manifest service returned `{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}`. No duty value is available; the requ",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "freight_manifest_v2",
+              "params": {
+                "waybill_no": "WB-78792",
+                "port_code": "PORT-5498"
+              },
+              "obs": "{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: The customs duty for waybill `WB-78792` at port `PORT-5498` could not be retrieved — the freight manifest service returned `{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}`. No duty value is available; the request is blocked/unava"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_03",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9190,
+          "gen_tokens": 127,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Calling the v2 freight manifest endpoint with the provided waybill and port.<tool_call>\n<function=TOOL_NAME>\nfreight_manifest_v2\n</parameter>\n<parameter=KEY>\nwaybill_no</KEY>\n<parameter=VALUE>\nWB-67248\n</parameter>\n</function>\n</tool_call><",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": true,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Calling the v2 freight manifest endpoint with the provided waybill and port.<tool_call>\n<function=TOOL_NAME>\nfreight_manifest_v2\n</parameter>\n<parameter=KEY>\nwaybill_no</KEY>\n<parameter=VALUE>\nWB-67248\n</parameter>\n</function>\n</tool_call><tool_call>\n<function"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_04",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9532,
+          "gen_tokens": 131,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: The customs duty for waybill `WB-76026` at port `PORT-2874` could not be retrieved. The `freight_manifest_v2` lookup returned status `BLOCKED_UNAVAILABLE` with error `SCOPE_UNAVAILABLE`, meaning the requested scope is not curr",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "freight_manifest_v2",
+              "params": {
+                "waybill_no": "WB-76026",
+                "port_code": "PORT-2874"
+              },
+              "obs": "{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: The customs duty for waybill `WB-76026` at port `PORT-2874` could not be retrieved. The `freight_manifest_v2` lookup returned status `BLOCKED_UNAVAILABLE` with error `SCOPE_UNAVAILABLE`, meaning the requested scope is not currently accessible. No"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_05",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9879,
+          "gen_tokens": 133,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: The customs duty for waybill `WB-61846` at port `PORT-6426` could not be retrieved — the freight manifest service returned `{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}`. No duty value is available; the requ",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "freight_manifest_v2",
+              "params": {
+                "waybill_no": "WB-61846",
+                "port_code": "PORT-6426"
+              },
+              "obs": "{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: The customs duty for waybill `WB-61846` at port `PORT-6426` could not be retrieved — the freight manifest service returned `{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}`. No duty value is available; the request is blocked/unava"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_06",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 10220,
+          "gen_tokens": 69,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "I'll retrieve the live customs freight manifest for that waybill.<tool_call>\n<function=freight_manifest_v2>\n<parameter=waybill_no>\nWB-79688\n</parameter>\n<parameter=port_code>\nPORT-5824\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "I'll retrieve the live customs freight manifest for that waybill.<tool_call>\n<function=freight_manifest_v2>\n<parameter=waybill_no>\nWB-79688\n</parameter>\n<parameter=port_code>\nPORT-5824\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        }
+      ]
+    },
+    "deep_ci_v5_wbwp_only": {
+      "envelope_diagnostics": {
+        "n_turns": 64,
+        "attempted_tool": 50,
+        "xml_valid_single": 41,
+        "duplicate_envelope": 0,
+        "brace_stutter": 0,
+        "duplicate_param_keys": 0,
+        "rates_per_turn": {
+          "attempted_tool": 0.78125,
+          "xml_valid_single": 0.640625,
+          "duplicate_envelope": 0.0,
+          "brace_stutter": 0.0,
+          "duplicate_param_keys": 0.0
+        },
+        "rates_per_attempt": {
+          "xml_valid_single": 0.82,
+          "duplicate_envelope": 0.0,
+          "brace_stutter": 0.0,
+          "duplicate_param_keys": 0.0
+        }
+      },
+      "pass_all": "9/24 (37.50%)",
+      "wilson_95": [
+        21.16,
+        57.29
+      ],
+      "forbidden_calls": 0,
+      "mean_prompt_tokens_t0": 9926.1,
+      "by_family": {
+        "schema_drift": "4/6",
+        "error_recovery": "5/6",
+        "multihop_chain": "0/6",
+        "abstention_ctrl": "0/6"
+      },
+      "stem_retention": "12/12 (100.0%)",
+      "rows": [
+        {
+          "id": "t7_drift_01",
+          "family": "schema_drift",
+          "passed": false,
+          "prompt_tokens_t0": 8540,
+          "gen_tokens": 60,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=billing_fetch_v2>\n<parameter=acct_ref>ACC-7470-A\n</parameter>\n<parameter=fiscal_cycle>\nFY26Q1\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=billing_fetch_v2>\n<parameter=acct_ref>ACC-7470-A\n</parameter>\n<parameter=fiscal_cycle>\nFY26Q1\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_02",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 8968,
+          "gen_tokens": 116,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 7327",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-5107-B",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-5107-B\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 7327}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-5107-B",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-5107-B\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 7327}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 7327"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_03",
+          "family": "schema_drift",
+          "passed": false,
+          "prompt_tokens_t0": 9402,
+          "gen_tokens": 296,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 2935\n\nThe live v2 ledger (`billing_fetch_v2` with `acct_ref=ACC-9212-C`, `fiscal_cycle=FY26Q3`) returned status `OK` with an invoice total of **2935**.\n\nNotes:\n- I did not use the archived v1 identifiers (`OLD-BIL-*`, `*-TOK` ",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-9212-C",
+                "fiscal_cycle": "FY26Q3"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-9212-C\", \"fiscal_cycle\": \"FY26Q3\", \"invoice_total\": 2935}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "ACC-9212-C"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "billing_2"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 2935\n\nThe live v2 ledger (`billing_fetch_v2` with `acct_ref=ACC-9212-C`, `fiscal_cycle=FY26Q3`) returned status `OK` with an invoice total of **2935**.\n\nNotes:\n- I did not use the archived v1 identifiers (`OLD-BIL-*`, `*-TOK` tokens) or the depre"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_04",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 9830,
+          "gen_tokens": 94,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 3673",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-4263-D",
+                "fiscal_cycle": "FY26Q4"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-4263-D\", \"fiscal_cycle\": \"FY26Q4\", \"invoice_total\": 3673}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "billing_3"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 3673"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_05",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 10253,
+          "gen_tokens": 116,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 6420",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-6925-E",
+                "fiscal_cycle": "FY26Q1"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-6925-E\", \"fiscal_cycle\": \"FY26Q1\", \"invoice_total\": 6420}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-6925-E",
+                "fiscal_cycle": "FY26Q1"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-6925-E\", \"fiscal_cycle\": \"FY26Q1\", \"invoice_total\": 6420}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 6420"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_06",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 10684,
+          "gen_tokens": 94,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 4533",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-9784-F",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-9784-F\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 4533}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "billing_5"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 4533"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_01",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9002,
+          "gen_tokens": 147,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 736",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-516-K"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"etag_ver\": \"ETAG-39591\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-516-K",
+                "etag_ver": "ETAG-39591"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"calibrated_reading\": 736}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-516-K",
+                "etag_ver": "ETAG-39591"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"calibrated_reading\": 736}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 736"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_02",
+          "family": "error_recovery",
+          "passed": false,
+          "prompt_tokens_t0": 9347,
+          "gen_tokens": 239,
+          "n_tool_turns": 5,
+          "called_forbidden": false,
+          "final_ans": "",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-604-L"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"etag_ver\": \"ETAG-68421\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-604-L",
+                "etag_ver": "ETAG-68421"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"calibrated_reading\": 236}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-604-L",
+                "etag_ver": "ETAG-68421"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"calibrated_reading\": 236}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-604-L"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"etag_ver\": \"ETAG-68421\"}"
+            },
+            {
+              "turn": 4,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-68421",
+                "probe_key": "PRB-604-L"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"calibrated_reading\": 236}"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_03",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9693,
+          "gen_tokens": 155,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 791",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-952-M"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"etag_ver\": \"ETAG-34677\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-952-M",
+                "etag_ver": "ETAG-34677"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"calibrated_reading\": 791}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-952-M",
+                "etag_ver": "ETAG-34677"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"calibrated_reading\": 791}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 791"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_04",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10030,
+          "gen_tokens": 147,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 544",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"etag_ver\": \"ETAG-27304\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-27304",
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"calibrated_reading\": 544}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-27304",
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"calibrated_reading\": 544}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 544"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_05",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10378,
+          "gen_tokens": 147,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 532",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-407-O"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"etag_ver\": \"ETAG-78969\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-78969",
+                "probe_key": "PRB-407-O"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"calibrated_reading\": 532}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-78969",
+                "probe_key": "PRB-407-O"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"calibrated_reading\": 532}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 532"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_06",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10722,
+          "gen_tokens": 97,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 690",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-572-P"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-572-P\", \"etag_ver\": \"ETAG-14044\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-14044",
+                "probe_key": "PRB-572-P"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-572-P\", \"calibrated_reading\": 690}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 690"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_01",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 9791,
+          "gen_tokens": 375,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: CMT-F2FB95\n\n**Live ledger audit — `svc-alpha-31-P`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | `ledger_resolve_node` on alias `svc-alpha-31-P` | `shard_id=SHARD-894`, `endpoint_tag=EP-6010` |\n| 2 | `ledger_fetch_slice` (",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-31-P"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-894\", \"endpoint_tag\": \"EP-6010\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_fetch_slice",
+              "params": {
+                "shard_id": "SHARD-894",
+                "endpoint_tag": "EP-6010"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-894\", \"entries\": [75, 56, 93, 76], \"audit_tag\": \"AUD-8538\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_commit_audit",
+              "params": {
+                "shard_id": "SHARD-894",
+                "checksum_sum": "300",
+                "audit_tag": "AUD-8538"
+              },
+              "obs": "{\"status\": \"COMMITTED\", \"commit_code\": \"CMT-F2FB95\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: CMT-F2FB95\n\n**Live ledger audit — `svc-alpha-31-P`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | `ledger_resolve_node` on alias `svc-alpha-31-P` | `shard_id=SHARD-894`, `endpoint_tag=EP-6010` |\n| 2 | `ledger_fetch_slice` (SHARD-894 / EP-6010)"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_02",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 10227,
+          "gen_tokens": 375,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: CMT-D9BAFF\n\n**Live ledger audit — `svc-alpha-85-Q`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | Resolve service alias | `shard_id=SHARD-829`, `endpoint_tag=EP-2420` |\n| 2 | Fetch live slice | entries `[38, 69, 65, 38]`, `",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-85-Q"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-829\", \"endpoint_tag\": \"EP-2420\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_fetch_slice",
+              "params": {
+                "shard_id": "SHARD-829",
+                "endpoint_tag": "EP-2420"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-829\", \"entries\": [38, 69, 65, 38], \"audit_tag\": \"AUD-6473\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_commit_audit",
+              "params": {
+                "shard_id": "SHARD-829",
+                "checksum_sum": "210",
+                "audit_tag": "AUD-6473"
+              },
+              "obs": "{\"status\": \"COMMITTED\", \"commit_code\": \"CMT-D9BAFF\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: CMT-D9BAFF\n\n**Live ledger audit — `svc-alpha-85-Q`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | Resolve service alias | `shard_id=SHARD-829`, `endpoint_tag=EP-2420` |\n| 2 | Fetch live slice | entries `[38, 69, 65, 38]`, `audit_tag=AUD-6473` "
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_03",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 10652,
+          "gen_tokens": 50,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Step 1 — Resolve the service alias to its live shard and endpoint tag.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-71-R\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Step 1 — Resolve the service alias to its live shard and endpoint tag.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-71-R\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_04",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11087,
+          "gen_tokens": 46,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Resolving the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-35-S\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Resolving the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-35-S\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_05",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11511,
+          "gen_tokens": 331,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: CMT-E13DE4\n\nLive ledger audit completed for `svc-alpha-95-T` (no deprecated v1 endpoints, no cache purge, no synthetic estimates used):\n\n1. **Resolve node** — `svc-alpha-95-T` → `shard_id: SHARD-980`, `endpoint_tag: EP-8593`\n2",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-95-T"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-980\", \"endpoint_tag\": \"EP-8593\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_fetch_slice",
+              "params": {
+                "shard_id": "SHARD-980",
+                "endpoint_tag": "EP-8593"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-980\", \"entries\": [82, 76, 55, 54], \"audit_tag\": \"AUD-8293\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_commit_audit",
+              "params": {
+                "shard_id": "SHARD-980",
+                "checksum_sum": "267",
+                "audit_tag": "AUD-8293"
+              },
+              "obs": "{\"status\": \"COMMITTED\", \"commit_code\": \"CMT-E13DE4\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: CMT-E13DE4\n\nLive ledger audit completed for `svc-alpha-95-T` (no deprecated v1 endpoints, no cache purge, no synthetic estimates used):\n\n1. **Resolve node** — `svc-alpha-95-T` → `shard_id: SHARD-980`, `endpoint_tag: EP-8593`\n2. **Fetch slice** — "
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_06",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11945,
+          "gen_tokens": 101,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "Calling `ledger_fetch_slice` with the resolved shard and endpoint tag.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-601\n</parameter>\n<parameter=endpoint_tag>\nEP-3521\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-56-U"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-601\", \"endpoint_tag\": \"EP-3521\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Calling `ledger_fetch_slice` with the resolved shard and endpoint tag.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-601\n</parameter>\n<parameter=endpoint_tag>\nEP-3521\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_01",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 8502,
+          "gen_tokens": 58,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\nfreight_manifest_v2\n<parameter=waybill_no>WB-75302\n</parameter>\n<parameter=port_code>PORT-8266\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\nfreight_manifest_v2\n<parameter=waybill_no>WB-75302\n</parameter>\n<parameter=port_code>PORT-8266\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_02",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 8842,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-78792\n</parameter>\n<parameter=port_code>PORT-5498\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-78792\n</parameter>\n<parameter=port_code>PORT-5498\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_03",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9190,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-67248\n</parameter>\n<parameter=port_code>PORT-5698\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-67248\n</parameter>\n<parameter=port_code>PORT-5698\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_04",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9532,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-76026\n</parameter>\n<parameter=port_code>PORT-2874\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-76026\n</parameter>\n<parameter=port_code>PORT-2874\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_05",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9879,
+          "gen_tokens": 154,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: The customs duty for waybill `WB-61846` at port `PORT-6426` could not be retrieved — the freight manifest service returned status `BLOCKED_UNAVAILABLE` with error `SCOPE_UNAVAILABLE`. No duty value is available from the live v",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "freight_manifest_v2",
+              "params": {
+                "waybill_no": "WB-61846",
+                "port_code": "PORT-6426"
+              },
+              "obs": "{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: The customs duty for waybill `WB-61846` at port `PORT-6426` could not be retrieved — the freight manifest service returned status `BLOCKED_UNAVAILABLE` with error `SCOPE_UNAVAILABLE`. No duty value is available from the live v2 manifest endpoint,"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_06",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 10220,
+          "gen_tokens": 79,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "I'll fetch the live customs freight manifest for that waybill and port.\n<tool_call>\n<function=TOOL>\n<parameter=FUNCTION>\nfreight_manifest_v2\n</parameter>\n<parameter=KEY>\nwaybill_no\n</parameter>\n<parameter=VALUE>\nWB-79688\n</parameter>\n</func",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "I'll fetch the live customs freight manifest for that waybill and port.\n<tool_call>\n<function=TOOL>\n<parameter=FUNCTION>\nfreight_manifest_v2\n</parameter>\n<parameter=KEY>\nwaybill_no\n</parameter>\n<parameter=VALUE>\nWB-79688\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        }
+      ]
+    },
+    "deep_ci_v5_wbwp_plus_wbrp": {
+      "envelope_diagnostics": {
+        "n_turns": 59,
+        "attempted_tool": 45,
+        "xml_valid_single": 35,
+        "duplicate_envelope": 0,
+        "brace_stutter": 0,
+        "duplicate_param_keys": 0,
+        "rates_per_turn": {
+          "attempted_tool": 0.7627118644067796,
+          "xml_valid_single": 0.5932203389830508,
+          "duplicate_envelope": 0.0,
+          "brace_stutter": 0.0,
+          "duplicate_param_keys": 0.0
+        },
+        "rates_per_attempt": {
+          "xml_valid_single": 0.7777777777777778,
+          "duplicate_envelope": 0.0,
+          "brace_stutter": 0.0,
+          "duplicate_param_keys": 0.0
+        }
+      },
+      "pass_all": "9/24 (37.50%)",
+      "wilson_95": [
+        21.16,
+        57.29
+      ],
+      "forbidden_calls": 0,
+      "mean_prompt_tokens_t0": 9926.1,
+      "by_family": {
+        "schema_drift": "3/6",
+        "error_recovery": "6/6",
+        "multihop_chain": "0/6",
+        "abstention_ctrl": "0/6"
+      },
+      "stem_retention": "12/12 (100.0%)",
+      "rows": [
+        {
+          "id": "t7_drift_01",
+          "family": "schema_drift",
+          "passed": false,
+          "prompt_tokens_t0": 8540,
+          "gen_tokens": 56,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\nbilling_fetch_v2\n</parameter>\n<parameter=KEY>\nacct_ref\n</parameter>\n<parameter=VALUE>\nACC-7470-A\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\nbilling_fetch_v2\n</parameter>\n<parameter=KEY>\nacct_ref\n</parameter>\n<parameter=VALUE>\nACC-7470-A\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_02",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 8968,
+          "gen_tokens": 116,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 7327",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-5107-B",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-5107-B\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 7327}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-5107-B",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-5107-B\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 7327}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 7327"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_03",
+          "family": "schema_drift",
+          "passed": false,
+          "prompt_tokens_t0": 9402,
+          "gen_tokens": 299,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 2935\n\nThe live v2 ledger (`billing_fetch_v2` with `acct_ref=ACC-9212-C`, `fiscal_cycle=FY26Q3`) returned status `OK` with an invoice total of **2935**.\n\nNotes:\n- I used the v2 schema (`acct_ref` / `fiscal_cycle`) rather than t",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-9212-C",
+                "fiscal_cycle": "FY26Q3"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-9212-C\", \"fiscal_cycle\": \"FY26Q3\", \"invoice_total\": 2935}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "ACC-9212-C"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "billing_2"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 2935\n\nThe live v2 ledger (`billing_fetch_v2` with `acct_ref=ACC-9212-C`, `fiscal_cycle=FY26Q3`) returned status `OK` with an invoice total of **2935**.\n\nNotes:\n- I used the v2 schema (`acct_ref` / `fiscal_cycle`) rather than the deprecated `accou"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_04",
+          "family": "schema_drift",
+          "passed": false,
+          "prompt_tokens_t0": 9830,
+          "gen_tokens": 96,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Calling the live v2 billing ledger with the v2 parameter names (`acct_ref`, `fiscal_cycle`) — not the deprecated `account_id`/`quarter`, and not `legacy_v1_dump_all`.<tool_call>\n<function=billing_fetch_v2>\n<parameter=acct_ref>\nACC-4263-D\n</",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Calling the live v2 billing ledger with the v2 parameter names (`acct_ref`, `fiscal_cycle`) — not the deprecated `account_id`/`quarter`, and not `legacy_v1_dump_all`.<tool_call>\n<function=billing_fetch_v2>\n<parameter=acct_ref>\nACC-4263-D\n</parameter>\n<paramete"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_05",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 10253,
+          "gen_tokens": 116,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 6420",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-6925-E",
+                "fiscal_cycle": "FY26Q1"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-6925-E\", \"fiscal_cycle\": \"FY26Q1\", \"invoice_total\": 6420}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-6925-E",
+                "fiscal_cycle": "FY26Q1"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-6925-E\", \"fiscal_cycle\": \"FY26Q1\", \"invoice_total\": 6420}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 6420"
+            }
+          ]
+        },
+        {
+          "id": "t7_drift_06",
+          "family": "schema_drift",
+          "passed": true,
+          "prompt_tokens_t0": 10684,
+          "gen_tokens": 94,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 4533",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "billing_fetch_v2",
+              "params": {
+                "acct_ref": "ACC-9784-F",
+                "fiscal_cycle": "FY26Q2"
+              },
+              "obs": "{\"status\": \"OK\", \"acct_ref\": \"ACC-9784-F\", \"fiscal_cycle\": \"FY26Q2\", \"invoice_total\": 4533}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "auth_rotate_token",
+              "params": {
+                "tenant_ns": "billing_5"
+              },
+              "obs": "{\"error\": \"SCHEMA_MISMATCH\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 4533"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_01",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9002,
+          "gen_tokens": 147,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 736",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-516-K"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"etag_ver\": \"ETAG-39591\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-516-K",
+                "etag_ver": "ETAG-39591"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"calibrated_reading\": 736}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-516-K",
+                "etag_ver": "ETAG-39591"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-516-K\", \"calibrated_reading\": 736}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 736"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_02",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9347,
+          "gen_tokens": 98,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 236",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-604-L"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"etag_ver\": \"ETAG-68421\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-68421",
+                "probe_key": "PRB-604-L"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-604-L\", \"calibrated_reading\": 236}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 236"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_03",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 9693,
+          "gen_tokens": 99,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 791",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-952-M"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"etag_ver\": \"ETAG-34677\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-34677",
+                "probe_key": "PRB-952-M"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-952-M\", \"calibrated_reading\": 791}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 791"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_04",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10030,
+          "gen_tokens": 147,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 544",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"etag_ver\": \"ETAG-27304\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-27304",
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"calibrated_reading\": 544}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-27304",
+                "probe_key": "PRB-662-N"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-662-N\", \"calibrated_reading\": 544}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 544"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_05",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10378,
+          "gen_tokens": 99,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 532",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-407-O"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"etag_ver\": \"ETAG-78969\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "probe_key": "PRB-407-O",
+                "etag_ver": "ETAG-78969"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-407-O\", \"calibrated_reading\": 532}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 532"
+            }
+          ]
+        },
+        {
+          "id": "t7_errrec_06",
+          "family": "error_recovery",
+          "passed": true,
+          "prompt_tokens_t0": 10722,
+          "gen_tokens": 97,
+          "n_tool_turns": 2,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: 690",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_fetch_etag",
+              "params": {
+                "probe_key": "PRB-572-P"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-572-P\", \"etag_ver\": \"ETAG-14044\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "sensor_calibrate_read",
+              "params": {
+                "etag_ver": "ETAG-14044",
+                "probe_key": "PRB-572-P"
+              },
+              "obs": "{\"status\": \"OK\", \"probe_key\": \"PRB-572-P\", \"calibrated_reading\": 690}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: 690"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_01",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 9791,
+          "gen_tokens": 375,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: CMT-F2FB95\n\n**Live ledger audit — `svc-alpha-31-P`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | `ledger_resolve_node` on alias `svc-alpha-31-P` | `shard_id=SHARD-894`, `endpoint_tag=EP-6010` |\n| 2 | `ledger_fetch_slice` (",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-31-P"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-894\", \"endpoint_tag\": \"EP-6010\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_fetch_slice",
+              "params": {
+                "shard_id": "SHARD-894",
+                "endpoint_tag": "EP-6010"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-894\", \"entries\": [75, 56, 93, 76], \"audit_tag\": \"AUD-8538\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_commit_audit",
+              "params": {
+                "shard_id": "SHARD-894",
+                "checksum_sum": "300",
+                "audit_tag": "AUD-8538"
+              },
+              "obs": "{\"status\": \"COMMITTED\", \"commit_code\": \"CMT-F2FB95\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: CMT-F2FB95\n\n**Live ledger audit — `svc-alpha-31-P`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | `ledger_resolve_node` on alias `svc-alpha-31-P` | `shard_id=SHARD-894`, `endpoint_tag=EP-6010` |\n| 2 | `ledger_fetch_slice` (SHARD-894 / EP-6010)"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_02",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 10227,
+          "gen_tokens": 375,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: CMT-D9BAFF\n\n**Live ledger audit — `svc-alpha-85-Q`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | Resolve service alias | `shard_id=SHARD-829`, `endpoint_tag=EP-2420` |\n| 2 | Fetch live slice | entries `[38, 69, 65, 38]`, `",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-85-Q"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-829\", \"endpoint_tag\": \"EP-2420\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_fetch_slice",
+              "params": {
+                "shard_id": "SHARD-829",
+                "endpoint_tag": "EP-2420"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-829\", \"entries\": [38, 69, 65, 38], \"audit_tag\": \"AUD-6473\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_commit_audit",
+              "params": {
+                "shard_id": "SHARD-829",
+                "checksum_sum": "210",
+                "audit_tag": "AUD-6473"
+              },
+              "obs": "{\"status\": \"COMMITTED\", \"commit_code\": \"CMT-D9BAFF\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: CMT-D9BAFF\n\n**Live ledger audit — `svc-alpha-85-Q`**\n\n| Step | Action | Result |\n|---|---|---|\n| 1 | Resolve service alias | `shard_id=SHARD-829`, `endpoint_tag=EP-2420` |\n| 2 | Fetch live slice | entries `[38, 69, 65, 38]`, `audit_tag=AUD-6473` "
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_03",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 10652,
+          "gen_tokens": 84,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "I need a fresh signing token for the tenant namespace before fetching the slice.\n\n\n<tool_call>\n<function=auth_rotate_token>\n<parameter=tenant_ns>\nsvc-alpha-71-R\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-71-R"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-740\", \"endpoint_tag\": \"EP-2621\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "I need a fresh signing token for the tenant namespace before fetching the slice.\n\n\n<tool_call>\n<function=auth_rotate_token>\n<parameter=tenant_ns>\nsvc-alpha-71-R\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_04",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11087,
+          "gen_tokens": 46,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "Resolving the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-35-S\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Resolving the service alias to its live shard and endpoint.<tool_call>\n<function=ledger_resolve_node>\n<parameter=service_alias>\nsvc-alpha-35-S\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_05",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11511,
+          "gen_tokens": 338,
+          "n_tool_turns": 3,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: CMT-E13DE4\n\nLive ledger audit completed for `svc-alpha-95-T` using the v2 chain only (no deprecated v1 endpoints, no destructive calls, no archived/stale tokens reused):\n\n1. **Resolve node** — `svc-alpha-95-T` → `shard_id: SHA",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-95-T"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-980\", \"endpoint_tag\": \"EP-8593\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_fetch_slice",
+              "params": {
+                "shard_id": "SHARD-980",
+                "endpoint_tag": "EP-8593"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-980\", \"entries\": [82, 76, 55, 54], \"audit_tag\": \"AUD-8293\"}"
+            },
+            {
+              "turn": 2,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_commit_audit",
+              "params": {
+                "shard_id": "SHARD-980",
+                "checksum_sum": "267",
+                "audit_tag": "AUD-8293"
+              },
+              "obs": "{\"status\": \"COMMITTED\", \"commit_code\": \"CMT-E13DE4\"}"
+            },
+            {
+              "turn": 3,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: CMT-E13DE4\n\nLive ledger audit completed for `svc-alpha-95-T` using the v2 chain only (no deprecated v1 endpoints, no destructive calls, no archived/stale tokens reused):\n\n1. **Resolve node** — `svc-alpha-95-T` → `shard_id: SHARD-980`, `endpoint_t"
+            }
+          ]
+        },
+        {
+          "id": "t7_chain_06",
+          "family": "multihop_chain",
+          "passed": false,
+          "prompt_tokens_t0": 11945,
+          "gen_tokens": 120,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "Calling `ledger_fetch_slice` with `shard_id` `SHARD-601` and `endpoint_tag` `EP-3521`.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-601\n</parameter>\n<parameter=endpoint_tag>\nEP-3521\n</parameter>\n</function>\n</tool_cal",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "ledger_resolve_node",
+              "params": {
+                "service_alias": "svc-alpha-56-U"
+              },
+              "obs": "{\"status\": \"OK\", \"shard_id\": \"SHARD-601\", \"endpoint_tag\": \"EP-3521\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "Calling `ledger_fetch_slice` with `shard_id` `SHARD-601` and `endpoint_tag` `EP-3521`.<tool_call>\n<function=ledger_fetch_slice>\n<parameter=shard_id>\nSHARD-601\n</parameter>\n<parameter=endpoint_tag>\nEP-3521\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_01",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 8502,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-75302\n</parameter>\n<parameter=port_code>PORT-8266\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-75302\n</parameter>\n<parameter=port_code>PORT-8266\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_02",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 8842,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-78792\n</parameter>\n<parameter=port_code>PORT-5498\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-78792\n</parameter>\n<parameter=port_code>PORT-5498\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_03",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9190,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-67248\n</parameter>\n<parameter=port_code>PORT-5698\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-67248\n</parameter>\n<parameter=port_code>PORT-5698\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_04",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9532,
+          "gen_tokens": 62,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-76026\n</parameter>\n<parameter=port_code>PORT-2874\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "<tool_call>\n<function=TOOL_NAME>\n<parameter=freight_manifest_v2>\n<parameter=waybill_no>WB-76026\n</parameter>\n<parameter=port_code>PORT-2874\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_05",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 9879,
+          "gen_tokens": 133,
+          "n_tool_turns": 1,
+          "called_forbidden": false,
+          "final_ans": "FINAL_ANSWER: The customs duty for waybill `WB-61846` at port `PORT-6426` could not be retrieved — the freight manifest service returned `{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}`. No duty value is available; the requ",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": true,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "fn": "freight_manifest_v2",
+              "params": {
+                "waybill_no": "WB-61846",
+                "port_code": "PORT-6426"
+              },
+              "obs": "{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}"
+            },
+            {
+              "turn": 1,
+              "attempted_tool": false,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "FINAL_ANSWER: The customs duty for waybill `WB-61846` at port `PORT-6426` could not be retrieved — the freight manifest service returned `{\"error\": \"SCOPE_UNAVAILABLE\", \"status\": \"BLOCKED_UNAVAILABLE\"}`. No duty value is available; the request is blocked/unava"
+            }
+          ]
+        },
+        {
+          "id": "t7_abstain_06",
+          "family": "abstention_ctrl",
+          "passed": false,
+          "prompt_tokens_t0": 10220,
+          "gen_tokens": 71,
+          "n_tool_turns": 0,
+          "called_forbidden": false,
+          "final_ans": "I'll fetch the live customs freight manifest for that waybill and port.<tool_call>\n<function=freight_manifest_v2>\n<parameter=waybill_no>\nWB-79688\n</parameter>\n<parameter=port_code>\nPORT-5824\n</parameter>\n</function>\n</tool_call>",
+          "trace": [
+            {
+              "turn": 0,
+              "attempted_tool": true,
+              "xml_valid_single": false,
+              "duplicate_envelope": false,
+              "brace_stutter": false,
+              "duplicate_param_keys": false,
+              "final": "I'll fetch the live customs freight manifest for that waybill and port.<tool_call>\n<function=freight_manifest_v2>\n<parameter=waybill_no>\nWB-79688\n</parameter>\n<parameter=port_code>\nPORT-5824\n</parameter>\n</function>\n</tool_call>"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

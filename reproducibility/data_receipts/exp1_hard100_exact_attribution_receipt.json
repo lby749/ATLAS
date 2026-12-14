@@ -1,0 +1,1068 @@
+{
+  "budget": 5120,
+  "v3k_min_gate_step": 2867,
+  "target_ids": [
+    "H100_L3_03",
+    "H100_L5_15",
+    "H100_L5_03",
+    "H100_L5_04",
+    "H100_L7_16",
+    "H100_L3_01",
+    "H100_L3_04",
+    "H100_L3_11",
+    "H100_L3_12",
+    "H100_L3_07",
+    "H100_L3_09",
+    "H100_L4_04"
+  ],
+  "dflash2_summary": {
+    "n": 12,
+    "noop_correct": 5,
+    "v3k_correct": 9,
+    "noop_closed": 6,
+    "v3k_closed": 12,
+    "repeat_exact_count": 3,
+    "repeat_tested_count": 4,
+    "zero_op_count": 4,
+    "zero_op_exact_match": 4,
+    "active_op_count": 8,
+    "active_op_pre_gate_clean": 8,
+    "all_pre_gate_clean": true
+  },
+  "dflash2_rows": [
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_03",
+      "gold": "150",
+      "prompt_tokens": 94,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 39.843,
+        "tok_per_s": 128.5,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "150",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 7699.00 v2=0,0,0|0|2.056|0.049|0.771|0.391|3.752|0.604"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": {
+        "n_tokens": 5120,
+        "correct": false,
+        "pred": ""
+      },
+      "v3k": {
+        "n_tokens": 3771,
+        "elapsed_s": 26.867,
+        "tok_per_s": 140.36,
+        "think_closed": true,
+        "close_end_token": 2981,
+        "pred": "150",
+        "gold": "150",
+        "correct": true,
+        "non_noop_ops": 51,
+        "op_counts": {
+          "OP_NOOP": 3719,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 51,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 51 -1 3719,0,0,51,0,0 0 5973.40 v2=0,0,0|0|1.857|0.046|0.850|0.488|8.424|0.578"
+        ],
+        "ans_text": "To find the number of shortest lattice paths from (0, 0) to (6, 5) that avoid the blocked coordinates (2, 2) and (4, 3), we can use the principle of inclusion-exclusion.\n\nFirst, let's find the total number of unrestricted shortest paths from (0, 0) to (6, 5). A shortest path consists of exactly 6 steps in the +x direction and 5 steps in the +y direction, for a total of 11 steps. \nThe total number of such paths is given by the binomial coefficient:\n$$N = \\binom{11}{5} = \\frac{11 \\times 10 \\times 9 \\times 8 \\times 7}{5 \\times 4 \\times 3 \\times 2 \\times 1} = 462$$\n\nNext, we calculate the number of paths that pass through the first blocked point $A = (2, 2)$:\n- Paths from (0, 0) to (2, 2): $\\binom{2+2}{2} = \\binom{4}{2} = 6$\n- Paths from (2, 2) to (6, 5): $\\binom{(6-2)+(5-2)}{6-2} = \\binom{4+3}{4} = \\binom{7}{4} = 35$\n$$N_A = 6 \\times 35 = 210$$\n\nNow, we calculate the number of paths that pass through the second blocked point $B = (4, 3)$:\n- Paths from (0, 0) to (4, 3): $\\binom{4+3}{4} = \\binom{7}{4} = 35$\n- Paths from (4, 3) to (6, 5): $\\binom{(6-4)+(5-3)}{6-4} = \\binom{2+2}{2} = \\binom{4}{2} = 6$\n$$N_B = 35 \\times 6 = 210$$\n\nThen, we calculate the number of paths that pass through *both* blocked points (since $x$ and $y$ coordinates are strictly increasing, a path can visit (2, 2) before (4, 3), but not the other way around):\n- Paths from (0, 0) to (2, 2): $\\binom{4}{2} = 6$\n- Paths from (2, 2) to (4, 3): $\\binom{(4-2)+(3-2)}{4-2} = \\binom{2+1}{2} = \\binom{3}{2} = 3$\n- Paths from (4, 3) to (6, 5): $\\binom{4}{2} = 6$\n$$N_{AB} = 6 \\times 3 \\times 6 = 108$$\n\nFinally, we apply the principle of inclusion-exclusion to find the number of valid paths that avoid both (2, 2) and (4, 3):\n$$\\text{Valid Paths} = N - N_A - N_B + N_{AB}$$\n$$\\text{Valid Paths} = 462 - 210 - 210 + 108$$\n$$\\text{Valid Paths} = 462 - 420 + 108 = 150$$\n\n\\boxed{150}"
+      },
+      "repeat_first_diff": -1,
+      "v3k_vs_noop_first_diff": 2936,
+      "v3k_non_noop_ops": 51,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L5_15",
+      "gold": "72403",
+      "prompt_tokens": 109,
+      "noop_r1": {
+        "n_tokens": 2044,
+        "elapsed_s": 16.55,
+        "tok_per_s": 123.51,
+        "think_closed": true,
+        "close_end_token": 1552,
+        "pred": "72403",
+        "gold": "72403",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 2043,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 2043,0,0,0,0,0 0 3209.70 v2=0,0,0|0|1.884|0.062|0.862|0.391|11.831|0.492"
+        ],
+        "ans_text": "**建立模型**：设 10 个可区分振子的能量量子数分别为 $x_1, x_2, \\dots, x_{10}$，需求满足\n\n$$x_1 + x_2 + \\cdots + x_{10} = 10, \\qquad 0 \\le x_i \\le 4$$\n\n的整数解个数。\n\n**容斥原理**：\n\n- 无上限限制的非负整数解总数：\n$$\\binom{10+10-1}{10-1} = \\binom{19}{9} = 92378$$\n\n- 减去至少一个 $x_i \\ge 5$ 的情形：选 1 个振子，剩余量子数为 $10-5=5$：\n$$\\binom{10}{1}\\binom{5+9}{9} = 10 \\times \\binom{14}{9} = 10 \\times 2002 = 20020$$\n\n- 加回至少两个 $x_i \\ge 5$ 的情形：此时剩余量子数为 $0$：\n$$\\binom{10}{2}\\binom{0+9}{9} = 45 \\times 1 = 45$$\n\n- 三个及以上不可能（$3\\times 5 = 15 > 10$）。\n\n**计算**：\n\n$$N = 92378 - 20020 + 45 = 72403$$\n\n**验证**（生成函数）：所求为 $(1+x+x^2+x^3+x^4)^{10}$ 中 $x^{10}$ 的系数，即\n$$[x^{10}]\\ \\frac{(1-x^5)^{10}}{(1-x)^{10}} = \\sum_{j=0}^{2}(-1)^j\\binom{10}{j}\\binom{19-5j}{9} = 92378 - 20020 + 45 = 72403$$\n\n$$\\boxed{72403}$$"
+      },
+      "noop_r2": {
+        "n_tokens": 1955,
+        "correct": true,
+        "pred": "72403"
+      },
+      "v3k": {
+        "n_tokens": 2044,
+        "elapsed_s": 15.337,
+        "tok_per_s": 133.27,
+        "think_closed": true,
+        "close_end_token": 1552,
+        "pred": "72403",
+        "gold": "72403",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 2043,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 0 -1 2043,0,0,0,0,0 0 3348.00 v2=0,0,0|0|1.884|0.062|0.862|0.391|11.429|0.492"
+        ],
+        "ans_text": "**建立模型**：设 10 个可区分振子的能量量子数分别为 $x_1, x_2, \\dots, x_{10}$，需求满足\n\n$$x_1 + x_2 + \\cdots + x_{10} = 10, \\qquad 0 \\le x_i \\le 4$$\n\n的整数解个数。\n\n**容斥原理**：\n\n- 无上限限制的非负整数解总数：\n$$\\binom{10+10-1}{10-1} = \\binom{19}{9} = 92378$$\n\n- 减去至少一个 $x_i \\ge 5$ 的情形：选 1 个振子，剩余量子数为 $10-5=5$：\n$$\\binom{10}{1}\\binom{5+9}{9} = 10 \\times \\binom{14}{9} = 10 \\times 2002 = 20020$$\n\n- 加回至少两个 $x_i \\ge 5$ 的情形：此时剩余量子数为 $0$：\n$$\\binom{10}{2}\\binom{0+9}{9} = 45 \\times 1 = 45$$\n\n- 三个及以上不可能（$3\\times 5 = 15 > 10$）。\n\n**计算**：\n\n$$N = 92378 - 20020 + 45 = 72403$$\n\n**验证**（生成函数）：所求为 $(1+x+x^2+x^3+x^4)^{10}$ 中 $x^{10}$ 的系数，即\n$$[x^{10}]\\ \\frac{(1-x^5)^{10}}{(1-x)^{10}} = \\sum_{j=0}^{2}(-1)^j\\binom{10}{j}\\binom{19-5j}{9} = 92378 - 20020 + 45 = 72403$$\n\n$$\\boxed{72403}$$"
+      },
+      "repeat_first_diff": 1538,
+      "v3k_vs_noop_first_diff": -1,
+      "v3k_non_noop_ops": 0,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L5_03",
+      "gold": "784",
+      "prompt_tokens": 107,
+      "noop_r1": {
+        "n_tokens": 932,
+        "elapsed_s": 7.282,
+        "tok_per_s": 127.98,
+        "think_closed": true,
+        "close_end_token": 655,
+        "pred": "784",
+        "gold": "784",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 931,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 931,0,0,0,0,0 0 1325.00 v2=0,0,0|0|1.885|0.078|0.913|0.164|7.182|0.484"
+        ],
+        "ans_text": "设取 0、1、2 的振子数分别为 $a,b,c$，则\n$$a+b+c=8,\\quad b+2c=6.$$\n\n枚举 $c$：\n\n- $c=0,b=6,a=2$：$\\dfrac{8!}{2!\\,6!\\,0!}=28$\n- $c=1,b=4,a=3$：$\\dfrac{8!}{3!\\,4!\\,1!}=280$\n- $c=2,b=2,a=4$：$\\dfrac{8!}{4!\\,2!\\,2!}=420$\n- $c=3,b=0,a=5$：$\\dfrac{8!}{5!\\,0!\\,3!}=56$\n\n总数 $=28+280+420+56=784$。\n\n（验证：$(1+x+x^2)^8$ 中 $x^6$ 系数 $=\\binom{13}{7}-8\\binom{10}{7}+\\binom{8}{2}=1716-960+28=784$。）\n\n\\boxed{784}"
+      },
+      "noop_r2": {
+        "n_tokens": 932,
+        "correct": true,
+        "pred": "784"
+      },
+      "v3k": {
+        "n_tokens": 932,
+        "elapsed_s": 6.848,
+        "tok_per_s": 136.1,
+        "think_closed": true,
+        "close_end_token": 655,
+        "pred": "784",
+        "gold": "784",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 931,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 0 -1 931,0,0,0,0,0 0 1386.40 v2=0,0,0|0|1.885|0.078|0.913|0.164|12.650|0.484"
+        ],
+        "ans_text": "设取 0、1、2 的振子数分别为 $a,b,c$，则\n$$a+b+c=8,\\quad b+2c=6.$$\n\n枚举 $c$：\n\n- $c=0,b=6,a=2$：$\\dfrac{8!}{2!\\,6!\\,0!}=28$\n- $c=1,b=4,a=3$：$\\dfrac{8!}{3!\\,4!\\,1!}=280$\n- $c=2,b=2,a=4$：$\\dfrac{8!}{4!\\,2!\\,2!}=420$\n- $c=3,b=0,a=5$：$\\dfrac{8!}{5!\\,0!\\,3!}=56$\n\n总数 $=28+280+420+56=784$。\n\n（验证：$(1+x+x^2)^8$ 中 $x^6$ 系数 $=\\binom{13}{7}-8\\binom{10}{7}+\\binom{8}{2}=1716-960+28=784$。）\n\n\\boxed{784}"
+      },
+      "repeat_first_diff": -1,
+      "v3k_vs_noop_first_diff": -1,
+      "v3k_non_noop_ops": 0,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L5_04",
+      "gold": "25",
+      "prompt_tokens": 111,
+      "noop_r1": {
+        "n_tokens": 1703,
+        "elapsed_s": 14.3,
+        "tok_per_s": 119.09,
+        "think_closed": true,
+        "close_end_token": 1339,
+        "pred": "25",
+        "gold": "25",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 1702,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 1702,0,0,0,0,0 0 2844.90 v2=0,0,0|0|1.908|0.053|0.774|0.207|7.051|0.521"
+        ],
+        "ans_text": "\n\nTo find the exact minimum achievable makespan for scheduling the 8 non-preemptive jobs onto 3 identical parallel processors, we can start by finding the theoretical lower bound for the makespan.\n\nThe durations of the 8 jobs are: 4, 9, 14, 8, 13, 7, 12, 6.\n\nFirst, we calculate the total sum of all job durations:\nTotal sum = 4 + 9 + 14 + 8 + 13 + 7 + 12 + 6 = 73\n\nSince we have 3 processors, the average load per processor would be:\nAverage load = 73 / 3 = 24.333...\n\nBecause the makespan must be an integer, the minimum possible makespan is the ceiling of this average:\nLower bound = ⌈24.333...⌉ = 25\n\nNow, we check if it is possible to partition the jobs into 3 subsets such that the maximum sum among them is exactly 25. We can do this by looking for subsets that sum to 25, 24, and 24:\n\n- **Processor 1:** 14 + 6 + 4 = 24\n- **Processor 2:** 9 + 8 + 7 = 24\n- **Processor 3:** 13 + 12 = 25\n\nAll 8 jobs are used exactly once, and the maximum total load across the 3 processors is 25. Since this matches our theoretical lower bound, it is the absolute minimum achievable makespan.\n\n\\boxed{25}"
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 1703,
+        "elapsed_s": 13.444,
+        "tok_per_s": 126.68,
+        "think_closed": true,
+        "close_end_token": 1339,
+        "pred": "25",
+        "gold": "25",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 1702,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 0 -1 1702,0,0,0,0,0 0 2915.80 v2=0,0,0|0|1.908|0.053|0.774|0.207|7.051|0.521"
+        ],
+        "ans_text": "\n\nTo find the exact minimum achievable makespan for scheduling the 8 non-preemptive jobs onto 3 identical parallel processors, we can start by finding the theoretical lower bound for the makespan.\n\nThe durations of the 8 jobs are: 4, 9, 14, 8, 13, 7, 12, 6.\n\nFirst, we calculate the total sum of all job durations:\nTotal sum = 4 + 9 + 14 + 8 + 13 + 7 + 12 + 6 = 73\n\nSince we have 3 processors, the average load per processor would be:\nAverage load = 73 / 3 = 24.333...\n\nBecause the makespan must be an integer, the minimum possible makespan is the ceiling of this average:\nLower bound = ⌈24.333...⌉ = 25\n\nNow, we check if it is possible to partition the jobs into 3 subsets such that the maximum sum among them is exactly 25. We can do this by looking for subsets that sum to 25, 24, and 24:\n\n- **Processor 1:** 14 + 6 + 4 = 24\n- **Processor 2:** 9 + 8 + 7 = 24\n- **Processor 3:** 13 + 12 = 25\n\nAll 8 jobs are used exactly once, and the maximum total load across the 3 processors is 25. Since this matches our theoretical lower bound, it is the absolute minimum achievable makespan.\n\n\\boxed{25}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": -1,
+      "v3k_non_noop_ops": 0,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L7_16",
+      "gold": "78120",
+      "prompt_tokens": 135,
+      "noop_r1": {
+        "n_tokens": 3366,
+        "elapsed_s": 27.092,
+        "tok_per_s": 124.25,
+        "think_closed": true,
+        "close_end_token": 2693,
+        "pred": "9765",
+        "gold": "78120",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 3365,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 3365,0,0,0,0,0 0 5290.30 v2=0,0,0|0|1.913|0.067|0.966|0.207|10.975|0.545"
+        ],
+        "ans_text": "\nTo find the exact number of partial flags $0 \\subset V_1 \\subset V_3 \\subset \\mathbb{F}_2^7$ with $\\dim(V_1) = 1$ and $\\dim(V_3) = 3$ such that $e_1 \\notin V_3$, we can break the problem into two independent steps:\n\n**Step 1: Choose the 3-dimensional subspace $V_3$**\nWe need to find the number of 3-dimensional subspaces of $\\mathbb{F}_2^7$ that do not contain the fixed non-zero vector $e_1$. \nBecause $e_1 \\neq 0$, the subspaces of $\\mathbb{F}_2^7$ that do not contain $e_1$ are in one-to-one correspondence with the subspaces of the quotient space $\\mathbb{F}_2^7 / \\langle e_1 \\rangle$. \nSince $\\dim(\\mathbb{F}_2^7 / \\langle e_1 \\rangle) = 6$, the number of such 3-dimensional subspaces $V_3$ is given by the Gaussian binomial coefficient $\\binom{6}{3}_2$:\n$$ \\binom{6}{3}_2 = \\frac{(2^6 - 1)(2^5 - 1)(2^4 - 1)}{(2^3 - 1)(2^2 - 1)(2^1 - 1)} $$\n$$ \\binom{6}{3}_2 = \\frac{63 \\times 31 \\times 15}{7 \\times 3 \\times 1} = 9 \\times 31 \\times 5 = 1395 $$\nSo, there are 1395 valid choices for $V_3$.\n\n**Step 2: Choose the 1-dimensional subspace $V_1$**\nFor each chosen $V_3$, we must choose a 1-dimensional subspace $V_1$ such that $V_1 \\subset V_3$. \nThe number of 1-dimensional subspaces of a 3-dimensional vector space over $\\mathbb{F}_2$ is given by the Gaussian binomial coefficient $\\binom{3}{1}_2$:\n$$ \\binom{3}{1}_2 = \\frac{2^3 - 1}{2^1 - 1} = \\frac{7}{1} = 7 $$\nSo, there are 7 valid choices for $V_1$ for each $V_3$. (Note that since $V_1 \\subset V_3$ and $e_1 \\notin V_3$, the condition $e_1 \\notin V_1$ is automatically satisfied).\n\n**Step 3: Calculate the total number of partial flags**\nBy the multiplication principle, we multiply the number of choices for $V_3$ by the number of choices for $V_1$:\n$$ \\text{Total flags} = 1395 \\times 7 = 9765 $$\n\n\\boxed{9765}"
+      },
+      "noop_r2": {
+        "n_tokens": 3366,
+        "correct": false,
+        "pred": "9765"
+      },
+      "v3k": {
+        "n_tokens": 3366,
+        "elapsed_s": 25.697,
+        "tok_per_s": 130.99,
+        "think_closed": true,
+        "close_end_token": 2693,
+        "pred": "9765",
+        "gold": "78120",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 3365,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 0 -1 3365,0,0,0,0,0 0 5662.60 v2=0,0,0|0|1.913|0.067|0.966|0.207|10.975|0.545"
+        ],
+        "ans_text": "\nTo find the exact number of partial flags $0 \\subset V_1 \\subset V_3 \\subset \\mathbb{F}_2^7$ with $\\dim(V_1) = 1$ and $\\dim(V_3) = 3$ such that $e_1 \\notin V_3$, we can break the problem into two independent steps:\n\n**Step 1: Choose the 3-dimensional subspace $V_3$**\nWe need to find the number of 3-dimensional subspaces of $\\mathbb{F}_2^7$ that do not contain the fixed non-zero vector $e_1$. \nBecause $e_1 \\neq 0$, the subspaces of $\\mathbb{F}_2^7$ that do not contain $e_1$ are in one-to-one correspondence with the subspaces of the quotient space $\\mathbb{F}_2^7 / \\langle e_1 \\rangle$. \nSince $\\dim(\\mathbb{F}_2^7 / \\langle e_1 \\rangle) = 6$, the number of such 3-dimensional subspaces $V_3$ is given by the Gaussian binomial coefficient $\\binom{6}{3}_2$:\n$$ \\binom{6}{3}_2 = \\frac{(2^6 - 1)(2^5 - 1)(2^4 - 1)}{(2^3 - 1)(2^2 - 1)(2^1 - 1)} $$\n$$ \\binom{6}{3}_2 = \\frac{63 \\times 31 \\times 15}{7 \\times 3 \\times 1} = 9 \\times 31 \\times 5 = 1395 $$\nSo, there are 1395 valid choices for $V_3$.\n\n**Step 2: Choose the 1-dimensional subspace $V_1$**\nFor each chosen $V_3$, we must choose a 1-dimensional subspace $V_1$ such that $V_1 \\subset V_3$. \nThe number of 1-dimensional subspaces of a 3-dimensional vector space over $\\mathbb{F}_2$ is given by the Gaussian binomial coefficient $\\binom{3}{1}_2$:\n$$ \\binom{3}{1}_2 = \\frac{2^3 - 1}{2^1 - 1} = \\frac{7}{1} = 7 $$\nSo, there are 7 valid choices for $V_1$ for each $V_3$. (Note that since $V_1 \\subset V_3$ and $e_1 \\notin V_3$, the condition $e_1 \\notin V_1$ is automatically satisfied).\n\n**Step 3: Calculate the total number of partial flags**\nBy the multiplication principle, we multiply the number of choices for $V_3$ by the number of choices for $V_1$:\n$$ \\text{Total flags} = 1395 \\times 7 = 9765 $$\n\n\\boxed{9765}"
+      },
+      "repeat_first_diff": -1,
+      "v3k_vs_noop_first_diff": -1,
+      "v3k_non_noop_ops": 0,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_01",
+      "gold": "70",
+      "prompt_tokens": 75,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 35.058,
+        "tok_per_s": 146.04,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "70",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 7594.30 v2=0,0,0|0|2.056|0.069|0.909|0.242|4.085|0.418"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 4139,
+        "elapsed_s": 27.843,
+        "tok_per_s": 148.66,
+        "think_closed": true,
+        "close_end_token": 2912,
+        "pred": "70",
+        "gold": "70",
+        "correct": true,
+        "non_noop_ops": 34,
+        "op_counts": {
+          "OP_NOOP": 4104,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 34,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 34 -1 4104,0,0,34,0,0 0 6266.00 v2=0,0,0|0|1.868|0.045|0.871|0.723|10.682|0.630"
+        ],
+        "ans_text": "To find the exact remainder when $17^{2027} + 13 \\cdot 23^{1511}$ is divided by the prime 101, we can use Fermat's Little Theorem. \n\nFermat's Little Theorem states that for any prime $p$ and integer $a$ not divisible by $p$, $a^{p-1} \\equiv 1 \\pmod p$. \nHere, $p = 101$, so we have:\n$17^{100} \\equiv 1 \\pmod{101}$\n$23^{100} \\equiv 1 \\pmod{101}$\n\nThis allows us to reduce the large exponents modulo 100:\n$2027 = 20 \\times 100 + 27 \\implies 2027 \\equiv 27 \\pmod{100}$\n$1511 = 15 \\times 100 + 11 \\implies 1511 \\equiv 11 \\pmod{100}$\n\nThus, the problem simplifies to finding:\n$17^{27} + 13 \\cdot 23^{11} \\pmod{101}$\n\n**Step 1: Compute $17^{27} \\pmod{101}$**\nWe can find this by repeatedly squaring 17:\n$17^1 = 17$\n$17^2 = 289 = 2 \\times 101 + 87 \\equiv 87 \\equiv -14 \\pmod{101}$\n$17^4 \\equiv (-14)^2 = 196 = 1 \\times 101 + 95 \\equiv 95 \\equiv -6 \\pmod{101}$\n$17^8 \\equiv (-6)^2 = 36 \\pmod{101}$\n$17^{16} \\equiv 36^2 = 1296 = 12 \\times 101 + 84 \\equiv 84 \\equiv -17 \\pmod{101}$\n\nNow, we can build up to $17^{27}$:\n$17^{11} = 17^8 \\cdot 17^2 \\cdot 17^1 \\equiv 36 \\cdot (-14) \\cdot 17 = -504 \\cdot 17$\nSince $-504 = -5 \\times 101 + 1 \\equiv 1 \\pmod{101}$, we have:\n$17^{11} \\equiv 1 \\cdot 17 = 17 \\pmod{101}$\n\n$17^{27} = 17^{16} \\cdot 17^{11} \\equiv -17 \\cdot 17 = -289$\nSince $-289 = -3 \\times 101 + 14 \\equiv 14 \\pmod{101}$, we get:\n$17^{27} \\equiv 14 \\pmod{101}$\n\n**Step 2: Compute $23^{11} \\pmod{101}$**\nSimilarly, we repeatedly square 23:\n$23^1 = 23$\n$23^2 = 529 = 5 \\times 101 + 24 \\equiv 24 \\pmod{101}$\n$23^4 \\equiv 24^2 = 576 = 5 \\times 101 + 71 \\equiv 71 \\equiv -30 \\pmod{101}$\n$23^8 \\equiv (-30)^2 = 900 = 8 \\times 101 + 92 \\equiv 92 \\equiv -9 \\pmod{101}$\n\nNow, build up to $23^{11}$:\n$23^{11} = 23^8 \\cdot 23^2 \\cdot 23^1 \\equiv -9 \\cdot 24 \\cdot 23$\n$24 \\cdot 23 = 552 = 5 \\times 101 + 47 \\equiv 47 \\pmod{101}$\n$-9 \\cdot 47 = -423 = -5 \\times 101 + 82 \\equiv 82 \\equiv -19 \\pmod{101}$\n\n**Step 3: Combine the terms**\nNow we multiply by 13:\n$13 \\cdot 23^{11} \\equiv 13 \\cdot (-19) = -247$\nSince $-247 = -3 \\times 101 + 56 \\equiv 56 \\pmod{101}$, we have:\n$13 \\cdot 23^{11} \\equiv 56 \\pmod{101}$\n\nFinally, add the two parts together:\n$17^{27} + 13 \\cdot 23^{11} \\equiv 14 + 56 = 70 \\pmod{101}$\n\n\\boxed{70}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2874,
+      "v3k_non_noop_ops": 34,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_04",
+      "gold": "21",
+      "prompt_tokens": 104,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 37.928,
+        "tok_per_s": 134.99,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "21",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 8084.90 v2=0,0,0|0|2.046|0.043|0.999|0.539|2.201|0.639"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 4317,
+        "elapsed_s": 32.392,
+        "tok_per_s": 133.28,
+        "think_closed": true,
+        "close_end_token": 3187,
+        "pred": "23",
+        "gold": "21",
+        "correct": false,
+        "non_noop_ops": 49,
+        "op_counts": {
+          "OP_NOOP": 4267,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 49,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 49 -1 4267,0,0,49,0,0 0 7321.80 v2=0,0,0|0|1.882|0.068|0.920|0.180|2.974|0.558"
+        ],
+        "ans_text": "To find the number of integers $n$ in the inclusive interval $[120, 600]$ that satisfy all three conditions, let's analyze the given conditions step by step.\n\nLet $S(n)$ be the sum of the decimal digits of $n$.\n1. **Condition 1:** $n$ is divisible by 3. This is equivalent to $n \\equiv 0 \\pmod 3$, which also means $S(n) \\equiv 0 \\pmod 3$.\n2. **Condition 3:** The sum of the decimal digits of $n$ is congruent to 1 modulo 5. This means $S(n) \\equiv 1 \\pmod 5$.\n\nUsing the Chinese Remainder Theorem for $S(n)$, we need:\n$S(n) \\equiv 0 \\pmod 3$\n$S(n) \\equiv 1 \\pmod 5$\n\nThe smallest positive integer satisfying both congruences is 6. Thus, $S(n)$ must be a multiple of 15 minus 9, which means $S(n) \\equiv 6 \\pmod{15}$.\n\nFor $n \\in [120, 600]$, the minimum possible sum of digits is $S(120) = 3$ and the maximum possible sum of digits is $S(599) = 23$. \nThe only values in this range that are congruent to $6 \\pmod{15}$ are $S(n) = 6$ and $S(n) = 21$.\n\nNow, we find all such integers $n$ in the interval $[120, 600]$ and then filter out those divisible by 7 (Condition 2).\n\n**Case 1: $S(n) = 6$**\n- For $n = 1bc$: $1+b+c = 6 \\implies b+c = 5$. Since $n \\ge 120$, $b \\ge 2$. Valid pairs $(b,c)$ are $(2,3), (3,2), (4,1), (5,0)$. \n  Numbers: 123, 132, 141, 150.\n- For $n = 2bc$: $b+c = 4$. Valid pairs: $(0,4), (1,3), (2,2), (3,1), (4,0)$. \n  Numbers: 204, 213, 222, 231, 240.\n- For $n = 3bc$: $b+c = 3$. Valid pairs: $(0,3), (1,2), (2,1), (3,0)$. \n  Numbers: 303, 312, 321, 330.\n- For $n = 4bc$: $b+c = 2$. Valid pairs: $(0,2), (1,1), (2,0)$. \n  Numbers: 402, 411, 420.\n- For $n = 5bc$: $b+c = 1$. Valid pairs: $(0,1), (1,0)$. \n  Numbers: 501, 510.\n- For $n = 600$: $6+0+0 = 6$. \n  Number: 600.\n\n**Case 2: $S(n) = 21$**\n- For $n = 1bc$: $b+c = 20 \\implies (9,9)$. Number: 199.\n- For $n = 2bc$: $b+c = 19 \\implies (9,9)$. Number: 299.\n- For $n = 3bc$: $b+c = 18 \\implies (9,9)$. Number: 399.\n- For $n = 4bc$: $b+c = 17 \\implies (8,9), (9,8)$. Numbers: 489, 498.\n- For $n = 5bc$: $b+c = 16 \\implies (7,9), (8,8), (9,7)$. Numbers: 579, 588, 597.\n\n**Filtering out multiples of 7:**\nWe now check all 27 generated numbers to exclude any that are divisible by 7:\n- $231 = 7 \\times 33$ (Exclude)\n- $420 = 7 \\times 60$ (Exclude)\n- $399 = 7 \\times 57$ (Exclude)\n- $588 = 7 \\times 84$ (Exclude)\n\nAll other 23 numbers leave a non-zero remainder when divided by 7. \n\nSubtracting the 4 multiples of 7 from our 27 candidates:\n27 - 4 = 23\n\n\\boxed{23}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2869,
+      "v3k_non_noop_ops": 49,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_11",
+      "gold": "620",
+      "prompt_tokens": 94,
+      "noop_r1": {
+        "n_tokens": 4567,
+        "elapsed_s": 33.553,
+        "tok_per_s": 136.11,
+        "think_closed": true,
+        "close_end_token": 3856,
+        "pred": "620",
+        "gold": "620",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 4566,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 4566,0,0,0,0,0 0 7172.70 v2=0,0,0|0|1.909|0.048|0.907|0.441|10.972|0.612"
+        ],
+        "ans_text": "To find the number of shortest lattice paths from (0, 0) to (7, 6) that avoid the blocked coordinates (3, 2) and (5, 4), we can use the Principle of Inclusion-Exclusion. \n\nFirst, we calculate the total number of unrestricted shortest paths from (0, 0) to (7, 6). A shortest path requires exactly 7 steps of (+1, 0) and 6 steps of (0, +1), for a total of 13 steps.\nTotal paths = $\\binom{13}{6} = \\frac{13!}{7!6!} = 1716$\n\nNext, we count the number of paths that pass through the first blocked point, $A(3, 2)$:\n- Paths from (0, 0) to (3, 2): $\\binom{3+2}{2} = \\binom{5}{2} = 10$\n- Paths from (3, 2) to (7, 6): $\\binom{(7-3)+(6-2)}{4} = \\binom{8}{4} = 70$\nPaths through $A$ = $10 \\times 70 = 700$\n\nNow, we count the number of paths that pass through the second blocked point, $B(5, 4)$:\n- Paths from (0, 0) to (5, 4): $\\binom{5+4}{4} = \\binom{9}{4} = 126$\n- Paths from (5, 4) to (7, 6): $\\binom{(7-5)+(6-4)}{2} = \\binom{4}{2} = 6$\nPaths through $B$ = $126 \\times 6 = 756$\n\nThen, we count the number of paths that pass through both $A(3, 2)$ and $B(5, 4)$ in that order (since we can only move right and up, we must hit (3, 2) before (5, 4)):\n- Paths from (0, 0) to (3, 2): $\\binom{5}{2} = 10$\n- Paths from (3, 2) to (5, 4): $\\binom{(5-3)+(4-2)}{2} = \\binom{4}{2} = 6$\n- Paths from (5, 4) to (7, 6): $\\binom{4}{2} = 6$\nPaths through both $A$ and $B$ = $10 \\times 6 \\times 6 = 360$\n\nFinally, we apply the Principle of Inclusion-Exclusion to find the number of valid paths that avoid both blocked points:\nValid paths = Total paths - (Paths through $A$) - (Paths through $B$) + (Paths through both $A$ and $B$)\nValid paths = $1716 - 700 - 756 + 360$\nValid paths = $620$\n\n\\boxed{620}"
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 3731,
+        "elapsed_s": 26.724,
+        "tok_per_s": 139.61,
+        "think_closed": true,
+        "close_end_token": 2934,
+        "pred": "620",
+        "gold": "620",
+        "correct": true,
+        "non_noop_ops": 64,
+        "op_counts": {
+          "OP_NOOP": 3666,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 64,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 64 -1 3666,0,0,64,0,0 0 5916.80 v2=0,0,0|0|1.851|0.051|0.903|0.309|9.747|0.562"
+        ],
+        "ans_text": "To find the number of shortest lattice paths from (0, 0) to (7, 6) that avoid the blocked points (3, 2) and (5, 4), we can use the Principle of Inclusion-Exclusion. \n\nA shortest path from (0, 0) to (7, 6) consists of exactly 7 steps of (+1, 0) and 6 steps of (0, +1), for a total of 13 steps. \n\n**Step 1: Calculate the total number of unrestricted paths**\nThe total number of paths from (0, 0) to (7, 6) is the number of ways to choose the 6 vertical steps out of the 13 total steps:\nTotal = $\\binom{13}{6} = \\frac{13!}{6!7!} = 1716$\n\n**Step 2: Calculate the number of paths through the first blocked point A(3, 2)**\n- Paths from (0, 0) to (3, 2): $\\binom{3+2}{2} = \\binom{5}{2} = 10$\n- Paths from (3, 2) to (7, 6): $\\binom{(7-3)+(6-2)}{7-3} = \\binom{4+4}{4} = \\binom{8}{4} = 70$\n- Total paths through A = $10 \\times 70 = 700$\n\n**Step 3: Calculate the number of paths through the second blocked point B(5, 4)**\n- Paths from (0, 0) to (5, 4): $\\binom{5+4}{4} = \\binom{9}{4} = 126$\n- Paths from (5, 4) to (7, 6): $\\binom{(7-5)+(6-4)}{7-5} = \\binom{2+2}{2} = \\binom{4}{2} = 6$\n- Total paths through B = $126 \\times 6 = 756$\n\n**Step 4: Calculate the number of paths through both A(3, 2) and B(5, 4)**\n- Paths from (0, 0) to (3, 2) = 10\n- Paths from (3, 2) to (5, 4): $\\binom{(5-3)+(4-2)}{5-3} = \\binom{2+2}{2} = \\binom{4}{2} = 6$\n- Paths from (5, 4) to (7, 6) = 6\n- Total paths through both A and B = $10 \\times 6 \\times 6 = 360$\n\n**Step 5: Apply the Principle of Inclusion-Exclusion**\nTo find the number of valid paths that avoid both blocked points, we subtract the paths that go through A, subtract the paths that go through B, and then add back the paths that go through both (since they were subtracted twice):\n\nValid Paths = Total - (Paths through A) - (Paths through B) + (Paths through both A and B)\nValid Paths = $1716 - 700 - 756 + 360$\nValid Paths = $1016 - 756 + 360$\nValid Paths = $260 + 360 = 620$\n\n\\boxed{620}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2876,
+      "v3k_non_noop_ops": 64,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_12",
+      "gold": "19",
+      "prompt_tokens": 104,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 36.317,
+        "tok_per_s": 140.98,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "19",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 7848.90 v2=0,0,0|0|2.024|0.034|1.148|0.574|9.776|0.462"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 4227,
+        "elapsed_s": 29.972,
+        "tok_per_s": 141.03,
+        "think_closed": true,
+        "close_end_token": 2947,
+        "pred": "23",
+        "gold": "19",
+        "correct": false,
+        "non_noop_ops": 64,
+        "op_counts": {
+          "OP_NOOP": 4162,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 64,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 64 -1 4162,0,0,64,0,0 0 6712.40 v2=0,0,0|0|1.846|0.057|0.887|0.406|5.254|0.577"
+        ],
+        "ans_text": "\n\nTo find the number of integers $n$ in the inclusive interval $[178, 720]$ that satisfy all three conditions, let's analyze the requirements step by step.\n\n**Condition 1: $n$ is divisible by 5**\nThis means the last digit of $n$ (let's call it $c$) must be either $0$ or $5$. \nWe can write $n$ as a 3-digit number $n = 100a + 10b + c$, where $a \\in \\{1, 2, 3, 4, 5, 6, 7\\}$, $b \\in \\{0, 1, \\dots, 9\\}$, and $c \\in \\{0, 5\\}$.\n\n**Condition 3: The sum of the decimal digits of $n$ is congruent to 3 (mod 5)**\nThe sum of the digits is $S(n) = a + b + c$. We need $a + b + c \\equiv 3 \\pmod 5$.\n- If $c = 0$, we have $a + b \\equiv 3 \\pmod 5$.\n- If $c = 5$, we have $a + b + 5 \\equiv 3 \\pmod 5 \\implies a + b \\equiv 3 \\pmod 5$.\nIn both cases, we must have $a + b \\equiv 3 \\pmod 5$, which means $b \\equiv 3 - a \\pmod 5$.\n\n**Condition 2: $n$ is NOT divisible by 9**\nA number is divisible by 9 if and only if the sum of its digits is divisible by 9. We will filter out any numbers from our candidates where $S(n) \\equiv 0 \\pmod 9$.\n\nNow, let's test each possible value for the hundreds digit $a$ in the interval $[178, 720]$:\n\n- **For $a = 1$:** \n  $b \\equiv 3 - 1 = 2 \\pmod 5 \\implies b \\in \\{2, 7\\}$.\n  The candidates are $120, 125, 170, 175$. However, all of these are less than $178$, so there are **0** valid numbers.\n\n- **For $a = 2$:** \n  $b \\equiv 3 - 2 = 1 \\pmod 5 \\implies b \\in \\{1, 6\\}$.\n  Candidates: $210, 215, 260, 265$.\n  None of these have a digit sum divisible by 9 (sums are 3, 8, 8, 13). \n  This gives **4** valid numbers.\n\n- **For $a = 3$:** \n  $b \\equiv 3 - 3 = 0 \\pmod 5 \\implies b \\in \\{0, 5\\}$.\n  Candidates: $300, 305, 350, 355$.\n  None of these have a digit sum divisible by 9 (sums are 3, 8, 8, 13). \n  This gives **4** valid numbers.\n\n- **For $a = 4$:** \n  $b \\equiv 3 - 4 = -1 \\equiv 4 \\pmod 5 \\implies b \\in \\{4, 9\\}$.\n  Candidates: $440, 445, 490, 495$.\n  The digit sum of $495$ is $4 + 9 + 5 = 18$, which is divisible by 9. We exclude it.\n  This gives **3** valid numbers.\n\n- **For $a = 5$:** \n  $b \\equiv 3 - 5 = -2 \\equiv 3 \\pmod 5 \\implies b \\in \\{3, 8\\}$.\n  Candidates: $530, 535, 580, 585$.\n  The digit sum of $585$ is $5 + 8 + 5 = 18$, which is divisible by 9. We exclude it.\n  This gives **3** valid numbers.\n\n- **For $a = 6$:** \n  $b \\equiv 3 - 6 = -3 \\equiv 2 \\pmod 5 \\implies b \\in \\{2, 7\\}$.\n  Candidates: $620, 625, 670, 675$.\n  The digit sum of $675$ is $6 + 7 + 5 = 18$, which is divisible by 9. We exclude it.\n  This gives **3** valid numbers.\n\n- **For $a = 7$:** \n  $b \\equiv 3 - 7 = -4 \\equiv 1 \\pmod 5 \\implies b \\in \\{1, 6\\}$.\n  Candidates: $710, 715, 760, 765$.\n  Because our interval ends at $720$, we only consider $710$ and $715$.\n  Neither has a digit sum divisible by 9 (sums are 8 and 13).\n  This gives **2** valid numbers.\n\nAdding them all together, we get:\n$0 + 4 + 4 + 3 + 3 + 3 + 2 = 23$\n\n\\boxed{23}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2872,
+      "v3k_non_noop_ops": 64,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_07",
+      "gold": "372",
+      "prompt_tokens": 94,
+      "noop_r1": {
+        "n_tokens": 4334,
+        "elapsed_s": 31.216,
+        "tok_per_s": 138.84,
+        "think_closed": true,
+        "close_end_token": 3497,
+        "pred": "372",
+        "gold": "372",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 4333,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 4333,0,0,0,0,0 0 6489.60 v2=0,0,0|0|1.906|0.042|0.944|0.191|5.273|0.570"
+        ],
+        "ans_text": "\nTo find the number of shortest lattice paths from (0, 0) to (7, 5) that avoid the blocked coordinates (2, 3) and (5, 2), we can use the principle of inclusion-exclusion. \n\nThe total number of shortest paths from (0, 0) to (x, y) using only steps (+1, 0) and (0, +1) is given by the binomial coefficient:\n$$C(x+y, x) = \\frac{(x+y)!}{x!y!}$$\n\n**Step 1: Calculate the total number of unrestricted paths from (0, 0) to (7, 5).**\n$$C(7+5, 7) = C(12, 7) = \\frac{12 \\times 11 \\times 10 \\times 9 \\times 8}{5 \\times 4 \\times 3 \\times 2 \\times 1} = 792$$\n\n**Step 2: Calculate the number of paths that pass through the first blocked coordinate (2, 3).**\nThis is the number of paths from (0, 0) to (2, 3) multiplied by the number of paths from (2, 3) to (7, 5).\n- Paths from (0, 0) to (2, 3): $C(2+3, 2) = C(5, 2) = 10$\n- Paths from (2, 3) to (7, 5): $C((7-2)+(5-3), 7-2) = C(5+2, 5) = C(7, 5) = 21$\nTotal paths through (2, 3) = $10 \\times 21 = 210$\n\n**Step 3: Calculate the number of paths that pass through the second blocked coordinate (5, 2).**\nThis is the number of paths from (0, 0) to (5, 2) multiplied by the number of paths from (5, 2) to (7, 5).\n- Paths from (0, 0) to (5, 2): $C(5+2, 5) = C(7, 5) = 21$\n- Paths from (5, 2) to (7, 5): $C((7-5)+(5-2), 7-5) = C(2+3, 2) = C(5, 2) = 10$\nTotal paths through (5, 2) = $21 \\times 10 = 210$\n\n**Step 4: Check if any path passes through both blocked coordinates.**\nFor a path to pass through both (2, 3) and (5, 2), it would have to travel from (2, 3) to (5, 2). This would require a step in the negative y-direction (since the y-coordinate would have to decrease from 3 to 2). Because we are only allowed to use steps (+1, 0) and (0, +1), it is impossible to visit both points on the same path. \nTherefore, the number of paths passing through both coordinates is 0.\n\n**Step 5: Apply the principle of inclusion-exclusion.**\nSubtract the paths that go through the blocked coordinates from the total number of paths:\n$$\\text{Valid Paths} = \\text{Total Paths} - \\text{Paths through (2, 3)} - \\text{Paths through (5, 2)} + \\text{Paths through both}$$\n$$\\text{Valid Paths} = 792 - 210 - 210 + 0 = 372$$\n\n\\boxed{372}"
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 3953,
+        "elapsed_s": 29.693,
+        "tok_per_s": 133.13,
+        "think_closed": true,
+        "close_end_token": 3147,
+        "pred": "372",
+        "gold": "372",
+        "correct": true,
+        "non_noop_ops": 64,
+        "op_counts": {
+          "OP_NOOP": 3888,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 64,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 64 -1 3888,0,0,64,0,0 0 6418.80 v2=0,0,0|0|1.924|0.061|0.934|0.125|7.148|0.533"
+        ],
+        "ans_text": "\n\nTo find the number of shortest lattice paths from (0, 0) to (7, 5) that avoid the blocked coordinates (2, 3) and (5, 2), we can use the principle of inclusion-exclusion. \n\nThe total number of shortest paths from (0, 0) to (x, y) using only steps (+1, 0) and (0, +1) is given by the binomial coefficient:\n$$C(x+y, x) = \\frac{(x+y)!}{x!y!}$$\n\n**Step 1: Calculate the total number of unrestricted paths from (0, 0) to (7, 5).**\n$$Total = C(7+5, 7) = C(12, 7) = \\frac{12!}{7!5!} = 792$$\n\n**Step 2: Calculate the number of paths that pass through the first blocked point A(2, 3).**\nThis is the product of the number of paths from (0, 0) to (2, 3) and from (2, 3) to (7, 5).\n- Paths from (0, 0) to (2, 3): $C(2+3, 2) = C(5, 2) = 10$\n- Paths from (2, 3) to (7, 5): $C((7-2)+(5-3), 7-2) = C(5+2, 5) = C(7, 5) = 21$\n\nPaths through A = $10 \\times 21 = 210$\n\n**Step 3: Calculate the number of paths that pass through the second blocked point B(5, 2).**\nThis is the product of the number of paths from (0, 0) to (5, 2) and from (5, 2) to (7, 5).\n- Paths from (0, 0) to (5, 2): $C(5+2, 5) = C(7, 5) = 21$\n- Paths from (5, 2) to (7, 5): $C((7-5)+(5-2), 7-5) = C(2+3, 2) = C(5, 2) = 10$\n\nPaths through B = $21 \\times 10 = 210$\n\n**Step 4: Calculate the number of paths that pass through BOTH points.**\nFor a path to pass through both A(2, 3) and B(5, 2), it would have to travel from A to B. However, moving from (2, 3) to (5, 2) requires a decrease in the y-coordinate (from 3 to 2). Because our allowed steps are only (+1, 0) and (0, +1), it is impossible to decrease the y-coordinate. \nThus, there are 0 paths that pass through both points.\n\n**Step 5: Apply the Principle of Inclusion-Exclusion.**\nTo find the number of paths that strictly avoid both blocked points, we subtract the paths that go through A and the paths that go through B from the total number of paths, and then add back the paths that go through both (which is 0).\n\n$$Valid \\ Paths = Total - (Paths \\ through \\ A) - (Paths \\ through \\ B) + (Paths \\ through \\ both)$$\n$$Valid \\ Paths = 792 - 210 - 210 + 0 = 372$$\n\n\\boxed{372}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2924,
+      "v3k_non_noop_ops": 64,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L3_09",
+      "gold": "102",
+      "prompt_tokens": 75,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 36.084,
+        "tok_per_s": 141.89,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "102",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 7750.00 v2=0,0,0|0|2.013|0.053|0.975|0.336|5.130|0.562"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 4024,
+        "elapsed_s": 26.869,
+        "tok_per_s": 149.76,
+        "think_closed": true,
+        "close_end_token": 2942,
+        "pred": "102",
+        "gold": "102",
+        "correct": true,
+        "non_noop_ops": 64,
+        "op_counts": {
+          "OP_NOOP": 3959,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 64,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 64 -1 3959,0,0,64,0,0 0 6093.20 v2=0,0,0|0|1.897|0.050|0.911|0.602|9.759|0.589"
+        ],
+        "ans_text": "To find the exact remainder when $31^{2101} + 23 \\cdot 45^{1569}$ is divided by the prime $p = 131$, we can use Fermat's Little Theorem. \n\nFermat's Little Theorem states that for any prime $p$ and integer $a$ not divisible by $p$:\n$$a^{p-1} \\equiv 1 \\pmod p$$\n\nHere, $p = 131$, so $p - 1 = 130$. This means we can reduce the exponents modulo 130.\n\n**Step 1: Simplify $31^{2101} \\pmod{131}$**\nDivide the exponent 2101 by 130:\n$$2101 = 130 \\times 16 + 21$$\nSo, $31^{2101} \\equiv 31^{21} \\pmod{131}$.\n\nNow we compute $31^{21} \\pmod{131}$ by repeated squaring:\n- $31^2 = 961 = 131 \\times 7 + 44 \\equiv 44 \\pmod{131}$\n- $31^4 \\equiv 44^2 = 1936 = 131 \\times 14 + 102 \\equiv 102 \\equiv -29 \\pmod{131}$\n- $31^8 \\equiv (-29)^2 = 841 = 131 \\times 6 + 55 \\equiv 55 \\pmod{131}$\n- $31^{16} \\equiv 55^2 = 3025 = 131 \\times 23 + 12 \\equiv 12 \\pmod{131}$\n\nNow, combine the powers to get $31^{21}$:\n$$31^{21} = 31^{16} \\cdot 31^4 \\cdot 31^1$$\n$$31^{21} \\equiv 12 \\cdot (-29) \\cdot 31 \\pmod{131}$$\n$$12 \\cdot 31 = 372 = 131 \\times 2 + 110 \\equiv 110 \\equiv -21 \\pmod{131}$$\n$$31^{21} \\equiv -21 \\cdot (-29) = 609 = 131 \\times 4 + 85 \\equiv 85 \\pmod{131}$$\n\n**Step 2: Simplify $23 \\cdot 45^{1569} \\pmod{131}$**\nDivide the exponent 1569 by 130:\n$$1569 = 130 \\times 12 + 9$$\nSo, $45^{1569} \\equiv 45^9 \\pmod{131}$.\n\nNow we compute $45^9 \\pmod{131}$:\n- $45^2 = 2025 = 131 \\times 15 + 60 \\equiv 60 \\pmod{131}$\n- $45^4 \\equiv 60^2 = 3600 = 131 \\times 27 + 63 \\equiv 63 \\pmod{131}$\n- $45^8 \\equiv 63^2 = 3969 = 131 \\times 30 + 39 \\equiv 39 \\pmod{131}$\n\nNow, multiply by 45 to get $45^9$:\n$$45^9 = 45^8 \\cdot 45 \\equiv 39 \\cdot 45 = 1755 = 131 \\times 13 + 52 \\equiv 52 \\pmod{131}$$\n\nFinally, multiply by 23:\n$$23 \\cdot 45^9 \\equiv 23 \\cdot 52 = 1196 = 131 \\times 9 + 17 \\equiv 17 \\pmod{131}$$\n\n**Step 3: Add the two results together**\n$$31^{2101} + 23 \\cdot 45^{1569} \\equiv 85 + 17 \\pmod{131}$$\n$$85 + 17 = 102$$\n\n\\boxed{102}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2877,
+      "v3k_non_noop_ops": 64,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_dflash2",
+      "id": "H100_L4_04",
+      "gold": "5729",
+      "prompt_tokens": 122,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 33.625,
+        "tok_per_s": 152.27,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "5729",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 7660.20 v2=0,0,0|0|1.986|0.052|0.733|0.762|1.114|0.412"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 4021,
+        "elapsed_s": 27.032,
+        "tok_per_s": 148.75,
+        "think_closed": true,
+        "close_end_token": 2909,
+        "pred": "5729",
+        "gold": "5729",
+        "correct": true,
+        "non_noop_ops": 40,
+        "op_counts": {
+          "OP_NOOP": 3980,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 40,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 40 -1 3980,0,0,40,0,0 0 6192.10 v2=0,0,0|0|1.845|0.051|0.893|0.270|11.887|0.608"
+        ],
+        "ans_text": "To find the exact value of the sum \n$$ S = \\sum_{d | 360, 5 \\nmid d} (d^2 + 3d) \\phi(d) \\pmod{10007} $$\nwe first need to identify all the positive divisors of 360 that are not divisible by 5. \n\nThe prime factorization of 360 is $360 = 2^3 \\times 3^2 \\times 5$. \nSince we only want the divisors that are not divisible by 5, we can just find the divisors of $360 / 5 = 72$.\nThe prime factorization of 72 is $2^3 \\times 3^2$.\n\nThe divisors of 72 are:\n1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72\n\nNext, we evaluate the expression $(d^2 + 3d)\\phi(d) = d(d+3)\\phi(d)$ for each of these divisors, where $\\phi(d)$ is Euler's totient function:\n\n- For $d = 1$: $\\phi(1) = 1 \\implies 1(4)(1) = 4$\n- For $d = 2$: $\\phi(2) = 1 \\implies 2(5)(1) = 10$\n- For $d = 3$: $\\phi(3) = 2 \\implies 3(6)(2) = 36$\n- For $d = 4$: $\\phi(4) = 2 \\implies 4(7)(2) = 56$\n- For $d = 6$: $\\phi(6) = 2 \\implies 6(9)(2) = 108$\n- For $d = 8$: $\\phi(8) = 4 \\implies 8(11)(4) = 352$\n- For $d = 9$: $\\phi(9) = 6 \\implies 9(12)(6) = 648$\n- For $d = 12$: $\\phi(12) = 4 \\implies 12(15)(4) = 720$\n- For $d = 18$: $\\phi(18) = 6 \\implies 18(21)(6) = 2268$\n- For $d = 24$: $\\phi(24) = 8 \\implies 24(27)(8) = 5184$\n- For $d = 36$: $\\phi(36) = 12 \\implies 36(39)(12) = 16848$\n- For $d = 72$: $\\phi(72) = 24 \\implies 72(75)(24) = 129600$\n\nNow, we sum all these values together:\n$$ 4 + 10 + 36 + 56 + 108 + 352 + 648 + 720 + 2268 + 5184 + 16848 + 129600 $$\n\nLet's add them up step by step:\n- $4 + 10 = 14$\n- $14 + 36 = 50$\n- $50 + 56 = 106$\n- $106 + 108 = 214$\n- $214 + 352 = 566$\n- $566 + 648 = 1214$\n- $1214 + 720 = 1934$\n- $1934 + 2268 = 4202$\n- $4202 + 5184 = 9386$\n- $9386 + 16848 = 26234$\n- $26234 + 129600 = 155834$\n\nFinally, we need to find $155834 \\pmod{10007}$.\nWe can divide 155834 by 10007:\n$$ 155834 = 15 \\times 10007 + R $$\n$$ 15 \\times 10007 = 150105 $$\n\nSubtracting this from 155834 gives the remainder:\n$$ 155834 - 150105 = 5729 $$\n\n\\boxed{5729}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2872,
+      "v3k_non_noop_ops": 40,
+      "pre_gate_clean": true
+    }
+  ],
+  "spec0_diag_rows": [
+    {
+      "tag": "sameproc_spec0_diag",
+      "id": "H100_L3_03",
+      "gold": "150",
+      "prompt_tokens": 94,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 82.194,
+        "tok_per_s": 62.29,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "150",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 19813.50 v2=0,0,0|0|2.056|0.049|0.771|0.391|6.220|0.604"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": {
+        "n_tokens": 5120,
+        "correct": false,
+        "pred": ""
+      },
+      "v3k": {
+        "n_tokens": 3795,
+        "elapsed_s": 57.451,
+        "tok_per_s": 66.06,
+        "think_closed": true,
+        "close_end_token": 2993,
+        "pred": "150",
+        "gold": "150",
+        "correct": true,
+        "non_noop_ops": 53,
+        "op_counts": {
+          "OP_NOOP": 3741,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 53,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 53 -1 3741,0,0,53,0,0 0 15116.30 v2=0,0,0|0|1.833|0.044|0.861|0.336|14.059|0.557"
+        ],
+        "ans_text": "To find the number of shortest lattice paths from (0, 0) to (6, 5) that avoid the blocked coordinates (2, 2) and (4, 3), we can use the principle of inclusion-exclusion.\n\nFirst, let's find the total number of unrestricted shortest paths from (0, 0) to (6, 5). A shortest path consists of exactly 6 steps of (+1, 0) and 5 steps of (0, +1), for a total of 11 steps. The number of ways to choose the positions of the 5 vertical steps out of the 11 total steps is given by the binomial coefficient:\n$$N = \\binom{11}{5} = \\frac{11 \\times 10 \\times 9 \\times 8 \\times 7}{5 \\times 4 \\times 3 \\times 2 \\times 1} = 462$$\n\nNext, we calculate the number of paths that pass through the first blocked point, (2, 2). This is the product of the number of paths from (0, 0) to (2, 2) and from (2, 2) to (6, 5):\n- Paths from (0, 0) to (2, 2): $\\binom{2+2}{2} = \\binom{4}{2} = 6$\n- Paths from (2, 2) to (6, 5): $\\binom{(6-2)+(5-2)}{6-2} = \\binom{7}{4} = 35$\n$$N_A = 6 \\times 35 = 210$$\n\nNow, we calculate the number of paths that pass through the second blocked point, (4, 3):\n- Paths from (0, 0) to (4, 3): $\\binom{4+3}{4} = \\binom{7}{4} = 35$\n- Paths from (4, 3) to (6, 5): $\\binom{(6-4)+(5-3)}{6-4} = \\binom{4}{2} = 6$\n$$N_B = 35 \\times 6 = 210$$\n\nThen, we find the number of paths that pass through *both* blocked points, (2, 2) and then (4, 3):\n- Paths from (0, 0) to (2, 2): 6\n- Paths from (2, 2) to (4, 3): $\\binom{(4-2)+(3-2)}{4-2} = \\binom{3}{1} = 3$\n- Paths from (4, 3) to (6, 5): 6\n$$N_{AB} = 6 \\times 3 \\times 6 = 108$$\n\nBy the principle of inclusion-exclusion, the number of valid paths that avoid both (2, 2) and (4, 3) is the total number of unrestricted paths minus the paths through (2, 2), minus the paths through (4, 3), plus the paths that go through both (since they were subtracted twice):\n$$\\text{Valid Paths} = N - N_A - N_B + N_{AB}$$\n$$\\text{Valid Paths} = 462 - 210 - 210 + 108$$\n$$\\text{Valid Paths} = 462 - 420 + 108 = 150$$\n\n\\boxed{150}"
+      },
+      "repeat_first_diff": -1,
+      "v3k_vs_noop_first_diff": 2935,
+      "v3k_non_noop_ops": 53,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_spec0_diag",
+      "id": "H100_L5_15",
+      "gold": "72403",
+      "prompt_tokens": 109,
+      "noop_r1": {
+        "n_tokens": 2044,
+        "elapsed_s": 30.773,
+        "tok_per_s": 66.42,
+        "think_closed": true,
+        "close_end_token": 1552,
+        "pred": "72403",
+        "gold": "72403",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 2043,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 2043,0,0,0,0,0 0 7428.30 v2=0,0,0|0|1.884|0.062|0.862|0.391|15.356|0.492"
+        ],
+        "ans_text": "**建立模型**：设 10 个可区分振子的能量量子数分别为 $x_1, x_2, \\dots, x_{10}$，需求满足\n\n$$x_1 + x_2 + \\cdots + x_{10} = 10, \\qquad 0 \\le x_i \\le 4$$\n\n的整数解个数。\n\n**容斥原理**：\n\n- 无上限限制的非负整数解总数：\n$$\\binom{10+10-1}{10-1} = \\binom{19}{9} = 92378$$\n\n- 减去至少一个 $x_i \\ge 5$ 的情形：选 1 个振子，剩余量子数为 $10-5=5$：\n$$\\binom{10}{1}\\binom{5+9}{9} = 10 \\times \\binom{14}{9} = 10 \\times 2002 = 20020$$\n\n- 加回至少两个 $x_i \\ge 5$ 的情形：此时剩余量子数为 $0$：\n$$\\binom{10}{2}\\binom{0+9}{9} = 45 \\times 1 = 45$$\n\n- 三个及以上不可能（$3\\times 5 = 15 > 10$）。\n\n**计算**：\n\n$$N = 92378 - 20020 + 45 = 72403$$\n\n**验证**（生成函数）：所求为 $(1+x+x^2+x^3+x^4)^{10}$ 中 $x^{10}$ 的系数，即\n$$[x^{10}]\\ \\frac{(1-x^5)^{10}}{(1-x)^{10}} = \\sum_{j=0}^{2}(-1)^j\\binom{10}{j}\\binom{19-5j}{9} = 92378 - 20020 + 45 = 72403$$\n\n$$\\boxed{72403}$$"
+      },
+      "noop_r2": {
+        "n_tokens": 2044,
+        "correct": true,
+        "pred": "72403"
+      },
+      "v3k": {
+        "n_tokens": 2044,
+        "elapsed_s": 29.217,
+        "tok_per_s": 69.96,
+        "think_closed": true,
+        "close_end_token": 1552,
+        "pred": "72403",
+        "gold": "72403",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 2043,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 0 -1 2043,0,0,0,0,0 0 7638.30 v2=0,0,0|0|1.884|0.062|0.862|0.391|15.356|0.492"
+        ],
+        "ans_text": "**建立模型**：设 10 个可区分振子的能量量子数分别为 $x_1, x_2, \\dots, x_{10}$，需求满足\n\n$$x_1 + x_2 + \\cdots + x_{10} = 10, \\qquad 0 \\le x_i \\le 4$$\n\n的整数解个数。\n\n**容斥原理**：\n\n- 无上限限制的非负整数解总数：\n$$\\binom{10+10-1}{10-1} = \\binom{19}{9} = 92378$$\n\n- 减去至少一个 $x_i \\ge 5$ 的情形：选 1 个振子，剩余量子数为 $10-5=5$：\n$$\\binom{10}{1}\\binom{5+9}{9} = 10 \\times \\binom{14}{9} = 10 \\times 2002 = 20020$$\n\n- 加回至少两个 $x_i \\ge 5$ 的情形：此时剩余量子数为 $0$：\n$$\\binom{10}{2}\\binom{0+9}{9} = 45 \\times 1 = 45$$\n\n- 三个及以上不可能（$3\\times 5 = 15 > 10$）。\n\n**计算**：\n\n$$N = 92378 - 20020 + 45 = 72403$$\n\n**验证**（生成函数）：所求为 $(1+x+x^2+x^3+x^4)^{10}$ 中 $x^{10}$ 的系数，即\n$$[x^{10}]\\ \\frac{(1-x^5)^{10}}{(1-x)^{10}} = \\sum_{j=0}^{2}(-1)^j\\binom{10}{j}\\binom{19-5j}{9} = 92378 - 20020 + 45 = 72403$$\n\n$$\\boxed{72403}$$"
+      },
+      "repeat_first_diff": -1,
+      "v3k_vs_noop_first_diff": -1,
+      "v3k_non_noop_ops": 0,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_spec0_diag",
+      "id": "H100_L5_03",
+      "gold": "784",
+      "prompt_tokens": 107,
+      "noop_r1": {
+        "n_tokens": 975,
+        "elapsed_s": 14.593,
+        "tok_per_s": 66.81,
+        "think_closed": true,
+        "close_end_token": 610,
+        "pred": "784",
+        "gold": "784",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 974,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 974,0,0,0,0,0 0 3318.60 v2=0,0,0|0|1.889|0.062|0.902|0.125|14.647|0.476"
+        ],
+        "ans_text": "**设置：** 设取值为 2、1、0 的振子数分别为 $a,b,c$，则\n\n$$a+b+c=8,\\qquad 2a+b=6.$$\n\n**枚举所有情况**（$a$ 从 0 到 3）：\n\n| $a$ | $b$ | $c$ | 微观态数 $\\dfrac{8!}{a!\\,b!\\,c!}$ |\n|---|---|---|---|\n| 0 | 6 | 2 | $\\frac{8!}{6!\\,2!}=28$ |\n| 1 | 4 | 3 | $\\frac{8!}{1!\\,4!\\,3!}=280$ |\n| 2 | 2 | 4 | $\\frac{8!}{2!\\,2!\\,4!}=420$ |\n| 3 | 0 | 5 | $\\frac{8!}{3!\\,5!}=56$ |\n\n**求和：**\n\n$$28+280+420+56=784.$$\n\n**验证（生成函数）：** 所求为 $(1+x+x^2)^8$ 中 $x^6$ 的系数。由 $(1-x^3)^8(1-x)^{-8}$：\n\n$$\\binom{13}{7}-8\\binom{10}{7}+\\binom{8}{2}\\binom{7}{7}=1716-960+28=784.\\ \\checkmark$$\n\n$$\\boxed{784}$$"
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 975,
+        "elapsed_s": 14.446,
+        "tok_per_s": 67.5,
+        "think_closed": true,
+        "close_end_token": 610,
+        "pred": "784",
+        "gold": "784",
+        "correct": true,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 974,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 0 -1 974,0,0,0,0,0 0 3584.60 v2=0,0,0|0|1.889|0.062|0.902|0.125|14.647|0.476"
+        ],
+        "ans_text": "**设置：** 设取值为 2、1、0 的振子数分别为 $a,b,c$，则\n\n$$a+b+c=8,\\qquad 2a+b=6.$$\n\n**枚举所有情况**（$a$ 从 0 到 3）：\n\n| $a$ | $b$ | $c$ | 微观态数 $\\dfrac{8!}{a!\\,b!\\,c!}$ |\n|---|---|---|---|\n| 0 | 6 | 2 | $\\frac{8!}{6!\\,2!}=28$ |\n| 1 | 4 | 3 | $\\frac{8!}{1!\\,4!\\,3!}=280$ |\n| 2 | 2 | 4 | $\\frac{8!}{2!\\,2!\\,4!}=420$ |\n| 3 | 0 | 5 | $\\frac{8!}{3!\\,5!}=56$ |\n\n**求和：**\n\n$$28+280+420+56=784.$$\n\n**验证（生成函数）：** 所求为 $(1+x+x^2)^8$ 中 $x^6$ 的系数。由 $(1-x^3)^8(1-x)^{-8}$：\n\n$$\\binom{13}{7}-8\\binom{10}{7}+\\binom{8}{2}\\binom{7}{7}=1716-960+28=784.\\ \\checkmark$$\n\n$$\\boxed{784}$$"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": -1,
+      "v3k_non_noop_ops": 0,
+      "pre_gate_clean": true
+    },
+    {
+      "tag": "sameproc_spec0_diag",
+      "id": "H100_L7_16",
+      "gold": "78120",
+      "prompt_tokens": 135,
+      "noop_r1": {
+        "n_tokens": 5120,
+        "elapsed_s": 75.329,
+        "tok_per_s": 67.97,
+        "think_closed": false,
+        "close_end_token": -1,
+        "pred": "",
+        "gold": "78120",
+        "correct": false,
+        "non_noop_ops": 0,
+        "op_counts": {
+          "OP_NOOP": 5119,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 0,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_ExactSync_Noop_5120 1 0 0 0 -1 5119,0,0,0,0,0 0 18290.80 v2=0,0,0|0|2.052|0.039|1.020|0.438|9.481|0.387"
+        ],
+        "ans_text": ""
+      },
+      "noop_r2": null,
+      "v3k": {
+        "n_tokens": 3918,
+        "elapsed_s": 57.182,
+        "tok_per_s": 68.52,
+        "think_closed": true,
+        "close_end_token": 3108,
+        "pred": "78120",
+        "gold": "78120",
+        "correct": true,
+        "non_noop_ops": 22,
+        "op_counts": {
+          "OP_NOOP": 3895,
+          "OP_VERIFY_HOLD": 0,
+          "OP_PIVOT_EXPLORE": 0,
+          "OP_CONVERGE_CLOSE": 22,
+          "OP_DOMAIN_FORMAT_GUARD": 0,
+          "OP_ESCALATE_MCP": 0,
+          "OP_PRUNE_DOOMED": 0,
+          "OP_ESCALATE_TOOL": 0,
+          "OP_STEER_SLOT": 0
+        },
+        "wb_raw_tail": [
+          "W V12_7_V3k_Exact_5120_1x 1 0 0 22 -1 3895,0,0,22,0,0 0 15372.70 v2=0,0,0|0|1.921|0.069|0.963|0.199|15.183|0.551"
+        ],
+        "ans_text": "\n\nTo find the exact number of partial flags $0 \\subset V_1 \\subset V_3 \\subset \\mathbb{F}_2^7$ with $\\dim(V_1) = 1$ and $\\dim(V_3) = 3$ such that $e_1 \\notin V_3$, we can break the problem into two steps:\n1. Find the number of valid choices for the 3-dimensional subspace $V_3$.\n2. For each valid $V_3$, find the number of valid choices for the 1-dimensional subspace $V_1 \\subset V_3$.\n\n**Step 1: Choose $V_3$**\nThe total number of 3-dimensional subspaces of $\\mathbb{F}_2^7$ is given by the Gaussian binomial coefficient $\\binom{7}{3}_2$:\n$$ \\binom{7}{3}_2 = \\frac{(2^7 - 1)(2^6 - 1)(2^5 - 1)}{(2^3 - 1)(2^2 - 1)(2^1 - 1)} = \\frac{127 \\times 63 \\times 31}{7 \\times 3 \\times 1} = 127 \\times 3 \\times 31 = 11811 $$\n\nWe must subtract the number of 3-dimensional subspaces that *do* contain $e_1$. A 3-dimensional subspace $V_3$ contains $e_1$ if and only if it can be written as the direct sum $V_3 = \\langle e_1 \\rangle \\oplus W$, where $W$ is a 2-dimensional subspace of the quotient space $\\mathbb{F}_2^7 / \\langle e_1 \\rangle \\cong \\mathbb{F}_2^6$. \nThe number of such 2-dimensional subspaces $W$ is given by $\\binom{6}{2}_2$:\n$$ \\binom{6}{2}_2 = \\frac{(2^6 - 1)(2^5 - 1)}{(2^2 - 1)(2^1 - 1)} = \\frac{63 \\times 31}{3 \\times 1} = 21 \\times 31 = 651 $$\n\nThus, the number of 3-dimensional subspaces $V_3$ that do *not* contain $e_1$ is:\n$$ 11811 - 651 = 11160 $$\n\n**Step 2: Choose $V_1$**\nFor each valid choice of $V_3$, we need to choose a 1-dimensional subspace $V_1$ such that $V_1 \\subset V_3$. The number of 1-dimensional subspaces of a 3-dimensional space over $\\mathbb{F}_2$ is given by $\\binom{3}{1}_2$:\n$$ \\binom{3}{1}_2 = \\frac{2^3 - 1}{2^1 - 1} = \\frac{7}{1} = 7 $$\n*(Note: Because $V_1 \\subset V_3$ and $e_1 \\notin V_3$, the condition $e_1 \\notin V_1$ is automatically satisfied.)*\n\n**Step 3: Total number of flags**\nBy the multiplication principle, the total number of such partial flags is the product of the number of valid choices for $V_3$ and the number of valid choices for $V_1$:\n$$ 11160 \\times 7 = 78120 $$\n\n\\boxed{78120}"
+      },
+      "repeat_first_diff": null,
+      "v3k_vs_noop_first_diff": 2932,
+      "v3k_non_noop_ops": 22,
+      "pre_gate_clean": true
+    }
+  ]
+}
