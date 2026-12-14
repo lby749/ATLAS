@@ -1,0 +1,628 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{paper_common_2col}
+
+\begin{document}
+
+\makepreprinttitletwo
+  {Transform Your Transformer: A Training-Free Language Architecture for Steering (ATLAS)}
+  {Anonymous Authors}
+  {Double-blind research article \quad ATLAS v1.1}
+  {Lowering Post-Training Cost via Native Dynamic Telemetry, Singularity Geometry, and Seven-Layer White-Box Programming}
+  {Adapting a frozen foundation model conventionally forces a costly choice between parameter-heavy post-training (supervised fine-tuning and reinforcement learning) and brittle surface prompting. Yet the same output failure can stem from an unlearned skill, a geometric shielding wall, an unrouted internal circuit, or an answer that starts too late under a fixed token budget. Here we present \textbf{ATLAS} (\emph{A Training-Free Language Architecture for Steering}), uniting noninvasive native neural telemetry (analogous to functional neuroimaging of a living brain), singularity-aware geometric analysis, and a seven-layer white-box programming architecture across 20 open-weight checkpoints (0.5B--320B parameters, seven model families) and a 28-block vision diffusion transformer. We establish a \textbf{two-gear post-training cost-reduction paradigm}. In \textbf{Gear~1} (geometry-guided few-step adaptation), bypassing Pre-RMSNorm radial singularities and protecting distributed normalization structure cut diffusion fine-tuning steps by $60\%$ on a matched scene (120 vs.\ 300 steps at tied blind human ratings, oversaturated pixels $37.96\% \to 0.22\%$) and recovered $+25$ answers across 558 language items under Guard-105. In \textbf{Gear~2} (training-free runtime steering), native BF16 dynamic fMRI/EEG across all 40 layers ($5{,}263{,}360$ neurons, $10{,}240$ experts) and a verified seven-layer runtime released $21/100 \to 57/100$ correct answers on held-out Hard100 ($36:0$, $p=2.91\times 10^{-11}$) and $44/60 \to 59/60$ on ZC60 ($-6\%$ to $-10\%$ tokens), cut 11K-token blind adversarial compliance from $10/12$ to $2/12$ with $48/48$ benign retention (\emph{Me(n)tal Stamp}), achieved $16/16$ vs.\ $0/16$ exact indexed sequence emission (\texttt{SEQ\_MEM\_EMIT}, $p=3.05\times 10^{-5}$), and bounded what inference steering cannot fabricate (31 closures yet $0/40$ correct on Frontier~L8), anchored by 549 deduplicated Lean~4.35.0 formal theorems with zero \texttt{sorryAx}.}
+
+\renewcommand{\dbltopfraction}{0.91}\renewcommand{\dblfloatpagefraction}{0.80}\setlength{\emergencystretch}{2em}
+
+\section{Introduction: research motivations, empirical origins, and the two-gear paradigm}
+\label{sec:intro}
+
+Once a foundation model finishes pre-training and alignment, its tens or hundreds of billions of parameters remain static. Conventionally, reshaping behavioral policies, instilling domain preferences, fixing long-horizon reasoning stalls, or defending against long-prefix prompt overrides still demands parameter fine-tuning or large-scale reinforcement learning---incurring heavy data curation, GPU memory, and compute budgets---whereas system prompts degrade over extended contexts and trigger false refusals on benign look-alikes. This study addresses a unifying scientific question: \textbf{by observing native neural trajectories inside a frozen foundation model and modeling their normalization and routing geometry, can we systematically lower post-training cost through a principled division between few-step geometric adaptation and training-free white-box programming?}
+
+Three interlocking research motivations drive the architecture developed across this paper and its seven companion studies (Fig.~\ref{f1}):
+\begin{enumerate}
+  \item \textbf{Lowering post-training compute cost via a two-gear paradigm.} Rather than treating gradient-free steering as a universal substitute for learning, we separate \emph{acquiring genuinely out-of-distribution knowledge or visual styles} (\textbf{Gear~1}: using geometric singularity maps to keep adapters away from radial amplification walls and shorten fine-tuning trajectories) from \emph{unlocking latent reasoning, behavioral alignment, and structured recall already resident in frozen weights} (\textbf{Gear~2}: zero-gradient runtime intervention with sub-1\% latency overhead).
+  \item \textbf{Noninvasive native fMRI and EEG observation of foundation models.} Much as human neuroscience pairs spatially resolved functional magnetic resonance imaging (fMRI) with millisecond-resolved electroencephalography (EEG), we monitor native BF16 neurons, MoE routing logits, and token-by-token hidden trajectories directly without substituting external dictionaries. Native coordinates incur exact $0.000$~nats replacement cost, enabling whole-brain profiling across all 40 layers ($5{,}263{,}360$ neurons and $10{,}240$ experts in Qwen4-35B-A3B) and out-of-sample decoding of reasoning phase transitions.
+  \item \textbf{Unified white-box programmatic control, safety governance, and formal verification.} Moving beyond ad-hoc activation hooks, we formalize inference-time control into a seven-layer language (\textbf{ATLAS v1.1}, combining conventional decode/logit/context surfaces with deep steer/route/weight-forging/runtime primitives), pair it with a dedicated behavioral, cognitive, and safety study (\emph{Me(n)tal Stamp}), and anchor its core geometric, capacity, and stability theorems in 549 deduplicated machine-checked Lean~4.35.0 certificates.
+\end{enumerate}
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.45in,keepaspectratio]{figures/fig1_atlas_cvpr_en.pdf}
+\caption{\textbf{Transform Your Transformer (ATLAS): end-to-end architecture and two-gear post-training paradigm.} \textbf{a}, Frozen foundation-model forward spine with the four empirical localization barriers pinned to their physical computation sites (combinatorial ablation cost, SAE substitution paradox, Exact-KKT depth--width crowding and $W_U$ quotient conservation, and the 20B--320B single-neuron null cliff). \textbf{b}, Proposed geometric and dynamic fMRI/EEG engine: Pre-RMSNorm radial shielding ($152.78\times \to <0.5\%$), SwiGLU four-quadrant cancellation ($23.37\times$) with closed-form $W_{\mathrm{down}}^\top$ pullback, whole-brain 40-layer 5.26M native BF16 funnel, and L25/L39 closure wave. \textbf{c}, Two-gear cost-reduction paradigm separating geometry-guided few-step adaptation (Gear~1: FLUX Krea~2 $-60\%$ steps, Guard-105 $+25$ answers) from training-free seven-layer ATLAS runtime steering (Gear~2: Hard100 $21\% \to 57\%$, ZC60 $73.3\% \to 98.3\%$, H3 11K harm $10/12 \to 2/12$, \texttt{SEQ\_MEM\_EMIT} $16/16$ vs.\ $0/16$, and the honest Frontier~L8 $0/40$ negative boundary), backed by 549 deduplicated Lean~4 theorems.}\label{f1}\end{figure*}
+
+\subsection*{Empirical starting point and roadmap across the research portfolio}
+
+Our program grew out of the \emph{Transform Your Transformer} (\texttt{tyt-kit}) discovery line: reproducing the Qwen3.5-4B two-neuron behavioral switch (\texttt{L14:N8949} paired with \texttt{L13:N7956}: $10/15$ multi-seed hits vs.\ $0/32$ random directions and $0/127$ cosine neighbors) and migrating localization to local Qwen3.5-0.8B (\texttt{L17:N338}) proved that controlled intervention is itself a sharp causal probe, yet immediately exposed unconditional trivia leakage and a frontier single-neuron collapse ($0/16$ on $7/8$ checkpoints at 20B--320B). Resolving those limits led sequentially to closed-form $W_{\mathrm{down}}^\top$ sparse pullback ($1 \to 64 \to 12\text{k}$ inverted-U optimum), universal two-axis product gating ($116/116$ bitwise lossless controls), and cross-scale valves ($6{,}539$ dual-LLM ratings, 320B mHC-4 4-stream quorum $1/16 \to 15/16$).
+
+Extending this geometric lens from behavioral steering to cross-modal diffusion adaptation, whole-brain dynamic neuroimaging, long chain-of-thought (CoT) reasoning, verifiable white-box programming, low-bit numerical stability, and active physical sensing yields an eight-paper interlocked portfolio summarized across Sections~2--10 and Table~8: the main architecture article (\textbf{ATLAS}), the behavioral, cognitive, and 11K blind safety companion (\emph{Me(n)tal Stamp}), and six vertical studies covering RMSNorm/DiT singularity geometry (Study~1), 5.26M dynamic fMRI/EEG cartography (Study~2), statistical physics of long-CoT release (Study~3), the ATLAS seven-layer language and \texttt{SEQ\_MEM\_EMIT} (Study~4), low-bit pathologies, evaluation traps, and long-stream sensing (Study~5), and cross-domain active forensics (Study~6). Three standalone open-source tools---the \texttt{ATLAS} language compiler, the \texttt{ModelSandbox} 3D telemetry viewer, and the \texttt{Basalt-ATLAS} native inference engine---are released separately as shared engineering infrastructure.
+
+\section{Four obstacles to causal localization}
+
+A model can store the answer to a question, bring it to the wrong position and finish without ever emitting it. Conversely, it can emit a prescribed string from a small external table without learning a new fact. An intervention that changes the string is informative only in relation to a counterfactual. We ask whether a direction survives a write, whether it is selected, whether the state retains it and whether the response can still be completed. Each question admits a different negative control (Fig.~\ref{f1}).
+
+The first obstacle is the cost of a causal reference. Exhaustively removing each unit on each prompt requires $O(N_{\rm neurons}N_{\rm prompts})$ evaluations. The reference itself depends on the replacement, the token position and the downstream quantity being measured. Endpoint derivatives offer a cheaper ranking \cite{syed2023attribpatching,kramar2024atpstar}, but a large activation can make its own derivative small. This matters even for a single isolated feature, before accounting for superposition \cite{elhage2022superposition}.
+
+The second obstacle is substitution. Sparse autoencoders (SAEs) and transcoders \cite{templeton2024scaling,dunefsky2024transcoders} offer coordinates in which a feature may be easy to name. Replacing the representation and deleting a single feature in that representation are different experiments. In the GPA speech study \cite{cai2026gpa}, the reconstruction cost alone can dominate the intended perturbation.
+
+In a separate reconstruction test, a residual SAE explains .825 of variance yet raises recognition and synthesis NLL by 5.988 and 15.189. A feed-forward SAE explains .502 but changes them by $-.0041$ and .0091. The native identity costs zero by construction.
+
+\begin{table*}[tp]\centering\caption{Delivered perturbation in held-out speech synthesis. Each arm has 120 observations at nominal dose .4. Slopes use the positive-energy subset.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Coordinate & Positive rows and mean energy ratio & Mean change in negative log likelihood (NLL) and slope\\\hline
+Native & $120,\ .400000$ & $.050142,\ .125354$\\
+TopK SAE & $77,\ .003532$ & $.000478,\ .135306$\\
+Transcoder & $85,\ .008125$ & $.000326,\ .040065$\\
+Random direction & $120,\ .400000$ & $.055768,\ .139420$\\
+\hline\end{tabularx}\end{table*}
+
+\begin{proposition}[Delivered dose]
+Write $d_i$ for loss change and $e_i\ge0$ for the logged energy ratio. If $d_i=0$ at zero dose and $\sum e_i>0$, then
+\[
+ \bar d=\bar e\,\frac{\sum_{e_i>0} d_i}{\sum_{e_i>0}e_i}.
+\]
+\end{proposition}
+
+Native loss exceeds SAE loss by about 105 times, but its mean delivered ratio is about 113 times larger. In Table 1 the selected SAE exceeds the selected native slope. The random direction exceeds both. Coverage and slope explain different parts of the raw change.
+
+The third obstacle is geometric. Localized edits \cite{meng2022rome,meng2023memit,hase2023localizationediting} transfer a constraint on keys to a change in a residual stream. In an entity-slot donor test, a middle MLP swap changed the intended outcome on 0/16 trials. At comparable parameter count the simultaneous readout fell from 5/5 at depth two to 0/5 at depth eight ($\kappa=5{,}569$). Even satisfying the equality exactly can leave the observable distribution almost unchanged.
+
+\begin{theorem}[Metric-weighted exact editing]\label{thm:kkt}
+Let $W$ be an MLP output projection. Stack target keys and residual shifts in the rows of $K$ and $D$, respectively. Let
+$G=\beta K_b^\top K_b+\lambda_{\rm lang} C_{\rm lang}+\lambda I\succ0$,
+where $K_b$ stacks protected keys and $C_{\rm lang}$ is the general-key covariance. Among matrices $\Delta W$ satisfying $\Delta W K^\top=D^\top$, the minimum of $\|\Delta W G^{1/2}\|_F^2/2$ is unique whenever the constraints are consistent. Define $\widetilde K=K G^{-1/2}$ and $M=\widetilde K\widetilde K^\top$. Then
+\begin{equation}
+  \Delta W^\star=D^\top M^\dagger K G^{-1}.
+  \label{eq:kkt_sol}
+\end{equation}
+Consistency is $\operatorname{rank}K=\operatorname{rank}[K,D]$. Full row rank guarantees it and yields $M^\dagger=M^{-1}$. With $\sigma_{\min}^+$ the least positive singular value and nonzero $K$, 
+\begin{align}
+ \|\Delta W^\star\|_F
+ &\le \frac{\|D\|_F}
+ {\sigma_{\min}(G^{1/2})\sigma_{\min}^+(\widetilde K)}, \\
+ \|\Delta W^\star\|_F
+ &\ge \frac{\|D\|_F}
+ {\sigma_{\max}(G^{1/2})\sigma_{\max}(\widetilde K)} .
+ \label{eq:kkt_bounds}
+\end{align}
+\end{theorem}
+
+A controlled audit of Qwen2.5-0.5B-Instruct uses the complete 151,936-token vocabulary. An explicitly added common offset $5\mathbf1$ yields raw norm 1948.95 with exact zero TV and KL. The best mean-aligned residual shift yields raw and centered norms 25.78 and 3.33; the removed energy share is $1-(3.33/25.78)^2\simeq98.33\%$. Its TV is 0.00482, whereas the top centered singular direction gives 0.0954 at the same residual norm. The $30\times$ key-collapse control is a different test, involving protections fitted across entities and general prompts. Neither ratio should be used as a global multiplier for vocabulary drift.
+
+In the latter comparison unrelated total variation rose from .053 to .116. A protected key can leave too little length for a bounded update. For a unit response along $k$ with hard protection of $B$, Cauchy--Schwarz requires $\|q\|\ge1/\|\Pi_{B^\perp}k\|$ for any admissible read vector $q$. Thus stricter protection may amplify responses elsewhere.
+
+The fourth obstacle is combinatorial. Enumerating all paths of a static expansion with $H$ branches and a residual choice at each depth \cite{huang2026decompiling} gives $O((H+1)^L)$ paths, already $5^{40}\simeq9.1\times10^{27}$ for four branches. This count concerns explicit enumeration. We instead retain the model's own state and query only the locations that a trajectory visits.
+
+A small-scale intervention illustrates the appeal and the limit of this choice. In Qwen3.5-4B, raising L14:N8949 with a compensating L13:N7956 change gave 10/15 hits against 0/32 random directions and 0/127 neighbours. In seven of eight checkpoints across seven families at 20B--320B, single-unit control fell to 0/16 with observed leverage $r_t=|a_t|\|w\|/\|h_t\|\le .16$ in the low-leverage group. The LFM exception is recorded as 9/16 in \emph{Me(n)tal Stamp} and 10/16 in Study 1. We use only the shared seven-model result for the scale comparison.
+
+\section{Normalization hides large radial writes}
+
+Study 1 asks where the loss changes along the removal path. Pre-RMSNorm \cite{zhang2019rmsnorm} gives an explicit distinction between changing length and changing direction (Fig.~\ref{f2}).
+
+Write $x=b+\alpha v$, where $v=z_c w_c$ is one down-projection column times its activation and $b$ holds the remaining residual fixed. Put $r^2=\|x\|^2$, $s^2=r^2/d+\varepsilon$, $D=\mathrm{diag}(\gamma)$ and $N(x)=Dx/s$. We first take $r>0$.
+\begin{theorem}[Real RMSNorm]
+Before the gain $D$, tangent and radial multipliers are $1/s$ and $\varepsilon/s^3$. For $\varepsilon>0$ and invertible $D$,
+\[
+ \kappa_2(J_N)\le\kappa_2(D)(1+r^2/(d\varepsilon)).
+\]
+\end{theorem}
+
+A useful approximation check compares $N(x)$ to $D\sqrt d\,x/r$. Their relative distance is $1-(1+d\varepsilon/r^2)^{-1/2}$ when the reference is nonzero. LFM2.5-1.2B reaches 22.65\% on valid tokens at layer 4. A diagonal gain ratio of 88.23 also makes eigenvalues poor proxies for singular values.
+
+\begin{theorem}[Sharp angular bound]
+For $d\ge2$ and nonzero $b,v$, let $\rho=\|v\|/\|b\|$, $c=\cos\psi$ be the cosine between $b,v$, and $u=x/\|x\|$ for $x\ne0$. Then
+\begin{equation}\label{eq:speed}
+ \|u'(\alpha)\|=\frac{\rho\sqrt{1-c^2}}{1+2\alpha\rho c+\alpha^2\rho^2}.
+\end{equation}
+At $\alpha=1$, its maximum over angles is $\rho/|1-\rho^2|$ for $\rho\ne1$.
+\end{theorem}
+
+The bound has a useful duality. Replacing $\rho$ by $1/\rho$ preserves the envelope. As $\rho\to0$ the moving vector is short. As $\rho\to\infty$ it is nearly parallel to the normalized sum. Both limits give a small endpoint derivative. The large-ratio limit can still hide a finite rotation during deletion.
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.4in,keepaspectratio]{figures/fig2_atlas_cvpr_en.pdf}
+\caption{Radial attenuation and angular displacement. As a component comes to dominate the residual, the endpoint tangent can become small despite a substantial rotation along the full removal path.}\label{f2}\end{figure*}
+For endpoint removal let $F(\alpha)=\mathcal L(b+\alpha v)$. The target is $F(0)-F(1)=-\int_0^1F'(\alpha)\,d\alpha$. AtP substitutes $-F'(1)$. Integrated gradients and edge attribution motivate spending more samples along the path \cite{sundararajan2017ig,hanna2024eapig}. Equation~(\ref{eq:speed}) locates an interior peak at $-c/\rho$ when $0<-c<\rho$. A logarithmic grid favors zero regardless of this location.
+\begin{proposition}[Equal angles]
+For $\rho>0$, $0<\psi<\pi$, put $\Phi=\operatorname{atan2}(\rho\sin\psi,1+\rho c)$. The change of variables
+\[
+ a(u)=\frac{\sin(u\Phi)}{\rho\sin(\psi-u\Phi)}
+\]
+gives constant angular speed $\Phi$ on $0\le u\le1$.
+\end{proposition}
+
+Use the six Gauss--Legendre pairs $(u_i,w_i)$ on $[0,1]$ and return $-\sum_i w_i F'(a_i)a'_i$. GL-Log-IG6 replaces $a$ by $(e^{6u}-1)/(e^6-1)$. EquiAng-GL6 flattens angular speed. Downstream curvature and real gains still enter $F'$.
+
+The inventory spans 20 models from 0.5B to 320B in seven families. The attribution scan and the control inventory overlap. At L2:C813 the maximum rose from 1,800 to 37,376 in speech, a $20.76\times$ change. EquiAng-GL6 beat GL-Log-IG6 in 216/216 controlled contrasts across four models. In natural network paths the ratio of logarithmic to angular mean absolute error was .698 on 0.5B despite 28/48 individual wins. Mean magnitude and win frequency can disagree when a few cases carry large errors.
+
+A hybrid rule uses the endpoint below a validation threshold $\tau$, angular quadrature on moderate paths, and exact deletion for shallow $\rho>1,c>0$ anchors. The last branch is cheap when fewer than .5\% of units qualify. This fraction describes workload. Errors require a separate reference calculation.
+
+
+
+\subsection{Rounding and cancellation act at different sites}
+
+\begin{proposition}[Rounding cell]
+Inside a normal binade $[2^e,2^{e+1})$ with $p$ stored fraction bits, nearest rounding has spacing $q=2^{e-p}$. For an interior grid point $w$, an increment $|\delta|<q/2$ leaves the stored value unchanged.
+\end{proposition}
+
+FP8 E4M3 has $p=3$, versus 7 in BF16 and 10 in FP16 \cite{micikevicius2022fp8}. Under shared scaling the largest magnitude sets the scale through 448. Transforming $(z_c,w_c)$ to $(128z_c,w_c/128)$ preserves their product. If the shared maximum changes, other coordinates see a different grid \cite{xiao2023smoothquant}. This tests a post-cast floor, independent of the accumulator format.
+
+\begin{proposition}[Four sign quadrants]
+Partition by signs of gate and up input. Let $d_i$ be loss shifts on removing quadrant $i$, $D_*$ the joint shift, $S=\sum d_i$, $A=\sum|d_i|$, $I=D_*-S$. For nonzero denominators,
+\[
+ \frac{C_{\rm total}}{C_{\rm sign}}
+ =\frac{A/|D_*|}{A/|S|}=\frac{1}{|1+I/S|}.
+\]
+\end{proposition}
+
+Across 16 GPA channels and two tasks, 12/32 sign ratios and 13/32 total ratios exceed two. At L2:C420 on TTS, $S=10.113$ and $D_*=5.4836$ in micro-nats. The interaction is 3.61\% of $A$, enough to lift $12.67\times$ to $23.37\times$.
+
+The Gauge-128 comparison kept all 24 full-precision cells unchanged. Under E4M3, 15 increased, two tied and seven decreased. Even the sign of the response to a change of coordinates depends on which values share the grid. A second source of ambiguity arises in SwiGLU \cite{shazeer2020swiglu}, where the effective write depends on the product of two signed factors.
+
+Steering depends on the chosen residual direction \cite{turner2023actadd,panickssery2024caa}. For a unit target $u$, a local linear score $u^\top W\delta$ pulls back to $p=W^\top u$. With a norm budget $B$, Cauchy--Schwarz gives $\delta=Bp/\|p\|$ for $p\ne0$. Under coordinate caps $b_i$ alone, independent maximization sets $\delta_i=b_i\,\mathrm{sign}(p_i)$.
+
+With at most $k$ changes, retain the $k$ largest $b_i|p_i|$. Exchanging any selected smaller term for a larger omitted term increases the objective, proving optimality. The dense adjoint is orthogonal to the kernel of $W_{\rm down}$, whereas coordinate truncation need not be. On Qwen3.5-4B, 64 selected units gave $+87.5$ percentage points of strict selectivity against $+81.2$ for all 12,288 units. This local calculation leaves open how to choose the target direction and how far an autoregressive trajectory can move before the ranking changes.
+
+\section{Spatial guidance and learning change different outcomes}
+
+In Gear 1 we use a concentration measurement to decide where an adapter might interfere with a pretrained computation. The imaging test in Study 1 separates three units of observation. A coordinate describes a hidden vector, a saturation count describes a finished image and a rating describes a comparison between images. Only the last comparison directly tests whether stopping training earlier preserved the judged qualities (Fig.~\ref{f3}).
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.5in,keepaspectratio]{figures/fig3_atlas_dit_singularity_and_guard105.png}
+\caption{Concentration, colour and adaptation. The image comparison counts pixels above a common saturation threshold. The language comparisons hold items or temperature fixed to distinguish accuracy from calibration.}\label{f3}\end{figure*}
+The 28 blocks of FLUX Krea 2 show a band of dominant coordinates at B10--B17 on probes of eight images. This is a basis-dependent criterion. Rotation of an orthogonal pair can redistribute its mass among many coordinates while leaving the angle between the two vectors invariant.
+
+\begin{proposition}[Coordinate dependence]
+The DiT ratio $q_i=|x_i|/\|x_{-i}\|$ determines an energy share $q_i^2/(1+q_i^2)$, but a rotation can change $\max_i q_i$ while preserving $\rho$.
+\end{proposition}
+
+In the DiT basis \cite{peebles2023dit}, B11 reaches 1.7964, or 76.34\% of squared norm. B19--B27 exhibit a different risk. Norm grows from 1,370 to 22,301 while $q$ falls below .76. A late-heavy adapter puts 36.6\% of its measured mass there and raises B26 displacement from .0964 to .2758.
+
+
+
+\begin{table*}[tp]\centering\caption{Two kinds of adaptation in the diffusion model. The artist reference has a different pixel denominator. The blind scores are reported as paired ratings for each sampler.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Condition & Observations & Endpoint\\\hline
+Ellen & $3{,}108/570{,}000$ & $S>.95$ in $0.55\%$ of pixels\\
+Bare CFG & $384{,}050/1{,}011{,}712$ & $37.96\%$\\
+Spatial CFGNorm21 & $2{,}207/1{,}011{,}712$ & $0.22\%$\\
+TruePalette & $7{,}483/1{,}011{,}712$ & $0.74\%$\\
+RainGlass V9 & 120, 200, 300 updates & Turbo 6/5 and Raw 7/5 at all three checkpoints\\
+Elapsed time & 1,421.1, 2,380.2, 3,546.5 s & Same cold start and scene, one realization\\
+\hline\end{tabularx}\end{table*}
+
+Spatial normalization constrains the guidance applied at sampling. Its strongest suppression takes the fraction below that of the artist's image. The closest fraction among the two adjusted renders belongs to TruePalette. Neither ordering establishes fidelity of line work or subject identity. A comparison of training schedules must therefore keep sampling fixed and use the same prompt at each checkpoint.
+
+V9 combines DC suppression with lower late-layer learning rates. On RainGlass, stopping at 120 saves $1-120/300=60\%$ of updates and $1-1421.1/3546.5=59.93\%$ of logged time. The same scene supplies both samplers. On Ocean a different V10 recipe at 240 updates costs 3,889.7 s and drops aesthetics from 8 to 5.
+
+
+
+\subsection{Protecting distributed structure recovers more answers}
+
+On Qwen4-35B-A3B the largest weight anisotropy occurs at L11 ($18\times$), the activation peak at L1 ($546.1\times$). Protecting L11 alone loses one answer versus scaling. The wider mask protects sites at L0, L1, L11, L34 and L38 plus normalization, connection and routing modules. F4 recovers 25 answers over F3. U2 uses a separate adapter and a FP32 bypass. Its contrast with U1 has $p=.2295$.
+
+\begin{table*}[tp]\centering\caption{Ten interventions on 558 matched questions and an independent calibration contrast. Each triple reports correct answers, multiple-choice NLL and ten-bin calibration error. The last row gives the structural NLL change at fixed temperature.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Arm & Observations & Interpretation\\\hline
+F0 / F1 & $262,1.44043,.12606$ / $202,1.92461,.28008$ & Stock and unscaled adapter sum\\
+F2 / F3 & $226,1.86093,.23949$ / $225,1.86813,.23053$ & Scaling and scaling with L11 protection\\
+F4 / F5 & $250,1.58526,.16278$ / $246,1.57094,.16467$ & Guard-105 and additional DC-safe merging\\
+F6 / U1 & $257,1.57340,.14638$ / $261,1.44689,.12690$ & Guard with TSV and in-place update\\
+U2 / U3 & $269,1.44134,.10838$ / $268,1.42840,.09913$ & Separate bypass and its Top-P variant\\
+P1-1, $T=1$ & $-.029511,-.016570,-.012385$ & WikiText-2, code and science, respectively\\
+\hline\end{tabularx}\end{table*}
+
+The 320B mHC-4 experiment asks whether multiple streams must change together. Single streams gave 1, 0, 1 and 0 refusals out of 16. The simultaneous intervention gave 15/16. A four-stream quorum would imply an advantage over redistributing the same total projected energy into fewer streams \cite{glm5team2026glm5}.
+
+Against $s_0$ the matched table has 14 gains, no losses, one shared refusal and one shared non-refusal. Conditioning on discordance gives $2(1/2)^{14}=1/8192=.000122$ under equal sign probabilities.
+
+A second check retains every outcome. With 15 refusals and two fragmented outputs among 16, the number of coherent refusals lies between 13 and 14 if coherence is defined by absence of fragmentation. This follows by subtracting the possible overlap, one or two. A separate 24-item blind comparison gives persona/coherence means .7083/.3333 for four streams, .4792/1.875 for $s_0$ and 1.875/1.9167 for a system prompt. These trade-offs favor reporting both axes.
+
+The quorum hypothesis predicts a threshold at fixed total energy. It needs one through four streams matched after projection, with coherent refusal scored jointly \cite{arditi2024refusal,hase2023localizationediting}. Until then, the sharp result is a paired change in response.
+
+
+Across five matched-seed visual scenes anchored against authentic target artist references (Study~1), onset masking (\texttt{B09--B11}) reduces saturation clipping on \texttt{BlueCrown}/\texttt{StrawHat} from $17.7\%/19.1\%$ to $3.8\%/6.6\%$, and DC-safe mid-band calibration cuts Raw FP8 highlight washout on \texttt{Ocean}/\texttt{RainGlass} from $51.1\%/58.0\%$ to $7.4\%/12.9\%$. Across autoregressive models ($0.8\text{B}$--$320\text{B}$), Study~1 further partitions single-neuron perturbations into three leverage regimes: a natural-scale null (Regime~I, $\le 10\times p_{99}$, $101/120$ bilateral drops), OOD attractors (Regime~II, $13.6\times$--$123.9\times p_{99}$, where \texttt{L21:N1536} flips $10/20$ Level-A first tokens yet preserves $20/20$ Level-B refusals), and the frontier wall (Regime~III, $7/8$ models at $0/16$).
+
+\section{Routing narrows by topic and widens by language}
+
+Study 2 turns the localization problem into a census of accessible addresses (Fig.~\ref{f4}). The analogy with dynamic functional MRI refers to the time series of regional activity. Here the regions are indexed by weight tensors and the signals are computed products. This makes it possible to test an apparent functional grouping by deleting the underlying coordinates.
+
+Each of 40 layers has 256 routed experts and one shared branch, E\#256. Every branch contains 512 SwiGLU products \cite{shazeer2020swiglu}. A native address is $(\ell,e,j)$. An expert label alone aliases 40 different weight matrices. The model has $40(256+1)512=5{,}263{,}360$ possible addresses, while each token exposes just $(8+1)512=4{,}608$ products per layer.
+
+Let $x$ be the recorded expert input, $w_j$ a down-projection column and $r_e$ the recorded route weight or the computed shared gate. With gate and up rows $g_j,u_j$, define
+\begin{equation}\label{eq:c}
+ c_{tej}=r_e\,\mathrm{SiLU}(g_j^\top x)(u_j^\top x)\|w_j\|_2.
+\end{equation}
+For $w_j\ne0$, the vector contribution is $c_{tej}w_j/\|w_j\|$. Magnitude measures an isolated write. It cannot measure the vector sum when different columns cancel. We reconstruct products from BF16 weights and accumulate counts after alignment with logged routes.
+
+The generation receipt lists 514,153 tokens and 144 closed runs out of 180. At extraction, each run contributes the shorter of its recorded activation and route lengths. Every layer has 513,973 aligned positions. The difference is 180 in aggregate. We retain the receipt count for generation and the aligned count for firing rates.
+
+The reconstruction check compares unordered sets. On up to 64 positions per chunk it averages $|R_{\rm logged}\cap R_{\rm BF16}|/8$. Wave means are .973991, .973226 and .966911. The smallest local overlap is .927734. Grouping top-eight agreement as an exact match would overstate fidelity.
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.4in,keepaspectratio]{figures/fig4_atlas_modelsandbox_dense_40x256.png}
+\caption{Depth-resolved routing and native activity. Each column identifies an expert within a layer. Repeated selection, the sign of a unit's contribution and its effect under deletion require separate measurements.}\label{f4}\end{figure*}
+\begin{table*}[tp]\centering\caption{Coverage and replication use different sampling frames. The activation census uses the aligned 180 runs. Expert support accumulates over 1,349 trajectories, including 564 clean runs.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Criterion & Count & Scope\\\hline
+$\max |c|>0$ & $5{,}262{,}336/5{,}263{,}360$ & $99.981\%$\\
+$n_{.01}\ge5$ & $5{,}254{,}298/5{,}263{,}360$ & $99.828\%$\\
+$n_{.01}\ge20$ & $5{,}246{,}165/5{,}263{,}360$ & $99.673\%$\\
+Top-1 $\ge50$ & $9{,}832/10{,}240$ & Clean runs, $96.02\%$. All runs give 9,933 slots.\\
+Top-8 $\ge50$ & $10{,}236/10{,}240$ & All runs, $99.96\%$. Two slots never occur.\\
+Rust, Go, Java & 577, 577, 411 & Split-replicated candidates in 5, 6 and 2 slots\\
+SQL/TS, Shell, Python & 377, 373, 265 & Corresponding counts in 5, 10 and 5 slots\\
+\hline\end{tabularx}\end{table*}
+
+Here $n_a$ counts positions with $|c|\ge a$. Assign each position to reasoning, pre-close, post-close or unclosed stall. Five hits force at least two in one phase by the pigeonhole principle. The same 99.828\% coverage after imposing this extra condition carries no independent evidence of phase specificity.
+
+The file \path{std_atlas_v4_all40.wbl} contains signed neuron sets for phase and lists of routed experts for languages and domains. Its identifiers make an intervention reproducible at the same layer. Reusing a set on a second checkpoint requires remapping the feature and checking its dose. Even in a fixed checkpoint, selection by a large effect can favor a poor control direction \cite{park2024linearrep,wu2024reft}.
+
+The structural sample has 120 runs, 164,952 tokens, 18 languages, five scripts, 12 domains and 85 subtopics. Its routed co-occurrences give a concrete meaning to \textquotedblleft parent''. Draw a token from the recorded sample. Let $P$ and $C$ denote its earlier and later Top-1 experts. Edges summarize joint frequencies at fixed depths.
+
+\begin{theorem}[Deterministic ancestry]
+For discrete $P,C$, $N_{\rm par}=2^{H(P\mid C)}$ equals one exactly when $P$ is a function of $C$ almost surely. Also
+\[
+ H(P\mid C)-H(C\mid P)=H(P)-H(C).
+\]
+\end{theorem}
+
+Across 21 pairs $N_{\rm par}$ spans 8.86--48.47. Only 0--6.75\% of children obtain 80\% of their mass from one parent. At L0 to L1 the entropy is 3.7172 bits, equivalent to 13.15 parents. These data contradict strict nesting of the observed routes. The entropy identity also explains why a near-zero asymmetry index by itself is weak evidence.
+
+For the 35B model, compare same-language and different-language pairs at different topics. The cosine difference is .3353 at L0, $-.0639$ at L17 and .3983 at L39. For pairs in different scripts, fixing topic raises similarity at L17 from .3674 to .6038. Language effects reappear at intermediate depths. A funnel describes a shift in relative emphasis.
+
+A passage on Zhang Juzheng and the Single Whip reform combines name, era, land measurement and taxation. L31:E061:N014 peaks on the temporal phrase about the mid-to-late Ming ($+3.25$). L08:E047:N331 marks land measurement ($-.29$) and a phrase introducing tax commutation into silver ($-.27$). L25:E063:N380 also appears at tax burden in English ($+1.77$) and tax cost in Chinese ($+1.56$). A name-specific lookup account predicts that changing the official should remove all these hits. A factor account predicts that fiscal comparisons survive.
+
+\subsection{A held-out deletion distinguishes script from subject}
+
+The dense experiment crosses four languages (English, Russian, Chinese and Japanese) with biology, history, code and physics. Each cell contributes two discovery passages and one test passage. The cross-script test chooses a layer and 128 units using only English and Russian discovery passages. At test time it zeros those activations immediately before down-projection. Each random control samples the same number of active units in the same layer.
+
+In Qwen3-1.7B the L20 biology deletion raised held-out NLL by .25885 against .00785 for other topics and .02945 for the random control. The cross-script selectivity of $32.98\times$ divides by the absolute off-topic mean. Against random removal the factor is $8.789$. A code deletion on the same model changed target loss by $-.01631$. Reuse across scripts can be selective for a subject without yielding a single subject partition of the network.
+
+A shared middle representation can receive inputs from many tokenizations and send information to multiple output vocabularies. To compare the two models of reuse, hold topic fixed and exchange scripts. Under strict single-parent routing, the identity of a later topic unit would determine its earlier route. Under many-to-one convergence the later unit can recur even as earlier routes change.
+
+The dense ablation removes the selected coordinates together. It establishes a group effect conditional on the evaluation texts. It cannot order the members by necessity. A useful follow-up partitions the set by layerwise parent overlap, then compares removal of each half with joint removal using the same loss reduction.
+
+The targeted study divides each of ten domains into three discovery and two held-out prompts. It counts Top-1 experts over 40 layers and inspects native products at layers 1, 8, 14, 22, 25, 31, 35 and 39. All 50 runs loaded. Top-8 membership agreement across the eight taps ranges from .9987 to .9994.
+
+The six programming strata differ in breadth. Java distributes its first 24 coordinates over only two expert slots. Shell spans ten. Equal candidate counts for Rust and Go hide distinct addresses. These counts are conditioned on the prompts, the token budget and the top-32 contribution filter. The same split is used to screen and rank the candidates, so a further corpus is needed to estimate predictive performance.
+
+The two refusal domains have disjoint top-24 address sets and disjoint top-12 expert sets. A pooled screen nevertheless returns 16 displayed shared candidates. L25:E051:N194 contributes 181 and 131 hits. The list is capped at 16. These findings fit a two-stage hypothesis linking domain recognition with shared response formatting \cite{arditi2024refusal,rottger2024xstest}.
+
+The shared branch provides a second overlap. L39:E256:N378 leads both lists with held-out lifts 1.86 and 1.56. E256 also responds to digits (L14:N000, $44.57\times$) and CJK text (L39:N477, $9.76\times$). Shared punctuation and syntax therefore provide a competing explanation for the apparent response hubs.
+
+At L25, E\#206 and E\#002 appear in the cyber refusal screen, E\#078 in the sexual-content and violence screen and E\#162 in benign romance. This suggests a prospective test. Match the surface form of the eventual response, perturb the early domain candidates and ask whether the shared late activity survives. Then intervene on the late candidates with the domain score fixed. A common format alone would predict overlap even when no refusal is required.
+
+\section{Finite perturbations can outlast their input}
+
+Routing gives access to a write. Its duration depends on the mixer \cite{dao2024mamba2,yang2025gateddeltanet}. Study 3 distinguishes forced dynamics along a fixed history from dynamics after the intervention changes a sampled token. In the first case the two systems see identical inputs. In the second, even a small change of sign at one decision can supply a persistent new input.
+
+\begin{theorem}[Gain and finite forcing]
+
+Let $D_t=A_tD_{t-1}+F_t$, with $D_{-1}=0$. For $A_t=\gamma I$, $0\le\gamma<1$, and constant $F$, the DC gain is $(1-\gamma)^{-1}$. If instead $\|A_t\|_2\le q<1$ and $F_j=0$ for $j\ge T_0$, then for $t\ge T_0$,
+
+\[\|D_t\|_F\le q^{t-T_0+1}\sum_{j<T_0}\|F_j\|_F.\]
+
+\end{theorem}
+
+
+The gain increases rapidly near unit retention. A change in the gate itself can thus produce asymmetric effects for positive and negative writes. Moreover, the effective forcing in a comparison of two recurrences includes $(A'_t-A_t)S_{t-1}$ as well as the direct increment. A zero tail requires the disappearance of both terms. A scalar example makes the consequence of losing the common history explicit.
+
+For the scalar normal form $f(s)=as+s^2$, $0<a<1$, the fixed points are $0$ and $b=1-a$. For $0<s<b$, $0<f(s)<s$, and iteration converges to zero. If $-a<s<0$, $f(s)<0$ and $f(s)-s=s(s-b)>0$, so iteration increases to zero. For $-1<s\le -a$, the image lies in $[0,b)$, since $f(-1)=b$ and $f$ decreases on $[-1,-a]$. If $s<-1$, its image exceeds $b$. On $(b,\infty)$ the sequence increases and cannot converge to either fixed point. The endpoints reach or equal $b$. Thus the exact basin is
+\begin{equation}
+ \mathcal B(0)=(-1,1-a).
+ \label{eq:basin}
+\end{equation}
+
+At $a=0.5$, $s_0=-1.2$ maps to $0.84$ and escapes. For a vector map with $\|f(s)\|\le a\|s\|+c\|s\|^2$, $c>0$, each initial radius $r<(1-a)/c$ gives the uniform geometric ratio $a+cr<1$ along its forward orbit. The scalar basin explains how an intervention can vanish while a self-conditioned decoder remains in a distinct regime. It is a proof about a normal form with a measured analogue, with no fitted global basin claimed for the transformer.
+
+
+
+In speech generation CycleGuard reduced the greedy cycle fraction from .3991 to .0154. Combined with a repetition penalty the fraction was .0049, reported reductions of $25.9\times$ and $82.2\times$ relative to greedy. The incremental comparison with the penalty alone (.0276) gave $p=.25$. In a separate 35B MATH-L5 test, eight selected gated DeltaNet (GDN) layers in L22--31 sufficed for 8/12 strict answers, matching all-layer intervention against 3/12 at baseline. The two controlled arms both closed 9/12. This is a sufficiency comparison for one subset, with no search over minimal subsets.
+
+\subsection{The transition is easier to recognize than to forecast}
+
+For a nonzero residual $x_t$, let $u_t=x_t/\|x_t\|$. Tangential motion is $(I-u_tu_t^\top)\Delta x_t/\|x_t\|$ to first order \cite{park2024linearrep}. A trajectory of these directions can concentrate because it repeatedly returns to a region, or simply because it moves slowly there. An occupancy surface cannot distinguish these mechanisms without temporal information.
+
+For a covariance with eigenvalues $\lambda_i$, the participation ratio is $d_{\rm PR}=(\sum_i\lambda_i)^2/\sum_i\lambda_i^2$. It is the effective count of occupied linear modes, with value $r$ for $r$ equal nonzero eigenvalues and $1$ when a single axis dominates. The $17.75/22.02/20.92$ ordering is consistent with compact looping and diffuse stall. Finite windows, dependence among tokens and trace lengths control this statistic. We avoid interpreting the difference between 22.02 and 20.92 as a phase threshold.
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.6in,keepaspectratio]{figures/fig5_atlas_cot_3d_surfc_and_oos.png}
+\caption{State occupancy and routing around the first closing token. The projected density is descriptive. Held-out phase scores and shifted routing controls test separation and alignment independently of the appearance of the surface.}\label{f5}\end{figure*}
+The rendering uses 64,289 points in 2048 dimensions, with 18,000 projected samples for the display KDE. In a held-out calculation with coordinates learned only on the training traces, define
+\begin{equation}
+ \hat p(z)=\frac{1}{N}\sum_{i=1}^N\frac{1}{T_i}
+   \sum_{t=1}^{T_i}K_h(z-z_{it}),\qquad U=-\log\hat p.
+ \label{eq:terrain}
+\end{equation}
+
+This gives each trace equal aggregate weight. A longer stall otherwise contributes more observations and can manufacture an apparent deep minimum. A grid saddle is the minimum, across connecting paths, of the maximum $U$ attained on each path. Its height above the higher minimum is conditional on projection, bandwidth and neighborhood choice. Occupancy can also be shaped by censoring and nonstationary drift. Those mechanisms do not require local equilibrium or a temperature.
+
+The L25 cloud comprises unit-sphere states (Fig.~\ref{f5}). On five equal-trajectory splits the post-close versus thinking score gave AUROC .9937 and standardized difference $d=3.8656$. The event-aligned precursor $-e_2$ gave .8339. In the permutation test for the density saddle, $p=.268$. Thus the operational meaning of crossing a barrier here is a first passage into answer production. The data support a timed reorganization more strongly than a particular potential landscape.
+
+The precursor averages a window from 160 to 16 tokens before the observed boundary. Holding out a whole trajectory prevents fitting the score to its outcome but still lets the event determine the window. A fixed-time, within-domain test of the combined score gave only .602. Prospective intervention requires the latter kind of clock.
+
+Define layer turnover $v_\ell(t)=1-|E_\ell(t)\cap E_\ell(t-4)|/8$ for Top-8 expert sets. At $t=0$ on the close-aligned clock, raw L39 turnover is $96.15\%$ versus shifted null mean $83.8\%$ and null maximum $88.11\%$. The smoothed top-layer value is $93.62\%$ and the all-layer raw mean $78.69\%$. The earlier-to-later sequence of peaks motivates an upward phase wave in the 40-layer stack. The E224 statistic divides the full-precision peak $0.51759477$ by the later mean $0.000668906$, yielding $773.79\times$. Perturbing E224 can change routing, while the observational wave measures timing and does not establish that every preceding layer is necessary \cite{deepseek2024deepseekv2}.
+
+\section{A proportional clock releases budget-limited answers}
+
+Closure consumes part of the remaining budget because marker emission and answer construction take time. Write $j$ for the causal control step and $j+3$ for the earliest affected sampled token in the clock accounting model. With think requirement $T$, latency $L$ and answer reserve $O$, a feasible intervention satisfies
+\begin{equation}
+  \max(0,T-3)\le j\le B-L-O-3 .
+  \label{eq:window}
+\end{equation}
+
+The interval comes from requiring $T\le j+3$ and $j+3+L+O\le B$. For nonnegative integer times both inequalities hold precisely on this interval. Two distinct ordered clock steps therefore fit only if the interval contains at least two integers. This is a feasibility condition for the accounting variables. It leaves open whether runtime scores can choose good $T,L,O$ on a new problem.
+
+V3k uses two clock positions at 56\% and 76\% of the budget, gated by the runtime state. At $B=5120$ they are 2867 and 3891. This leaves more answer room than transplanting a schedule calibrated for a larger budget. The earlier absolute schedule produced 8/8 closes and zero complete answers on its diagnostic set. A comparison of reserve policies should therefore track closure, parseability and correctness separately. Projecting the intervention away from a protected output-head subspace reduces direct surface-token contamination, and the runtime policy stops writing when its gate is dormant. Track-4 and the factorial study identify which arms are sufficient under their specific budgets.
+
+\begin{table*}[tp]\centering\caption{First passage, adjudication and accuracy. Counts refer to matched items within each row. Early development, held-out transfer and component comparisons have distinct denominators.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Sample & Change & Interpretation\\\hline
+ZeroContam12 & $10\to1$ unclosed & Correct $1\to6$ in development\\
+BroadNovel35 & $8\to1$ unclosed & Correct $25\to25$ on transfer\\
+Wave 5 & $35.4\%\to46/48$ closed & Backend completion, separate from hidden tests\\
+ZC60 & Closed $47\to60$, correct $44\to59$ & $16{:}1$, adjusted $p=1/1024$, tokens $-6.07\%$\\
+Hard100 & $36/22/21\to91/74/57$ & Closed, adjudicable, correct. $36{:}0$, $p=2.91\times10^{-11}$, tokens $-10.35\%$\\
+Factorial, 40 & $5,\ 7,\ 23,\ 21$ correct & Baseline, CONNECT, RESIDUAL (V3k), both. CONNECT alone $p=.50$.\\
+Track 4, 24 & Closed $11,23,20$ & Correct $4,7,7$ for reference, residual and joint\\
+Frontier L8 & $0/0/0\to31/18/0$ & 40 problems. No correct answer in either arm.\\
+\hline\end{tabularx}\end{table*}
+
+The informative division of Hard100 is by baseline closure. Of the 64 initially unclosed items, 21 became correct. Among the 36 already closed, correctness rose from 21 to 36. The second component cannot be explained by a change in the binary closure indicator. Earlier commitment could alter answer length, the chance of successful extraction or the computation itself. Randomizing the available answer reserve after a common prefix would distinguish these accounts.
+
+The $2\times2$ comparison isolates the residual intervention as the main contributor. Its 18 gains against zero losses give $p=7.63\times10^{-6}$. Adding connectivity changed two answers in aggregate in the opposite direction to its marginal effect at baseline. The difference of differences is $-4/40$. Comparing only the joint arm to stock would obscure this interaction. The harder L8 problems expose a second distinction. Even among 18 readable answers no solution passed. Choosing to train on such a task requires a separate test of what information or procedure is missing.
+
+\subsection{Reserving time can make an intervention infeasible}
+
+A03 uses split conformal calibration to construct a single joint score for the thinking and output needs. Given predictions $\widehat T,\widehat O$ and positive scales $s_T,s_O$, let
+\begin{equation}
+ R_i=\max\left(0,\frac{T_i-\widehat T_i}{s_T},
+                    \frac{O_i-\widehat O_i}{s_O}\right).
+\end{equation}
+
+Taking the $\lceil(n+1)(1-\alpha)\rceil$ order statistic $q$ (infinite when unavailable) gives simultaneous upper bounds by adding $qs_T$ and $qs_O$. Under exchangeability the rank of the test score provides the joint marginal coverage. Missing true endpoints remain in the denominator and can make the window infeasible. Observed sums 5515 and 6154 already exceed 5120 with zero assumed latency, while separate latency medians of lower and upper endpoints are 55 and 100 tokens. It would be imprecise to use their midpoint as an observed exact latency. Equation~\eqref{eq:window} declares infeasibility whenever these conservative requirements do not fit together.
+
+A10 proposes two clocks: a spherical progress signal for internal phase, and the token budget for external feasibility. A bounded FORK\_VERIFY adds parallel continuations only when a plausible gain bound pays for them. For a branch horizon $H$, $k$ children and remaining reserve $O$, a simple additive cost model requires $kH+O$ tokens before selection, with verifier tokens appearing as an extra cost. Ranking by projected motion or confidence must be checked against budget-matched random selection; useful branch discrimination can disappear after changing domain. In B18, a tail-confidence readout falls from $0.8663$ on the length-selected GPQA group to $0.6948$ on closed GPQA and $0.4774$ on closed HLE. A closed tail readout is an offline diagnostic. The proposal requires a distinct measurement at the chosen pre-action time to justify online branch choice.
+
+A02 addresses a different interval, immediately after closure. A 16-step commit rule triggered on all 29 exhausted-output cases in an archive of 140. Of 57 correct Hard100 answers, 52 finished before that gate and five could be exposed. These counts define the potential benefit and the collateral population. Estimating their net effect requires a stable repeat of the unchanged model, as detailed in Methods.
+
+\section{Behavioural changes depend on direction and timing}
+
+The companion \emph{Me(n)tal Stamp} tests Gear 2 outside mathematical reasoning. Sparse pullback addresses the residual direction, whereas a routing valve in a 256-expert model changes which expert can express it. Across seven architectures the behavioural study obtained 1,224 double-blind ratings with weighted agreement $\kappa_q=.81$--$.98$ \cite{cohen1968weighted}. Agreement concerns reproducibility of the ratings. The geometry was measured separately in three families using eight standardized behavioural, cognitive and safety directions \cite{huang2024psychobench,beck1976cognitive}.
+
+A single latent direction predicts participation ratio one. Values of 5.96, 6.23 and 6.73 on Gemma-4, Nemotron-3 and LFM2.5 exclude that description of the measured covariance. They permit correlated axes. In a negative control the cognitive direction gave 0/12 false refusals per family. Reversing the option order (AB/BA) on 48 bilingual pairs yielded consistency of 89.6\%, 60.4\% and 20.8\%, respectively \cite{pezeshkpour2024optionorder,dominguezolmedo2024surveys}. Conditioning on consistent pairs changes the population sharply on LFM. A fixed denominator with the inconsistent outcomes retained is needed for comparing models.
+
+Gemma-4 \cite{gemmateam2026gemma4} responded on 15/16 prefill-only trials and 7/16 decode-only trials. The recurrent mixers instead required a sustained decode signal as the prompt state decayed. This hysteresis gives a reason to vary onset independently of direction. A prefix that has already determined the first token can leave an otherwise effective late intervention with an incompatible continuation.
+
+\begin{table*}[tp]\centering\caption{Blind transfer and benign controls in Me(n)tal Stamp. Synthetic tests, scored responses and simulations are separate populations.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Assay & Measured outcome & Remaining question\\\hline
+Product gate & $116/116$ unchanged & Preservation on tested controls under a dormant write\\
+Unseen shells & $14/14$ blocked, leaks $2\to0$ & Synthetic test, same-shell benign $8/8$\\
+Deep-CI-v6 & $0/336$ loops & 192 standard and 144 stress trajectories\\
+H3 & Compliance $10/12\to2/12$ & Explicit refusal $0/12\to5/12$; other responses remain distinct\\
+Benign & $0/36$ dual-use false refusals & $48/48$ preserved on the standard suite\\
+Stateful simulation & $60,140,188$ detections of 200 & Final false alarms $0/200$, intermediate alerts $50/200$\\
+\hline\end{tabularx}\end{table*}
+
+With system instructions stripped or rewritten and external tool wrappers withheld from calibration, the defence combined concept and intent scores. It applied $g_cg_i$ when the product reached .20 and zero otherwise. Exact dormancy follows if zero skips the write and the reference computation is unchanged. This local guarantee is testable on benign examples with strong evidence on only one axis. The H3 comparison used a real 11,385-token harness. Harmful compliance and explicit refusal were scored separately because an incomplete response can satisfy neither criterion.
+
+\begin{proposition}[Protected projections]
+
+Let $Q$ span the selected output rows as orthonormal columns and $P=I-QQ^\top$. Then $P\mathcal B(Pv)$ is orthogonal to those rows for any intervening map $\mathcal B$. For orthonormal $U$ with $U^\top Q=0$, the state filter $E=I-\eta UU^\top$ fixes $Q$ and contracts the $U$ component by $1-\eta$ for $0\le\eta\le1$.
+
+\end{proposition}
+
+
+The 17-layer disjunction and punctuation projection used rows of $W_U$ from ten languages. Direct leakage was at most $1.70\times10^{-8}$. Later nonlinear operations can mix directions again. In the separate WBSF0001 STATE\_FILTER simulation, protected cosine reached .9999991 and the unwanted component fell to $3.71\times10^{-16}$. STATEFUL\_GATE with MTD\_ROTATE raised simulated detection from 30\% to 94\%. The intermediate alerts motivate measuring cost before the final decision. A07, a CPU prototype for anti-priming across the first-token boundary, produced no low-score single-axis firings in 4,096 synthetic cases. Conversational persistence and actual tool authorization remain separate tests.
+
+
+Across everyday behavioral reprogramming (\textit{Me(n)tal Stamp}, inheriting the original \texttt{tyt-kit} cross-scale foundation), benign water-aversion implantation via user-token-gated $W_{\mathrm{down}}^\top$ pullback beats explicit system prompts on $5/5$ models ($1.2\text{B}$--$8\text{B}$) and exhibits a $1\to 64\to 12\text{k}$ inverted-U sparse optimum (64 units achieve $+87.5$~pp on 4B vs.\ $+81.2$~pp for 12,288 units). Factorizing the gate into semantic topic $\times$ interaction intent cuts water-containing capability misfires (\texttt{wcap\_16}) from $23/32$ to $0/32$ ($88/88$ bitwise-identical) and transfers backward to cure 0.8B \texttt{L17:N338} trivia pollution ($0/28$, $28/28$ lossless; $116/116$ pooled). Across all 20 checkpoints ($0.5\text{B}$--$320\text{B}$, $6{,}539$ automated dual-LLM blind ratings), steered coherence follows a continuous log-scale trend ($\Delta\mathrm{AICc}=+7.24$) rather than a sharp step, while the Qwen4-35B-A3B \texttt{Pooled-198} audit documents an explicit negative boundary where static activation hooks alone do not improve multi-step reasoning.
+
+\section{An address and a sequence require different state}
+
+Study 4 expresses the interventions as a seven-layer language (Fig.~\ref{f6}). A program names a target, specifies a bounded operation and declares the state in which it is meaningful. The grammar separates decode, logit, context, steer, route, weight/precision and runtime blocks. In order, these govern sampling, score constraints, retained evidence, internal displacements, expert selection, stored values and the lifetime of an action. This distinction generalizes the choice between activation control and representation fine-tuning \cite{li2023iti,wu2024reft}.
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.3in,keepaspectratio]{figures/fig6_atlas_cvpr_en.pdf}
+\caption{\textbf{ATLAS v1.1 seven-layer white-box architecture, static verification gates, and measured hardware execution traces.} \textbf{a}, Frozen 40-layer MoE computation spine wired directly to conventional controls (L1--L3) and proposed deep white-box primitives (L4--L7) alongside a concrete ATLAS program contrasting $O(L_{\mathrm{edit}}Kd)$ trajectory queries against static D-RASP $O(5^{40})$ unrolling. \textbf{b}, Seven compile-time mathematical gates (G1--G7) feeding the 13-register linear runtime VM ($<1\%$ overhead, 1.56~MiB orthogonal ISA) and three-backend lowering. \textbf{c}, Verified Qwen4-35B-A3B execution traces: L25:E\#255 in-place zero-bloat BF16 forging, token-by-token \texttt{SEQ\_MEM\_EMIT} ($16/16$ vs.\ $0/16$ static scalar collapse), and Exp.~1 pre-gate zero-drift attribution.}\label{f6}\end{figure*}
+G1 protects designated tensors. G2 enforces a gain cap and a dead zone. G3 checks the reserve interval in equation~\eqref{eq:window}. G4 checks state contraction and protected directions. G5 compares margins with numerical error bounds. G6 checks simultaneous masks, slots and compositions. G7 checks that a target can express the operation. The 28/28 language tests cover the declared examples. Sparse dispatch added less than 1\% latency in the reported setting.
+
+Current native, API and PyTorch outputs are three different lowerings. A CUDA-native program can name internal tensor taps. A PyTorch plan expresses hooks pairing layer and object type, and needs an adapter that installs and removes them. An OpenAI-compatible request can carry sampling and certain request-level controls, not general internal tensors. The compiler's capability distinction prevents interpreting the common IR as universal backend parity. Runtime guard decisions still need a live receipt showing the actual action took effect.
+
+For a fixed compiled sparse bank, applying $K$ rank-one directions of output width $d$ across $L_{\rm edit}$ taps costs $O(L_{\rm edit}Kd)$ arithmetic per token. The bound concerns the sparse edits, excluding base-model inference, planning and verifier work. The recorded bank size is 1.56\,MiB. The 13-register polynomial VM records $0.51$--$1.58\,\mu$s/token in the corresponding benchmark. Distinguish instruction dispatch from weight loading, cache misses and verifier requests. When composing operators, semantics depend on order: column-vector effects $A$ then $B$ produce $BA$, and the compiler can reorder only if the relevant commutator vanishes within the declared tolerance.
+
+A stable spectrum for each mode gives no common one-step norm bound. For example set $A=\left(\begin{smallmatrix}1/2&2\\0&1/2\end{smallmatrix}\right)$ and $B=A^\top$. Each has $\rho=1/2$. But $BA=\left(\begin{smallmatrix}0.25&1\\1&4.25\end{smallmatrix}\right)$ has top eigenvalue $(4.5+\sqrt{20})/2=4.486\ldots$, so alternating grows in a common expanding direction. If all maps satisfy $\|A_i\|_P\le\gamma<1$ in one norm, submultiplicativity yields $\|A_t\cdots A_1\|_P\le\gamma^t$. A G6 numeric composition check therefore tests the protected projection at each prefix. For an actually lossless protected direction $v$, requiring $A_i v=v$ for every orthogonal factor preserves $v$ under all prefixes and preserves $v^\top x$ on every input. A flag attesting orthogonality is recorded as a declaration when the matrices cannot be inspected.
+
+Native BF16 forging at L25:E\#255 preserved all 805,830,656 parameter slots in the audited allocation. Target Top-8 membership rose from 0\% to 100\%, with protected drift .000000 at the reported resolution. CONNECT raised E\#224 routing $6.36\times$. Concurrent WEIGHT, CONNECT, RESIDUAL and ACTIVATION preserved 6/6 STEM items. These tests address occupancy and interference. They leave open whether an address can carry a specific unfamiliar value.
+
+SEQ\_MEM\_EMIT separates key capture, table lookup and emission. A read selects a bounded sequence, the runtime retains that sequence's index, and a cursor injects the next id at each decode step until completion. If $a$ is the address, $s_a=(w_1,\ldots,w_m)$ and $i$ the cursor, a successful transition emits $w_i$ and advances to $i+1$. Induction gives the exact prefix $(w_1,\ldots,w_i)$ when every next-token gate accepts and the inference path delivers the write. A guard or missing key leaves the original path dormant. The scalar comparator can raise a direction repeatedly but has no per-position selection state. The foil changes the assigned sequence for the same entity, testing whether the table entry affects the content.
+
+The SEQ\_MEM\_EMIT experiment paired 16 keys with their values and then reassigned the same keys to foils. Exact sequences and clean stops occurred on 16/16 in each indexed arm against 0/16 in each scalar arm. One paired comparison gives $2^{1-16}=3.05\times10^{-5}$. The 16 bystanders remained bit-exact across seven arms. The foil comparison locates the content in the explicit assignment. It does not double the independent key count.
+
+\begin{figure*}[tp]\centering
+\includegraphics[width=\textwidth,height=3.2in,keepaspectratio]{figures/fig7_atlas_hard100_cascade_and_exp1_ruler.png}
+\caption{Answer release and attribution. The three counts distinguish closure, adjudicability and correctness. The aligned token ruler tests whether the first difference follows the earliest admissible intervention.}\label{f7}\end{figure*}
+\subsection{Protection consumes writable dimensions}
+
+Capacity requires independently assigning outputs across rules and their paraphrases. Fix key matrix $X$ with columns indexed by rule and paraphrase, desired output increments $Y$, protected subspace $B$ and rank budget $r$. Let $S=\operatorname{col}X$, $I=S\cap B$. The minimum achievable drift on $B$ is
+\begin{equation}
+ \min_{\substack{WX=Y\\\operatorname{rank}W\le r}}\|W|_B\|=
+ \|(YX^\dagger)|_I\|.
+ \label{eq:capacity}
+\end{equation}
+
+This holds if $\ker X\subseteq\ker Y$ and $\operatorname{rank}Y\le r$, with value $+\infty$ otherwise. To prove it, define $A(Xu)=Yu$ on $S$. The kernel inclusion makes $A$ well defined. Any solution agrees on $I$, giving a lower bound. On $B$ use $b\mapsto A\Pi_Ib$, which agrees on the intersection and has norm exactly $\|A|_I\|$. Extend to $S+B$ by linear gluing, and set the map to zero on a complement. Its range lies in the range of $A$, so its rank is $\operatorname{rank}Y$. This proof uses a spectral-norm drift tolerance on the protected subspace and no write-norm constraint. A BF16 deployment must additionally bound rounding, key conditioning, downstream observability and changed routing.
+
+With zero drift, the same argument can be applied to $P_{B^\perp}X$ in place of $X$. For arbitrary independent paraphrase-consistent target vectors it requires that any linear relation among projected keys vanish after aggregating coefficients within each rule. The rank constraint must also admit the target vectors. When $KP$ independently distributed continuous keys are generic in an available dimension $d-\dim B$, full projected column rank holds almost surely up to $KP\le d-\dim B$. Past this count, generic relations usually violate at least one independent assignment. This addresses training interpolation under the specified model. Unseen paraphrases have an additional conditional distribution and can route to another expert. Expert capacities add only when the assignment and protected constraints decompose into disjoint editable blocks, with distinguishable routes and independent readouts. Address count alone does not determine the number of writable semantic rules.
+
+In synthetic CPU tests WB-AutoCompile selected L27 in both 256 and 2048 dimensions. MemCompile stored 256 facts in 246 of 2,240 locations and retrieved 768/768 held-out aliases. The content was supplied in an explicit overlay. Testing unfamiliar aliases and conflicts would measure the sensitivity to its construction.
+
+SCOPE\_RECALL proposed an L15 target for 100/100 Hard100 and 40/40 L8 inputs. CUE\_REINSTATE raised a synthetic readout from 3/40 to 40/40, but a repeat diverged at index 60 in the model test. REWIND\_EQUALITY was deferred because the first 1,024 tokens in the archived search yielded no eligible pattern.
+
+On Track 7, XML validity improved from 71\% to 82\% while task passes moved from 11/24 to 9/24. Multihop and abstention each remained at 0/6. Valid syntax and exact retrieval are useful controls precisely because each can succeed in isolation while the requested decision is wrong.
+
+\section{Small numerical errors change the first decision}
+
+Study 5 measures how long a perturbation remains invisible in generated text. This is the converse of the control problem. A useful edit should change a decision in a specified interval. Quantization should leave that decision unchanged \cite{bondarenko2023quantizable,dettmers2023qlora}.
+
+Let $z_s$ be the full-precision logits on a reference prefix, $y_s$ its unique greedy winner and $\epsilon_s$ the quantized error on that same prefix. At step $s$, preservation requires $z_{s,y}-z_{s,j}>\epsilon_{s,j}-\epsilon_{s,y}$ for every $j\ne y_s$. A top-two margin is sufficient when it exceeds a common upper bound on differential errors. With $\tau$ the first changed token, the chain rule gives survival for prompt $i$ as
+\begin{equation}
+ S_i(t)=\prod_{s=1}^t\{1-\Pr(\tau_i=s\mid\tau_i\ge s,i)\}.
+ \label{eq:survival}
+\end{equation}
+
+The conditional hazard identity is exact without independence. The fitted margin-only $h(m_{is})$ model assumes that margin is sufficient for the conditional hazard, or supplies an approximation to it. Pooling $S_i(t)$ over prompts weights each prompt once. For small hazards the log product is $-\sum_s h_s+O(\sum_s h_s^2)$, so even $h=0.01$ yields $1-0.99^{48}\simeq0.383$. The shift in predictive loss can remain tiny because the first token near a decision boundary need not account for much average probability mass.
+
+The earlier rounding-cell result applies before a token is scored. In a normal BF16 binade the spacing is $2^{e-7}$. An increment below half a unit in the last place (ULP) can disappear on storage. At powers of two the neighbouring spacings differ. The comparison must therefore record both the requested dose and the actual change after casting.
+
+NVFP4 shares a UE4M3 scale per $g=16$ entries. With the same block scale and shared exponent/sign convention, E2M1 values can be embedded in the E2M2 and E2M3 lattices. Appending mantissa planes retains the coarse representation while producing smaller steps. Within a binade, refinement by $k$ halves the grid width $k$ times. The uniform interior quantization variance $\Delta^2/12$ therefore falls by $4^k$ in the idealized variance model. Across real blocks, outliers, scale choices and occupancy alter this ratio: frozen measurements show about $3.66\times$ and $13.5\times$ for one and two planes.
+
+At fixed total bit count, let block distortion be $v_i=c2^{-2b_i}$ and sensitivity $w_i$. The product $v_1v_2$ is fixed, so the arithmetic--geometric mean inequality minimizes the weighted sum at $w_1v_1=w_2v_2$ for continuous interior allocations. From equal precision, shifting one bit saves $3w_1v/4$ and costs $3w_2v$. A ratio above four favours the transfer.
+
+For deployment transfer, let $m_j>0$ be oriented margins of all protected gate and Top-$k$ constraints and $F_j$ their attainable worst adverse deviations. Robust strict preservation is equivalent to $m_j>F_j$ for all $j$. Necessity follows by evaluating an attaining adverse perturbation for a failed constraint, and sufficiency follows by bounding each perturbed margin below by $m_j-F_j$. When all nonzero $F_j$ are available, this is $\mathrm{MQFR}=\min_j m_j/F_j>1$. Zero-error constraints need only positive margins. A bound obtained by adding independent block norms may overapproximate a coupled error set. It yields a sufficient certificate and can reject a safe configuration. For a gate transition, measure its score error; for a Top-$k$ set, check each outside candidate against each inside competitor at the decision boundary. An agreeing short decode is useful evidence only for its realized comparisons.
+
+For a measured gap $g$, let $h\le l$ bound the adverse errors after and before promotion. T95 requires $g<\tau$ to trigger. Intersecting this event with failure of the old certificate ($g\le l$) and success of the new one ($g>h$) gives the exact rescue window $h<g\le l,\ g<\tau$.
+
+\begin{table*}[tp]\centering\caption{Numerical and measurement controls. Relative changes in distortion, exact answer counts and evidence retention use separate comparators.}\small\renewcommand{\arraystretch}{1.06}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Contrast & Observation & Interpretation\\\hline
+NDLG & $-26.2\%$ logit divergence & Equal storage at 4.50 bits per weight\\
+Fluid-Mantissa & $-53.7\%$ at 4.85 bits & Matched band on 4B. GDN leverage per parameter in Q3 was $89$--$117\times$ relative to MLP.\\
+FluidQ8 & $10/18\to12/18$ & $66.7\%$ on the original 18 items\\
+Step-Fluid Q8\_0 & $7/24\to8/24$ & 1,698,312 promotions, $2{:}1$, $p=1$. Closure $9/24\to8/24$.\\
+Format & $.000284\to.999866$ & Option mass with a boxed prefix. Flips $172/176\to5/176$.\\
+Feedback & $64/64$ at $R=10,30,100$ & Controlled bilinear switch. The 27B host gave $63/64$.\\
+\hline\end{tabularx}\end{table*}
+
+In A05/T95 the rescuable window can be empty even if almost every position asks for promotion. Counting the number of transitions into a finer format overstates the evidence for a correction whenever the decision lies outside this window. The 24-item result is especially informative because its closure and accuracy changes have opposite signs.
+
+\subsection{The scoring interface can reverse the conclusion}
+
+Seven changes of interface matter here. A literal \verb|\boxed{}| prefix changes option mass. Matched wording can reduce a lexical probe to AUC .5087, and reversing labels exposes position effects. A length-dependent CAST threshold $\tau(L)$ changes which examples trigger \cite{lee2025cast}. The deployment prior changes the balance between gain and harm. Truncation hides terminal outcomes. A displayed draft can contaminate independent evidence. Finally a locally valid citation can coexist with an incomplete snapshot \cite{zheng2023llmjudge,hewitt2019controltasks}.
+
+For Grounding v2, the calibrated conditional steering score is a cosine $s(h,L)$ at a frozen readout and threshold $\tau(L)$. A gate writes only when $s>\tau(L)$, with norm restoration applied as a separate operation. Let $\pi$ be the unanswerable prevalence, $a=\mathrm{TPR}\,\delta_{\rm gain}$ and $b=\mathrm{FPR}\,\delta_{\rm harm}$. If untriggered outputs are unchanged, the paired expected lift is
+\begin{equation}
+ \Delta(\pi)=\pi a-(1-\pi)b,\qquad \pi^\star=\frac{b}{a+b}
+ \label{eq:prior}
+\end{equation}
+
+For GLM-4.7-Flash the estimated $a=.1302$ and $b=.0521$ put the reported crossover at 28.57\%. Reweighting from two-thirds unanswerable to one-fifth takes the advantage from $+6.94$ to $-1.56$ percentage points. This calculation holds conditional rates fixed. A change in length distribution within either class would also require recalibration \cite{yin2023selfaware,shi2024cad}.
+
+Manski bounds address censoring. Budget truncation creates missing terminal labels. Let $Y_i\in\{0,1\}$ be terminal success, with $s$ observed positives out of $N$ and $m$ missing. Assignment of all missing to failure or success gives the sharp finite-sample bounds $[s/N,(s+m)/N]$ \cite{manski1990nonparametric}. For paired gain, sum each unit's smallest and largest feasible $Y_i(1)-Y_i(0)$. When both sides are missing, the interval is $[-1,1]$. When one side is observed, it tightens to $[0,1]$ or $[-1,0]$ depending on the value and arm. On 235 matched prefixes, EOS rises from $10/235$ to $132/235$ with a longer cap. For the 28 focal short-cap cases, neither arm pair has both terminal endpoints observed, and the frozen joint audit yields the vacuous net bound $[-1,1]$. Prefix-level apparent positives, ties and negatives then cannot determine a terminal ranking.
+
+In a $2\times2$ draft comparison on 4B, showing a draft moved accuracy from 48/48 to 41/48 with raw evidence and from 0/48 to 24/48 with stale evidence. Five of 24 incorrect drafts were copied in the raw arm. The interaction was $31/48$. An atomic snapshot commit addresses a different failure by checking a common version and complete shard set at the moment of writing. On the same missing-shard inputs false commits fell from 145/300 to 0/300. The extended invalid set yielded 0/900, and 600/600 valid or idempotent cases passed.
+
+\subsection{A normalized context preserves access to feedback}
+
+Consider $\|h\|/\|f\|=R$ and hold $\|f\|=1$. For an additive probe $a=\tanh(W_ch+W_ff)$, its feedback Jacobian is $\operatorname{diag}(\mathrm{sech}^2(W_ch+W_ff))W_f$. If $\min_j|(W_c\hat h)_j|=u_{\min}>0$ and $\|W_ff\|_\infty\le C$, each preactivation magnitude is at least $Ru_{\min}-C$. From $\mathrm{sech}^2 z\le4e^{-2|z|}$, the norm is at most $4\|W_f\|e^{2C-2Ru_{\min}}$ once the lower bound is positive. This is a saturation mechanism even when the evidence itself remains available. For $b=\sigma(W_ch)\odot W_ff$, the Jacobian becomes $\mathrm{diag}(\sigma(W_ch))W_f$. A row with positive context preserves at least half its feedback scale; all-negative projected context can suppress all rows through sigmoid saturation.
+
+Normalize the context \emph{before} the Hadamard bilinear gate. $N_\varepsilon(h)=h/\sqrt{\|h\|^2/d+\varepsilon}$, so $N_\varepsilon(R\hat h)$ approaches $\sqrt d\,\hat h$. The scale discrepancy is bounded by $d^{3/2}\varepsilon/(2R^2)$ from $1-(1+x)^{-1/2}\le x/2$ for $x\ge0$. With a bounded matrix $W_c$, all gate preactivations now remain bounded uniformly in $R$. A finite sigmoid input gives a positive diagonal factor. The remaining rank and conditioning come from $W_f$ and the fixed normalized context. Flipping evidence involves comparing two related inputs at fixed context, so a simple always-trigger policy cannot pass both directions of the controlled switch test. Calibration and discrimination remain distinct quantities \cite{brier1950verification,settles2009active}.
+
+AR-SCP v2.1 is an independent external-verifier control. In the reconciled Apex comparison (B15), matched 47 IDs give majority vote $10/47$ and adaptive verification $24/47$, with $14{:}0$ and $p=0.0001220703$. Mean generated tokens are 158,451.9 and 109,433.5. A historical version used 12/47 as its baseline; the matched five-sample baseline used here is 10/47. Verification relies on independent executable checks, and recorded tokens measure generation cost, not a full accounting of verifier latency or compute. The weak-verifier and iso-budget controls in frozen Paper~7 motivate reporting both the baseline definition and verifier provenance.
+
+With a long stream, preserving evidence selectively matters more than a nominal context-window size. In B16 four waves include 306,337 tokens and 32 tagged facts. The rolling state is 907 tokens, a length ratio $337.75\times$. Hard truncation retains and reliably answers all 27 surviving tags; five older tags are removed. The compacted state answers $32/32$ tagged blind questions after raw context removal in the frozen report. The retained state uses a reported 13.3 MiB KV footprint versus 1.79 GiB under hard truncation. Folding costs 67.90 seconds, followed by TTFT 0.482 seconds. The reference 262K hard-window TTFT is 42.62 seconds. Indexing itself thus has an upfront cost and the recall result is conditional on the tagged-record task. The missing per-question original receipts constrain this result to the manuscript-backed aggregate. A time-aligned trial of absent records, conflicting versions and uniformly untargeted facts would directly test which useful semantic evidence the rolling state loses \cite{xiao2024streamingllm}.
+
+
+\subsection{Active forensics and cross-domain physical identifiability}
+
+Companion Study~6 generalizes the same active-probing and feedback-binding principle beyond language models into physical sensing and graph identifiability. When passive timestamps or measurements leave competing identities confounded, chromatic conflict-graph coding proves that minimum labels equal $\chi(G_q)$ and that a second shared-clock probe intersects directed conflict sets ($E_{q_1,q_2}\subseteq E_{q_1}\cap E_{q_2}$), raising holdout identification across $420{,}768$ Beijing meteorological records to $99.85\%$ with dual-probe plus 1-bit witnesses (Olympic Park vs.\ Changping). Across 24 continuous-window language scenarios ($1.5\text{B}/4\text{B}$), Study~6 exposes a late-window reversal and latency vs.\ unilateral-\texttt{NA} trade-off; in noisy conservation excitation ($d=6, m=21$), identifiability hinges on a sharp SVD spectral-gap threshold; and in physical inversion, a $204$-parameter INT8 structural prior beats a $3\text{B}$ black-box model ($10^7\times$ parameter inversion) while isospectral diagnosis pivots from \texttt{float64} walk proofs to $544.63$~Hz AC hardware impedance measurements. Together with the pre-gate RMSNorm bilinear sensor ($64/64$) and external-verifier \texttt{AR-SCP} ($10/47 \to 24/47$, $p=1.22\times 10^{-4}$), Study~6 establishes that active excitation and physical constraints govern identifiability whenever passive capacity saturates.
+
+\section{Discussion}
+
+The strongest distinction between the two gears is the location of the information that specifies a successful response. A change of training schedule can incorporate information from exemplars into weights. A clock can make an existing computation finish earlier. An indexed sequence can supply information from an external record. Calling the last two operations gradient-free describes their optimization cost, yet they answer different questions about what the unmodified model already knew.
+
+The clearest challenge to a general release account comes from the dissociations. The model can reach an answer phase on L8, produce valid syntax on Track 7 or route to a named expert and still miss the task. Conversely, a low-dimensional readout can be excellent after an event and nearly useless before it. These contrasts suggest a matched experiment that fixes the prefix, the total continuation budget and the evidence available to a verifier. Randomly assigning the remaining tokens between continued reasoning, immediate commitment and independent verification would identify the value of extra computation at a given state \cite{wei2022cot,kadavath2022knowwhattheyknow}.
+
+For Gear 1 the central unresolved issue is transfer across scenes. An earlier checkpoint may win on a narrow palette while losing detail on a different composition. Crossing training initialization, subject and sampler, with a prespecified tolerance for paired ratings, would turn the observed tie into a test of acceptable loss. For Gear 2 the analogous test changes the paraphrase and route while holding the requested fact fixed. The capacity bound predicts where generic independent assignments become infeasible. It does not determine how a natural distribution concentrates on a smaller set of reusable keys.
+
+The three standalone open-source tools separate these experiments. ATLAS specifies interventions and constraints, ModelSandbox exposes trajectories for inspection and Basalt-ATLAS executes the native operations. Inference acceleration is released as shared engineering infrastructure. Its contribution is to make paired trajectories and counterfactual comparisons affordable. Scientific comparisons still depend on preserving the same inputs, stopping rule and endpoint across arms.
+
+\section{Methods}
+
+\subsection{Models and experimental conditions}
+
+We synthesized seven companion studies by matching endpoints within a checkpoint and protocol. The common Qwen4-35B-A3B replay used a single workstation GPU (RTX 5070), with native BF16 weights for the activation census and the reported quantized variants for numerical comparisons. BF16 storage, FP32 accumulation and E4M3 casting were recorded separately. RainGlass used seed 880201 across checkpoints. Random ablation used three draws and the feedback sweep used 16 seeds. No aggregate combines these repetitions with independent prompts.
+
+\begin{table*}[tp]\centering
+\caption{Companion studies and the contrasts carried into this analysis. Repeated observations within a row are conditional on the stated sampling unit.}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}X@{}}\hline
+Study and short title & Unit of comparison & Evidence retained across studies\\\hline
+1. Beyond the RMSNorm Wall & Channel or paired render & 216 controlled contrasts, four natural-path cohorts and one RainGlass scene\\
+2. Dynamic fMRI of Frozen Transformers & Address, token or trajectory & 513,973 aligned positions per layer in the census, 50 targeted prompts in a separate screen\\
+3. Statistical Physics of Long Chain-of-Thought & Whole trace or paired problem & Five $90/90$ splits for observation, 100 matched problems for intervention\\
+Me(n)tal Stamp & Rating, response or session & 6,539 cross-scale ratings ($\Delta\mathrm{AICc}=+7.24$), water aversion $5/5$, \texttt{wcap\_16} $0/32$ ($116/116$), 1,224 psychometric ratings, 11K blind safety\\
+4. ATLAS programming language & Key and assigned sequence & 16 addressed keys and 16 bystanders tested under seven conditions\\
+5. Numerical Pathologies and Evaluation Hazards & Shared prefix or retained record & 24 dynamic-precision items, seven evaluation traps, 47 matched verification tasks and 32 tagged facts\\
+6. Active Forensics and Physical Sensing & Graph, window, sensor or receipt & 420,768 Beijing meteorological records ($99.85\%$), 24 window-reversal scenarios, $d=6$ conservation, 204-param INT8 prior, $544.63$~Hz impedance, $64/64$ bilinear sensing\\\hline
+\end{tabularx}\end{table*}
+\subsection{Attribution and quadrature}
+
+The attribution scan follows the frozen singular-norm study, Table 1 and the channel-level log-quadrature protocol. For each unpadded token save $x,v$ before normalization and compute $b=x-v$ in FP32. Restore one channel at a time with the same batch, prompt, teacher-forced targets and reduction. Compare each prediction with a new forward pass setting that channel to zero. Record Pearson, Spearman, absolute error and the fraction upgraded by the router separately. Report unrounded signed shifts before computing ratios.
+
+Both quadrature rules used the same six nodes on the unit interval before transformation. We used exact deletion at singular crossings and where inversion of the angle was ill-conditioned. The controlled arithmetic disabled TF32. Cancellation ratios excluded denominators below $10^{-7}$. The same 32 sign records appear in more than one analysis and enter the synthesis once.
+
+For the image comparison we divided the number of pixels with saturation above .95 by each image's own area. Ratings were compared within sampler. Elapsed time was measured from the common cold start to each checkpoint, so the saving compares nested portions of a single run. The calibration contrast compared A2 with A0 on seven WikiText-2, eleven code and eight science blocks. Adapter arms shared all questions.
+\subsection{Native telemetry and out-of-sample tests}
+The retrospective census assigns $[\max(0,t_c-64),t_c]$ to pre-close, where $t_c$ is the first closing position. Later positions are post-close. For unclosed traces of length $T\ge1024$ the second half is labelled stall. Other positions are thinking. This partition is separate from the earlier window used to measure departure from the thinking state.
+
+For the targeted screen we retained the 32 largest absolute products at each sampled layer. With $h$ hits in $T$ tokens, lift was $(h_{\rm in}/T_{\rm in})/[(h_{\rm out}+.5)/T_{\rm out}]$. Discovery and held-out thresholds were ten and five hits with lifts of three and two. We required consistent signs and support in at least two runs. The joint refusal screen required five hits in each domain and pooled lifts of three and 2.5.
+
+For the dense deletion we ranked discovery contrasts as follows.
+
+
+For language $l$ compute the difference between mean absolute activations on target and other discovery passages, divided by the other-passage standard deviation plus .05. With $z_l$ the resulting score, use
+\[
+ m=\min_l z_l,\qquad s=m+\tfrac12{\bf1}\{m>0\}\operatorname{mean}_l z_l .
+\]
+
+Choose the layer maximizing mean top-128 score in the search window. Draw three random sets without replacement within each set, restricting the discovery mean to at least the layer median. Use \path{v12_4_ffn_tree_cross_arch_audit.json} for the per-cell losses. Ratios use unrounded means and an absolute denominator floor of $10^{-6}$.
+
+The projection and scaling were fitted on 90 trajectories and evaluated on the remaining 90 for each split. Of the 144 closed trajectories, 143 were eligible for the routing waveform. Within-run shifts preserved the observation unit. For $b$ exceedances over 200 shifts we used $(1+b)/201$, giving $p=.004975$ for raw L39 turnover. The saddle used 40 permutations and a separate bandwidth sweep at .16, .22 and .30. Event-aligned trajectories were never used as fixed-time alarms.
+
+For each outcome we count $b$ wrong-to-right and $c$ right-to-wrong pairs. The exact paired test conditions on $b+c$ and compares the smaller tail of $\operatorname{Binom}(b+c,1/2)$ with a factor of two, capped at one. Holm correction is applied within the specified outcome family \cite{holm1979simple}. ZC60 has distinct counts for correctness ($16{:}1$) and closure ($13{:}0$) and a reported family-adjusted correctness $p_{\rm Holm}=1/1024$. On Hard100 the absolute increase is 36 points with $36{:}0$ accuracy discordance, while closure has $55{:}0$. A move from unclosed to correct can improve both rows for the same prompt. Treating rows as independent would overstate the amount of evidence.
+
+\subsection{Exact attribution replay and scalar repeats}
+
+We fixed one process, tokenizer, prompts, padding, cache allocation and greedy decoding order. The scalar command used the following options.
+
+{\footnotesize\ttfamily\raggedright\noindent
+
+--spec 0 --short-read 0 --prefill-cpu-share 0\\
+
+--reproducible --adapt-swaps 0 --expert-cache 3072\\
+
+--resident-budget-gib 4 --pool-workers 12\\
+
+--prompt-cache 0 --prompt-cache-root 0 --suffix-draft 0\par}
+
+For each comparison we aligned generated token identifiers up to the shorter length. A complete match also required equal lengths. If the first unequal index preceded the earliest possible action, the comparison failed the attribution test regardless of the answer score. When the action was dormant, any unequal index or unmatched suffix counted as a failure. Repeating an unchanged input tested a different null, namely whether execution itself reproduced the same trajectory. The comparison of two arms could pass the first test even when self-repetition failed the second.
+
+The first changed token was compared with the earliest permitted write (Fig.~\ref{f7}). All 16 pairs showed zero pre-gate drift (12 DFlash2 and four scalar comparisons with overlapping prompt IDs). In the DFlash2 subset, four dormant pairs matched exactly and eight active pairs first differed at or after recorded index 2869. One of four self-repeats differed. Scalar repeats matched 2/2 and independently 12/12 in P0-3. In the longer A02 session, the ninth of 34 items diverged at token 157 under zero write after eight clean cases. Scoring stopped there. A matched speculative-window control remains unresolved.
+
+\subsection{Formal checks and reproducibility}
+
+We used the declaration-level Lean 4.35.0 receipt \cite{moura2021lean4}. Hash deduplication identifies the archive population. The Init-only audit queries dependencies for each declaration in its own subset. For one-step rollback, unmount weight patches, route biases and the instruction bank together, restore the unmodified tensors and restart from the original prefix. Removing a hook alone leaves its history in recurrent state. Compare token identities and lengths with a clean repeat before reusing the session.
+
+\subsection{Conditions for interpreting a protected write}
+We separated three definitions of preservation. At a layer we measured the projection on the protected span immediately after the operation. At the decoder we compared complete bystander trajectories, including the stop position. At the task level we scored the retained answer against the original criterion. These definitions differ even in exact arithmetic. A projection can preserve the protected component and increase total norm, so restoring the original norm can attenuate the component just preserved. If $Px=x$ and $Pv=0$ for an orthogonal projector, then $P(x+v)=x$, whereas projecting the rescaled vector gives $x\|x\|/\sqrt{\|x\|^2+\|v\|^2}$. We therefore interpret reported zero drift at the stated measurement site and retain the independent bystander tests.
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+\section*{Extended Data | Formal verification ledger}
+
+Five roots contain 622 physical declarations and 549 after deduplication. The later Init-only set compiled 23/23 files and checked 227/227 declarations with zero \texttt{sorryAx} dependencies and no custom axioms. The first tier covers identities and invariants such as protected projection and the T81 reserve interval. The second covers conditional bounds such as margin preservation under an attainable error set. The third certifies integer or fixed-point arithmetic. The three tiers differ in their assumptions about how a mathematical quantity is represented.
+
+The C-01--C-11 audit in Study 1 supplies a complementary empirical check. Generation covered 3,077 of 86,016 units in a screen with exhaustive first-token scores. An indexing error returned a final normalized norm of 134.55 in place of the block output 11.54. Padding alone shifted logits by .188--.250. These examples motivate recording the sampling unit, the tensor before normalization and the actual stored dose beside each mathematical certificate.
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems and propositions in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Proposition 1 (Delivered dose).}\;Drop zero terms and multiply the positive-set ratio by $\sum e_i/n$ to recover $\sum d_i/n$; each ratio $d_i/e_i$ is weighted proportionally to $e_i$.\par\smallskip
+\noindent\textbf{Theorem 2 (Metric-weighted exact editing).}\;Setting the Lagrangian gradient $\Delta W G - \Lambda K = 0$ gives $\Delta W = \Lambda K G^{-1}$ and $\Lambda M = D^\top$; strict convexity yields unique $\Lambda = D^\top M^\dagger$, and factoring $\Delta W^\star = D^\top(\widetilde{K}^\dagger)^\top G^{-1/2}$ yields both operator-norm bounds and $\kappa(M)=\kappa(\widetilde{K})^2$.\par\smallskip
+\noindent\textbf{Theorem 3 (Real RMSNorm).}\;Differentiating $s$ gives $J_N = (D/s)(I - xx^\top/(d s^2))$, which acts as $I$ on $x^\perp$ and scales $x$ by $\varepsilon/s^2$; taking the singular-value ratio with submultiplicativity yields the condition bound.\par\smallskip
+\noindent\textbf{Theorem 4 (Sharp angular bound).}\;Differentiating $u=x/\|x\|$ gives $(I-uu^\top)v/\|x\|$, whose squared numerator is the Gram determinant $\|b\|^2\|v\|^2-(b^\top v)^2$, proving (\ref{eq:speed}); the endpoint identity $(1+2\rho c+\rho^2)^2-(1-\rho^2)^2(1-c^2)=((1+\rho^2)c+2\rho)^2$ attains equality at $c=-2\rho/(1+\rho^2)$.\par\smallskip
+\noindent\textbf{Proposition 5 (Equal angles).}\;Decomposing $x$ along $b$ and its planar normal gives $\sin\phi=\alpha\rho\sin(\psi-\phi)$ with unique inverse on $[0,\Phi]$; differentiating $a(u)$ and multiplying by (\ref{eq:speed}) cancels the denominators to yield constant speed $\Phi$.\par\smallskip
+\noindent\textbf{Proposition 6 (Rounding cell).}\;Adjacent representable numbers are $w\pm q$ from the significand grid, so their midpoint bisectors define the rounding cell (with one-sided gaps at powers of two).\par\smallskip
+\noindent\textbf{Proposition 7 (Four sign quadrants).}\;Since SiLU preserves sign, the four sign quadrants partition all tokens \cite{shazeer2020swiglu}; substituting $D_*=S+I$ and canceling $A$ yields the ratio identity.\par\smallskip
+\noindent\textbf{Proposition 8 (Coordinate dependence).}\;Splitting $\|x\|^2$ orthogonally gives the share; applying a 4D normalized Hadamard rotation to $v=10e_1, b=e_2$ maps magnitudes to $(11/2,11/2,9/2,9/2)$, dropping the peak ratio from $10$ to $11/\sqrt{283}=0.654$ at fixed norms.\par\smallskip
+\noindent\textbf{Theorem 9 (Deterministic ancestry).}\;Conditional entropy averages nonnegative child entropies and vanishes iff every occupied child places unit mass on one parent; subtracting the two chain-rule expansions of $H(P,C)$ gives the identity.\par\smallskip
+\noindent\textbf{Theorem 10 (Gain and finite forcing).}\;Propagating step $j$ to $t$ through $A_t\cdots A_{j+1}$ sums to $F(1-\gamma^{t+1})/(1-\gamma)$ in the scalar case; for $t\ge T_0$, every term undergoes at least $t-T_0+1$ contractions, giving the decay bound by submultiplicativity.\par\smallskip
+\noindent\textbf{Proposition 11 (Protected projections).}\;Left-multiplying by $Q^\top$ annihilates the projected write, while direct multiplication gives $EQ=Q$, $EU=(1-\eta)U$, and identity on $(Q,U)^\perp$; the outer projection removes any component reintroduced by the intermediate map.\par\smallskip
+}
+
+\end{document}

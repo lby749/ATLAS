@@ -1,0 +1,6 @@
+name = "V12_4_FormalProofs"
+version = "0.1.0"
+defaultTargets = ["FormalProofs"]
+
+[[lean_lib]]
+name = "FormalProofs"
