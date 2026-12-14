@@ -1,0 +1,332 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{paper_common_2col_zh}
+
+\begin{document}
+
+\makepreprinttitletwo
+  {主动取证、反馈条件动作绑定与反例驱动的实验渠道重构}
+  {匿名作者}
+  {双盲评审稿}
+  {统一研究组合（第 7 篇 / 共 7 篇）--- 冲突图染色编码、残差范数失衡双线性绑定、含噪守恒激发与等谱物理渠道重构}
+  {被动观测往往令相互竞争的科学假设、物理拓扑或传感器身份根本不可分辨，即便拥有无限历史归档亦然。破解隐状态歧义依赖\emph{主动取证}：挑选信息量最大的探针、将后续动作无饱和地绑定到返回观测上，并在浮点精度或物理噪声摧毁可辨识性时重构测量渠道。本文在四年气象归档（$420{,}768$ 条记录）、离散游走、二次动力学守恒系统（$d=4,6$）、等谱电路树以及 $204$ 参数至 $27\text{B}$ 开源模型（延伸至 $35\text{B}$ 执行回执闭环）上建立统一理论与实证闭环。在探针编码端，我们证明单探针冲突图色数最优性 $\chi(G_q)$ 与共享时钟双探针有向冲突交集化简律（$G_{q_1,q_2}\subseteq G_{q_1}\cap G_{q_2}$），同时明确界定共享自环、残余冲突边、三元超图冲突与有状态顺序依赖下的不充分性边界；在北京 $48{,}246$ 留出站对日上，自适应 $2$-bit 追回 $98.66\%$--$99.65\%$ 多档抖动覆盖，双探针解开 $99.85\%$（$1{,}335/1{,}337$）的 $\pm 1\text{h}$ $K_3$ 三角形（留 $2$ 天不可约残余）。在动作绑定端，我们桥接第~2 篇大残差范数，提出\textbf{双边范数失衡饱和律与门前 RMSNorm 修复机制}：16 种子 RTX~5070 实证表明，不仅加性 $\tanh$ 头在 $R=100$ 塌缩（$60.4\to 7.75/64$），未归一化全负上下文 Hadamard 门控亦在 $R\ge 30$ 完全归零（$0.0/64$，门活度 $5.92\times 10^{-27}$），而具备活跃非负通道或插入门前 \texttt{RMSNorm} 的双线性头全程稳守 $64.0/64$ 切换（恒定 Brier $0.01165$），直接解释 $27\text{B}$ 上 $63/64$ 切换解锁，并同步刻画 $7.1\times$ 时延对比 $3\times$ 单边 \texttt{NA} 检出权衡。最后，我们将锁定子空间最大核激发（$d=4$ $2\to 8$，$d=6$ $2\to 18$）从代数满秩收紧至含可达性条件与最小奇异值 $\sigma_{\min}$ 噪声界，对比 $204$ 参数 INT8 结构专家（$6/6$）与 $14\text{B}$ 模型（$2/6$），演示 $k=13$ \texttt{float64}$\to 544.63\text{ Hz}$ 交流硬件重构，全部 6 条定理与反例经 \texttt{Lean 4.35.0} 验证。}
+
+\section{引言}
+\label{sec:intro}
+
+科学诊断与自主实验工程极少在一开始便奉上完整无噪的数据表。相反，研究者往往面对相互竞争的世界模型——两座存在未知时钟偏移的气象站、两条全谱完全相同的等谱电路树，或仅在退化不变子流形上被观测的动力学系统——并只握有严苛的主动查询预算 \cite{chaloner1995bayesian,settles2009active}。破解这类隐状态歧义依赖四项被动问答基准完全测不到的能力：
+\begin{enumerate}
+  \item \textbf{最优探针与染色渠道设计：}在有界时钟抖动 $\pm\Delta t$ 与测量误差 $\pm\varepsilon$ 下，单探针认证最少需要多少时间戳比特？单探针色数瓶颈（$K_3$）又能在共享时钟双探针下消解多少？
+  \item \textbf{真正的反馈条件动作绑定：}当主动探针返回真实观测（含单边缺失 \texttt{NA}）后，解码窗口上限如何扭曲提示顺序排名？为何裸 $27\text{B}$ 主机与加性头在大残差范数面前完全丧失条件切换能力？
+  \item \textbf{含噪与高维锁定子空间中的主动满秩激发：}当被动轨迹被锁死在退化平面（训练误差 $10^{-15}$ 而测试 RMS 严重发散）时，最大核投影激发如何从 $d=4$ 拓展至 $d=6$（$m=21$），观测噪声 $\sigma$ 又在何处击穿 SVD 谱隙？
+  \item \textbf{关系结构先验与反例驱动物理重构：}为何携带等值与缺失先验的 $204$ 参数 INT8 策略能在反捷径测试上显著优于大 $10^7\times$ 的大模型？当 IEEE-754 \texttt{float64} 精度摧毁数学上精确的离散探针时，反例反馈能否驱动物理测量渠道重构？
+\end{enumerate}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_p7_overview_zh.pdf}
+  \caption{\textbf{主动取证、残差范数失衡双线性绑定、守恒律激发与物理重构统一架构。} \textbf{Layer 1：}冲突图染色类别（$\chi\le 2$ $1$-bit、$K_3$ 三角形、MT07 自环不可能）及共享时钟双探针有向冲突交集（$G_{q_1,q_2}\subseteq G_{q_1}\cap G_{q_2}$ 消歧 $99.85\%$ 的 $K_3$ 天）。\textbf{Layer 2：}可见窗口反转（$7\text{B}$ $+52.6$\,pp）与 $4\text{B}$ 时延—单边 \texttt{NA} 权衡，并列桥接第~2 篇 $\|\mathbf{h}\|\gg 1$ 的残差范数失衡饱和电路（加性塌缩对比 Hadamard 双线性免饱和）。\textbf{Layer 3：}锁定子空间主动满秩激发（$d=4$ $2\to 8$、$d=6$ $2\to 18$ 与含噪 SVD 谱隙）并列 $204$ 参数 INT8 结构先验及等谱树 $k=13$ \texttt{float64}$\to 544.63\text{ Hz}$ 交流重构。\textbf{Layer 4：}四步主动取证工程蓝图。}
+  \label{fig:p7_overview}
+\end{figure*}
+
+\textbf{组合贯通与主要贡献。}
+作为七篇统一研究组合的压轴篇（图~\ref{fig:p7_overview}），本文直接将前序白盒几何发现——特别是第~2 篇的大残差范数 $\|\mathbf{h}\|_2\gg 1$ 与第~6 篇的前缀截断界——桥接至主动实验控制。在原跨域取证归档 \cite{zhang2017beijing,diamond2013uscrn,brier1950verification,kasteleyn1961statistics} 基础上整合三项全新 GPU/CPU 闭环实验，作出四项贡献：
+\begin{itemize}
+  \item \textbf{冲突图染色与双探针边交集理论（第~\ref{sec:forensics} 节）：}证明单探针 $\chi(G_q)$ 最优性（定理~\ref{thm:chromatic}）与双探针边交集化简（定理~\ref{thm:twoprobe}）；将北京 $48{,}246$ 留出站对日从 $\pm 1\text{h}$（$1$-bit 追回 $86.41\%$）拓展至 $\pm 2\text{h}/\pm 3\text{h}$（$0$ 个 $K_7$ 团，$2$-bit 追回 $99.65\%/98.66\%$），双探针消歧 $99.85\%$ 的 $1{,}337$ 天 $K_3$，绘制 $12{,}062$ 对日 $(\varepsilon,\Delta t)$ 相曲面并刻画 USCRN 饱和与 MT07 奇偶陷阱。
+  \item \textbf{窗口反转、时延—空值权衡与残差范数失衡双线性律（第~\ref{sec:binding} 节）：}在 $7\text{B}/27\text{B}$ $192\to 512$t 反转（$+52.63$\,pp）之外新增 \texttt{Qwen3.5-4B} 与 \texttt{Qwen2.5-1.5B} 连续 $64$--$768$t RTX~5070 审计，发现 $7.1\times$ 时延压缩 vs.\ $3\times$ 单边 \texttt{NA} 检出权衡；证明并以 $16$ 种子（$R\in[1,100]$）验证残差范数失衡令加性头指数饱和（$60.4\to 7.75/64$），而 Hadamard 双线性头恒定 $64.0/64$（Brier 低 $283\times$）并在 $27\text{B}$ 解锁 $63/64$ 切换。
+  \item \textbf{含噪与高维守恒律主动激发（第~\ref{sec:conservation} 节）：}将确定性最大核激发从 $d=4$（$2\to 8$，随机 $0/1{,}000$）推进至 $d=6$（$m=21$，$2\to 18$，随机 $54/1{,}000$），并绘制 $\sigma\in[0,10^{-1}]$ 含噪 SVD 相界。
+  \item \textbf{204 参数结构专家、等谱硬件重构与诚实猜想上限（第~\ref{sec:structural} 节）：}对比 $204$ 参数 INT8 结构专家（$6/6, 6/6$）与 $3\text{B}$--$14\text{B}$ 大模型（$0$--$2/6$），展示 $k=13$ \texttt{float64} 碰撞触发 $544.63\text{ Hz}$ 交流阻抗重构（$80$ 电路复验），并诚实界定反例适配（$19\to 25/30$）与自由猜想（$0/3$）之界。
+\end{itemize}
+
+\paragraph{阅读导航。}
+侧重主动可辨识性数学定律的读者可先通读第~\ref{sec:theory} 节（图染色最优性、双探针有向交集、双边范数失衡饱和律及 V12 门前 \texttt{RMSNorm} $O(R^{-2})$ 尺度界与随机含噪可观性）；关注工程部署、反馈头架构或执行回执闭环的读者可直接跳转至第~\ref{sec:forensics}--\ref{sec:qwen4_v10_p7} 节与第~\ref{sec:discussion} 节的四步主动取证设计原则。
+
+\section{主动可辨识性的形式理论基础}
+\label{sec:theory}
+
+直观上，主动取证可分解为依次串联的三道门槛：第一，如何用最少额外比特设计探针把两个相似世界分开（图染色与双探针交集）；第二，收到探针回执后，如何防止大模型自身巨大的残差范数把微弱的回执信号淹没在饱和区里（双边门控饱和与门前 \texttt{RMSNorm} 修复）；第三，向未知动力系统施加主动激励时，怎样保证在有噪声的情况下不仅代数满秩、而且最小奇异值足够大以抵御噪声放大。下面我们严格形式化四条基础规律并补齐显式反例边界。
+
+\begin{theorem}[单探针时间戳编码的冲突图色数定理]
+\label{thm:chromatic}
+考虑两个候选参考归档 $A,B$，在名义槽位 $q$ 处受未知时钟偏移 $i\in\mathcal{O}$ 与有界测量误差 $\pm\varepsilon$（含显式缺失符 \texttt{NA}）影响。记偏移 $i$ 下的闭观测集为 $A_i(q), B_i(q)$，构造无向偏移冲突图 $G_q = (\mathcal{O}, E_q)$：边 $(i,j)\in E_q$ 当且仅当 $(A_i(q)\cap B_j(q))\cup(A_j(q)\cap B_i(q))\neq\emptyset$（$A_i(q)\cap B_i(q)\neq\emptyset$ 时含自环 $(i,i)$）。附加确定性时间戳编码 $g:\mathcal{O}\to\{1,\dots,C\}$，则：（1）若 $G_q$ 存在任意自环 $(i,i)\in E_q$，任何编码（即便完全披露精确偏移 $C=|\mathcal{O}|$）均无法保证最坏情况身份认证；（2）若 $G_q$ 无自环，$g$ 认证最坏情况身份当且仅当 $g$ 是 $G_q$ 的正常顶点染色，故最小标签数等于色数 $\chi(G_q)$，且 $1$-bit 编码充分必要当且仅当 $G_q$ 为二分图（$\chi(G_q)\le 2$）。
+\end{theorem}
+
+\begin{theorem}[共享时钟双探针有向冲突交集化简律]
+\label{thm:twoprobe}
+定义单探针有向冲突关系 $D_q = \{(i,j)\in\mathcal{O}^2 : A_i(q)\cap B_j(q)\neq\emptyset\}$，故无向边集为 $E_q = D_q \cup D_q^\top$。设两次主动查询 $(q_1, q_2)$ 共享同一未知传感器时钟偏移 $i\in\mathcal{O}$（候选 $B$ 持偏移 $j\in\mathcal{O}$），则联合双探针精确有向冲突为 $D_{q_1,q_2} = D_{q_1}\cap D_{q_2}$，其对称化无向冲突图满足：
+\begin{equation}
+\begin{aligned}
+  G_{q_1,q_2} &\;=\; \Big(\mathcal{O},\; (D_{q_1}\!\cap\! D_{q_2}) \cup (D_{q_1}\!\cap\! D_{q_2})^\top\Big) \\
+              &\;\subseteq\; \big(\mathcal{O},\; E_{q_1}\cap E_{q_2}\big),
+\end{aligned}
+  \label{eq:twoprobe_inter}
+\end{equation}
+且满足 $\chi(G_{q_1,q_2}) \le \chi(\mathcal{O}, E_{q_1}\!\cap\! E_{q_2})$ 并有 $\chi(G_{q_1,q_2}) \le \min\{\chi(G_{q_1}), \chi(G_{q_2})\}$。特别地，即便每个单小时在 $\mathcal{O}=\{-1,0,+1\}$ 上均为无自环 $K_3$ 三角形，只要 $D_{q_1}\cap D_{q_2}=\emptyset$ 即退化为 $\chi=1$（纯数值可辨），只要三条边中至少一对在两小时内不同时保有同向冲突即退化为 $\chi\le 2$（$1$-bit 可辨）。
+\end{theorem}
+
+\begin{remark}[双探针不充分性、超图高阶冲突与有状态顺序边界]
+\label{rem:twoprobe_limits}
+定理~\ref{thm:chromatic}--\ref{thm:twoprobe} 严格受限于成对无记忆混淆，存在三类不充分边界（均已于 \texttt{Lean 4.35.0} 构造显式反例证明）：（i）\textbf{双探针交集不保证必然可辨}——若两探针共享自环 $(i,i)\in D_{q_1}\cap D_{q_2}$，任何编码仍无法认证；即便无自环且实现严格边缩减 $E_{q_1,q_2}\subsetneq E_{q_1}\cap E_{q_2}$（如 $D_{q_1}=\{(0,1),(1,2)\}$ 与 $D_{q_2}=\{(0,1),(2,1)\}$），残留边 $(0,1)$ 仍令纯数值不可辨（对应第~\ref{sec:forensics} 节北京 $2/1{,}337$ 天残余 $K_3$）；（ii）\textbf{成对图 vs.\ 超图冲突}——三个假设即使两两无冲突（成对边集为空、$\chi(G)=1$），仍可构成三元同时冲突超边 $\{0,1,2\}$（要求超图色数 $\chi_H=2$）；（iii）\textbf{有状态顺序依赖}——若探测本身改写共享缓存，顺序 $(q_1,q_2)$ 与 $(q_2,q_1)$ 可产生不同碰撞，超出无向冲突图表达范围。
+\end{remark}
+
+\begin{theorem}[加性与双线性动作头的双边残差范数失衡饱和律及门前 RMSNorm 修复]
+\label{thm:norm_bilinear}
+设冻结大模型主机输出大范数残差状态 $\mathbf{h}\in\mathbb{R}^D$，满足 $\|\mathbf{h}\|_2 = R\|\mathbf{f}\|_2$（$R\gg 1$，令 $\|\mathbf{f}\|_2=1$，衔接第~2 篇残差范数尺度），并输入决定条件切换的首次探针反馈向量 $\mathbf{f}\in\mathbb{R}^{d_f}$；设单位方向 $\hat{\mathbf{h}}=\mathbf{h}/\|\mathbf{h}\|_2$ 满足非退化投影 $\min_j |(W_c\hat{\mathbf{h}})_j|\ge u_{\min}>0$。比较加性有界非线性头 $\mathbf{u}_{\mathrm{add}}=\tanh(W_c\mathbf{h}+W_f\mathbf{f})$、未归一化 Hadamard 双线性头 $\mathbf{u}_{\mathrm{bil}}=\sigma(W_c\mathbf{h})\odot(W_f\mathbf{f})$ 与门前范数解耦头 $\mathbf{u}_{\mathrm{rms}}=\sigma(W_c\,\mathrm{RMSNorm}(\mathbf{h}))\odot(W_f\mathbf{f})$，反馈雅可比满足：
+\begin{equation}
+\begin{aligned}
+  \left\|\frac{\partial \mathbf{u}_{\mathrm{add}}}{\partial \mathbf{f}}\right\|_2
+  &\;\le\; \|W_f\|_2 \max_j \mathrm{sech}^2\!\big(R\,(W_c\hat{\mathbf{h}})_j + (W_f\mathbf{f})_j\big) \\
+  &\;=\; O\!\left(e^{-2 R u_{\min}}\right), \\
+  \frac{\partial \mathbf{u}_{\mathrm{bil}}}{\partial \mathbf{f}}
+  &\;=\; \mathrm{diag}\!\big(\sigma(W_c \mathbf{h})\big)\,W_f.
+\end{aligned}
+  \label{eq:norm_bilinear}
+\end{equation}
+由此得到精确的\textbf{双边饱和与修复律}：（1）随着 $R$ 增大，加性头对反馈的灵敏度以 $O(e^{-2Ru_{\min}})$ 指数塌缩；（2）对未归一化 Hadamard 门，当且仅当存在非负上下文通道 $(W_c\hat{\mathbf{h}})_j \ge 0$ 时，门控维持一致下界 $\sigma(R(W_c\hat{\mathbf{h}})_j) \ge 1/2$；若全部投影严格为负（$\forall j,\,(W_c\hat{\mathbf{h}})_j \le -u_{\min} < 0$），则 $\sigma(R(W_c\hat{\mathbf{h}})_j) < e^{-R u_{\min}}\to 0$ 同样指数坍缩；（3）引入门前 $\mathrm{RMSNorm}(\mathbf{h})$ 令门控 $\sigma(W_c\mathrm{RMSNorm}(\mathbf{h}))$ 严格独立于残差标尺 $R$，在全负上下文下彻底消除大 $R$ 坍缩。
+\end{theorem}
+
+\begin{proposition}[锁定子空间可达性激发与精确满秩 vs.\ 含噪 $\sigma_{\min}$ 判据]
+\label{prop:conservation}
+设 $\mathbb{R}^d$ 中离散动力系统 $\mathbf{x}_{t+1}=F(\mathbf{x}_t)$ 保持 $r$ 维二次守恒子空间 $\mathcal{N}^\star\subset\mathbb{R}^m$（$m=d(d+1)/2$），转移差分矩阵记为 $\Phi(\mathcal{D})\in\mathbb{R}^{|\mathcal{D}|\times m}$。若被动观测被锁定于低维子空间 $\mathcal{S}$ 使 $\mathrm{rank}(\Phi(\mathcal{S}))=r_0 < m-r$，则 $\ker(\Phi(\mathcal{S}))$ 必含 $m-r-r_0$ 个零训练误差伪不变量。在满足\textbf{可达性条件}（即可行转移像 $\Delta\phi(\mathcal{X})$ 不被整体困于包含 $\mathrm{row}(\Phi_{k-1})$ 的真子空间内）的前提下，每步选取最大化投向 $\ker(\Phi_{k-1})$ 的主动探针 $\mathbf{x}^{(k)}$ 可在精确 $b^\star=m-r-r_0$ 步内把代数秩单调推至 $m-r$。然而在加性观测噪声 $\sigma>0$ 下，\textbf{精确代数满秩并不蕴含数值可辨}（\texttt{Lean 4} 显式反例：$A=\mathrm{diag}(1,\delta)$ 对任意 $\delta>0$ 代数秩恒为 $2$，但在有界噪声 $\varepsilon=10^{-3}$ 下最坏误差放大 $\varepsilon/\delta$ 于 $\delta=10^{-6}$ 达 $1{,}000\times$，数值秩塌缩为 $1$）。真实含噪恢复精度严格由非零最小奇异值 $\sigma_{\min}(\Phi)\gg\sigma$ 与 Wedin SVD 谱隙 $s_{m-r}/s_{m-r+1}\gg 1$ 支配。
+\end{proposition}
+
+\section{冲突图染色编码与多探针取证实测}
+\label{sec:forensics}
+
+我们在北京四年多站点逐时气象归档（$12$ 站点、$66$ 站对、$420{,}768$ 条逐时记录 \cite{zhang2017beijing}；按 2015-03-01 划分为 $48{,}180$ 早期与 $48{,}246$ 留出站对日，精确任意精度整数算术；图~\ref{fig:p7_fig2}，表~\ref{tab:beijing_ext}）上核验定理~\ref{thm:chromatic} 与定理~\ref{thm:twoprobe}。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig2_p7_beijing_chromatic_3d_zh.pdf}
+  \caption{\textbf{北京实测 $(\varepsilon\times\Delta t)$ WebGL2 三维相曲面、多档抖动染色矩阵与 $K_3$ 双探针消歧。} \textbf{(a)} 基于 $12{,}062$ 个北京真实站对日的 Three.js WebGL2 PBR 三维曲面（$\varepsilon\in[0.1,2.0]^\circ\text{C}\times\Delta t\in[0,3]\text{h}$），对比 $\varepsilon=0.5^\circ\text{C}$ 自适应 $1$-bit（金线 $69.2\%\to 10.5\%$）与纯数值底线（青线 $69.2\%\to 2.9\%$）。\textbf{(b)} 全部 $48{,}246$ 留出站对日的多档抖动染色矩阵（$\pm 1\text{h}/\pm 2\text{h}/\pm 3\text{h}$）：即便 $\pm 3\text{h}$ 亦零个 $K_7$ 团，$2$-bit 追回 $99.65\%$（$\pm 2\text{h}$）与 $98.66\%$（$\pm 3\text{h}$）。\textbf{(c)} 共享时钟双探针纯数值解开 $90.80\%$（$1{,}214/1{,}337$）的 $K_3$ 天、加 $1$-bit 达 $99.85\%$（$1{,}335/1{,}337$），并列 USCRN $286$ 槽饱和（$166=166$）与 MT07 $\pm 1$ 自环（$0/33$）对比 $\pm 2$ 恢复（$11/31$）。}
+  \label{fig:p7_fig2}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{北京留出归档跨 $\pm 1\text{h}/\pm 2\text{h}/\pm 3\text{h}$ 精确染色统计（$n=48{,}246$，$\varepsilon=0.5^\circ\text{C}$）。} 上半：单探针并集与多比特染色追回；下半：$K_3$ 双探针消歧。}
+  \label{tab:beijing_ext}
+  \scriptsize
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{抖动（$|\mathcal{O}|$）} & \textbf{名义最大差} & \textbf{纯数值 ($\chi=1$)} & \textbf{1-Bit ($\chi\le 2$)} & \textbf{2-Bit ($\chi\le 4$)} & \textbf{全偏移} & \textbf{2b 追回} \\
+    \midrule
+    $\pm 0\text{h}$ ($1$) & $34{,}859$ & $34{,}859$ & $34{,}859$ & $34{,}859$ & $34{,}859$ & --- \\
+    $\pm 1\text{h}$ ($3$) & $9{,}031$ & $16{,}684$ & $\mathbf{25{,}185}$ ($86.4\%$) & $26{,}522$ & $26{,}522$ & $\mathbf{100.0\%}$ \\
+    $\pm 2\text{h}$ ($5$) & $2{,}275$ & $5{,}488$ & $13{,}915$ ($68.7\%$) & $\mathbf{17{,}705}$ & $17{,}748$ & $\mathbf{99.65\%}$ \\
+    $\pm 3\text{h}$ ($7$) & --- & $1{,}829$ & $6{,}295$ ($56.8\%$) & $\mathbf{9{,}586}$ & $9{,}691$ & $\mathbf{98.66\%}$ \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{$\pm 1\text{h}$ $K_3$ 子集（$1{,}337$ 天）}} & \multicolumn{2}{c}{双探针纯数值：$\mathbf{1{,}214}$（$\mathbf{90.80\%}$）} & \multicolumn{3}{c}{双探针+1-Bit：$\mathbf{1{,}335}$（$\mathbf{99.85\%}$）} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{单探针精确并集与自适应 $1$-bit（$\pm 1\text{h}$）：}在 $48{,}246$ 留出站对日（$\pm 1\text{h}, \pm 0.5^\circ\text{C}$）上，精确并集将认证覆盖由名义最大差 $9{,}031$（正午 $688$）推升至\textbf{$16{,}684$}（$+15.86$\,pp；早期段 $9{,}816\to 18{,}043$，$+17.08$\,pp）。固定 $1$-bit 标志达 $21{,}290$（准点）、$22{,}139$（偏晚）、$22{,}420$（偏早），而自适应 $1$-bit 染色达\textbf{$25{,}185$}——追回全偏移增益（$26{,}522$）的\textbf{$86.41\%$}，仅留 $1{,}337$ 天 $K_3$ 三角形。表~\ref{tab:beijing_witness} 列出奥体中心与昌平三类具象冲突图见证。
+  \item \textbf{全新多档抖动拓展（$\pm 2\text{h}/\pm 3\text{h}$）与 $K_3$ 双探针闭环：}将定理~\ref{thm:chromatic} 延展至 $\pm 2\text{h}$（$5$ 偏移）与 $\pm 3\text{h}$（$7$ 偏移，$03$--$20$ 时）发现高阶染色团极为稀疏：$\pm 2\text{h}$ 下仅 $43/48{,}246$ 天需 $\chi=5$（$\chi=1..5$ 分布：$5{,}488, 8{,}427, 3{,}284, 506, 43$），$2$-bit 追回\textbf{$99.65\%$}；$\pm 3\text{h}$ 下\textbf{零天出现 $K_7$}（$\chi=1..6$：$1{,}829, 4{,}466, 2{,}775, 516, 95, 10$），$2$-bit 仍追回\textbf{$98.66\%$}（$9{,}586$ 对比 $9{,}691$），同时对全部 $1{,}337$ 天 $\pm 1\text{h}$ $K_3$ 验证定理~\ref{thm:twoprobe}：第二探针仅凭纯数值即消歧\textbf{$1{,}214/1{,}337$（$90.80\%$）}，配 $1$-bit 高达\textbf{$1{,}335/1{,}337$（$99.85\%$）}。图~\ref{fig:p7_fig2}a 展示了 $12{,}062$ 对日的完整 $(\varepsilon\times\Delta t)$ 实测相曲面。
+  \item \textbf{跨域失败边界：}在 $361$ 天 USCRN $5$ 分钟降雨归档 \cite{diamond2013uscrn}（站点 $63857$ vs.\ $63829$，$\pm 5\text{ min}$）上，$4$ 槽菜单尚有 $1$-bit 增益（$89\to 93=93$），但开放全天 $286$ 槽后覆盖饱和于\textbf{$166=166=166$}（时间戳增益归零）。在离散游走 MT07（$\{0,\dots,14\}$ 起点 $4$，互换反射/吸收壁，最早分岔 $t=10$：$211$ vs.\ $210$）中，奇数步两世界均为 $0$ 条路径，令 $\pm 1$ 抖动在全部 $33/33$ 槽触发自环（$0/33$），而 $\pm 2$ 维持同奇偶性，纯数值即可恢复 $11/31$ 槽。
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{奥体中心 vs.\ 昌平三类具象冲突图见证（$\pm 1\text{h}, \pm 0.5^\circ\text{C}$）。} 真实逐时三元组 $(t{-}1,t,t{+}1)$ 逐一呈现定理~\ref{thm:chromatic} 的全部无自环图类。}
+  \label{tab:beijing_witness}
+  \scriptsize
+  \setlength{\tabcolsep}{2.6pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{日期 / 时次} & \textbf{奥体中心（$^\circ\text{C}$）} & \textbf{昌平（$^\circ\text{C}$）} & \textbf{冲突图 $G_q$} & \textbf{最小编码} \\
+    \midrule
+    2015-03-02 19:00 & $(12.1, 10.5, 9.5)$ & $(10.8, 9.4, 8.4)$ & 路径 $P_3$（$\chi=2$） & 准点 1b \\
+    2015-03-16 11:00 & $(8.7, 9.8, 11.2)$  & $(10.9, 12.4, 13.0)$ & 单边 $(-1,+1)$ & 偏早/偏晚 1b \\
+    2015-03-09 02:00 & $(1.8, 0.8, -0.1)$  & $(0.2, -0.6, -1.4)$ & 三角形 $K_3$（$\chi=3$） & 2b 或双探针 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{窗口反转、时延—空值权衡与双线性反馈绑定}
+\label{sec:binding}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig3_p7_window_reversal_na_tradeoff_zh.pdf}
+  \caption{\textbf{连续窗口反转曲线（1.5B/4B）、时延 vs.\ 单边 \texttt{NA} 权衡矩阵与 7B/27B 排位反转。} \textbf{(a)} 全新 RTX~5070 连续窗口曲线（$w\in[64,768]$）：\texttt{Qwen3.5-4B} 上 \texttt{reason\_first} 在 $w=64$ 塌至 $8.3\%$ 后显著上升至 $66.7\%$，而 \texttt{receipt\_anchored} 在 $w=64$ 即达 $70.8\%$（中位仅 $27$ 词元，快 $7.1\times$）。\textbf{(b)} 分类通过矩阵（Crameri \texttt{navia\_r}）揭示\emph{时延 vs.\ 单边 \texttt{NA} 检出权衡}：\texttt{receipt\_anchored} 单边 \texttt{NA} 仅 $0/6$，而 \texttt{reason\_first} 将检出翻三倍至 $3/6$（橙框；$1.5\text{B}$ 撞上 $0/6$ 下界）。\textbf{(c)} $7\text{B}$/$27\text{B}$ $192\to 512$t 排位反转（$7\text{B}$ 先解释 $+52.6$\,pp 逆转先决策）。}
+  \label{fig:p7_fig3}
+\end{figure*}
+
+\subsection{观测窗口反转与时延—单边空值检出权衡}
+在 $19$ 组配对取证场景（$7$ 正常值、$4$ 双源失配、$4$ 丢包、$4$ 单边 \texttt{NA}；图~\ref{fig:p7_fig3}c）上，将完全相同的确定性 NF4 生成轨迹从 $192\to 512$ 词元放宽观测后，\texttt{Qwen2.5-7B-Instruct}（$46$ 轮，$12{,}642$ 词元）发生完全排位反转：先决策持平（$7/19\to 7/19$），先解释显著上升 $+52.63$\,pp（$1/19\to \mathbf{11/19}$）。\texttt{Qwen3.8-27B}（$17{,}689$ 词元）上先决策保持领先（$12\to \mathbf{13/19}$ 对比先解释 $1\to 8/19$）。同时 $7\text{B}$ 在单边 \texttt{NA} 场景两窗口均仅 $0/4$。
+
+为检验回执锚定提示能否缓解单边 \texttt{NA} 并追踪连续窗口曲线（$w\in\{64,128,192,256,384,512,768\}$），我们在 RTX~5070 上对 \texttt{Qwen2.5-1.5B-Instruct} 与 \texttt{Qwen3.5-4B} 评测 $24$ 组均衡场景（数值匹配、双源失配、丢包、单边 \texttt{NA} 各 $6$ 组），对比 \texttt{act\_first}、\texttt{reason\_first} 与 \texttt{receipt\_anchored} 三种协议（表~\ref{tab:win_4b}，图~\ref{fig:p7_fig3}a--b）。
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{连续窗口反转受控审计（$24$ 场景，1.5B 与 4B）。} 揭示\emph{时延 vs.\ 单边 \texttt{NA} 权衡}：\texttt{receipt\_anchored} 提速 $7.1\times$（$27$t）却漏检 \texttt{NA}（$0/6$），\texttt{reason\_first} 将 \texttt{NA} 检出翻三倍（$1/6\to 3/6$）。}
+  \label{tab:win_4b}
+  \scriptsize
+  \setlength{\tabcolsep}{2.6pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{模型 / 协议} & \textbf{w64} & \textbf{w192} & \textbf{w384} & \textbf{中位长} & \textbf{非 NA (/18)} & \textbf{单边 NA (/6)} \\
+    \midrule
+    \texttt{4B} \texttt{act\_first} & $18/24$ & $\mathbf{19/24}$ & $\mathbf{19/24}$ & $192$t & $\mathbf{18/18}$ & $1/6$ \\
+    \texttt{4B} \texttt{reason\_first} & $2/24$ & $16/24$ & $16/24$ & $384$t & $13/18$ & $\mathbf{3/6}$ ($3\times\uparrow$) \\
+    \texttt{4B} \texttt{receipt\_anch.} & $17/24$ & $17/24$ & $17/24$ & $\mathbf{27}$t ($7.1\times\downarrow$) & $17/18$ & $0/6$ \\
+    \midrule
+    \texttt{1.5B} \texttt{act\_first} & $12/24$ & $13/24$ & $13/24$ & $103$t & $13/18$ & $0/6$ \\
+    \texttt{1.5B} \texttt{reason\_first} & $0/24$ & $1/24$ & $8/24$ & $328$t & $8/18$ & $0/6$ \\
+    \texttt{1.5B} \texttt{receipt\_anch.} & $7/24$ & $7/24$ & $7/24$ & $192$t & $7/18$ & $0/6$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+表~\ref{tab:win_4b} 暴露了鲜明的工程权衡：在 \texttt{Qwen3.5-4B} 上，\texttt{receipt\_anchored} 仅耗\textbf{$27$ 词元}（比 \texttt{act\_first} 快 $7.1\times$、比 \texttt{reason\_first} 快 $14.2\times$）即达 $17/18$ 非 \texttt{NA} 正确且零窗口滞后，但单边 \texttt{NA} 为 $0/6$；相反，\texttt{reason\_first} 虽在 $w=64$ 显著反转（$2\to 16/24$），却是唯一把单边 \texttt{NA} 检出翻三倍（$1/6\to \mathbf{3/6}$）的协议，因显式逐步核对能识破单边缺失兼容性；而 $1.5\text{B}$ 在全协议均卡死在 $0/6$ 规模下界。
+
+\subsection{残差范数失衡饱和律与 $27\text{B}$ 乘性双线性绑定}
+在 $64$ 对相反首次反馈探针（$128$ 次调用；图~\ref{fig:p7_fig4}c）中，裸 $27\text{B}$ 主机条件切换率为\textbf{$0/64$}（Brier \textbf{$0.20451$} \cite{brier1950verification}）。附加加性头（$\tanh(W_c\mathbf{h}+W_f\mathbf{f})$）仅升至 $12/64$（Brier $0.16711$），而换用乘性双线性头立刻解锁\textbf{$63/64$} 次切换（$28/63$ 双分支均选最优），将 Brier 压降 $\Delta=\mathbf{-0.07134}$（$95\%$ CI $[0.01823,0.12057]$）至\textbf{$0.13317$}（逼近精确 CPU 上界 $0.10909$；用先验期望替代真实反馈使 $31.27\%$ 试次改选并增 $+0.19499$ MSE）。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig4_p7_norm_imbalance_bilinear_3d_zh.pdf}
+  \caption{\textbf{残差范数失衡饱和律（桥接第~2 篇 $\to$ 第~7 篇）与 $27\text{B}$ 乘性双线性绑定。} \textbf{(a)} 全新 $16$ 种子范数失衡扫描（$R=\|\mathbf{h}\|/\|\mathbf{f}\|\in[1,100]$）：\texttt{tanh\_additive} 随雅可比由 $0.493\to 0.0163$ 塌缩，切换率由 $60.4\to 7.75/64$、Brier 由 $0.047\to 0.552$；\texttt{hadamard\_bilinear} 全程锁定 $64.0/64$ 且 Brier 低 $283\times$（$0.00195$）。\textbf{(b)} WebGL2 PBR 三维 $\mathrm{sech}^2(0.16 R|u|)$ 曲面直观呈现加性饱和悬崖与 Hadamard 免饱和脊。\textbf{(c)} 实机 $27\text{B}$ 可切换动作头（$0/64\to 12/64\to 63/64$，Brier $0.2045\to 0.1332$）与四机制对照。}
+  \label{fig:p7_fig4}
+\end{figure*}
+
+第~2 篇已证明大语言模型残差流范数远超单位尺度（$R\in[10,100]$）。全新 $16$ 种子受控扫描（$R\in\{1,3,10,30,100\}$；表~\ref{tab:norm_imb}，图~\ref{fig:p7_fig4}a--b）定量证实了定理~\ref{thm:norm_bilinear}：$R=1$ 时加性头尚可切换 $60.4/64$（雅可比 $0.493$）；一旦 $R$ 步入真实大模型残差区（$R=30\to 100$），加性头雅可比坍缩 $30\times$ 至 $\mathbf{0.0163}$，切换率降至 $\mathbf{7.75/64}$（Brier 上升至 $\mathbf{0.5520}$），而 Hadamard 双线性头全程稳守\textbf{$64.0/64$}（$100\%$ 准确，Brier $\mathbf{0.00195}$——在 $R=100$ 领先\textbf{$283\times$}）。进一步，我们在 RTX~5070 上直接执行 16 种子\textbf{双边门控与门前 \texttt{RMSNorm} 修复对照实验}：在严格全负上下文投影下，未归一化 \texttt{hadamard\_all\_neg\_gate} 与 \texttt{tanh\_additive} 同步彻底坍缩——于 $R=30$ 与 $R=100$ 切换率均归零（\textbf{$0.0/64$}，Brier 升至 $0.250$，平均门活度由 $0.351$ 指数坠至 $1.07\times 10^{-8}$ 与 $5.92\times 10^{-27}$）；而一旦在门控前插入 \texttt{RMSNorm}（\texttt{hadamard\_rmsnorm\_all\_neg}），切换率在 $R\in\{1,3,10,30,100\}$ 全程锁定\textbf{$64.0/64$}且 Brier 恒定为 $\mathbf{0.01165}$（对照正向门控 $64.0/64$、Brier $0.00016$），完整闭合双边饱和与架构修复律。
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{残差范数失衡受控扫描（$16$ 种子，$R\in[1,100]$）与 $20$ 种子四机制受控消融。} 上半验证定理~\ref{thm:norm_bilinear}；下半对比裸主机、线性加性、$\tanh$ 加性与 Hadamard 双线性结构。}
+  \label{tab:norm_imb}
+  \scriptsize
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}rccccc@{}}
+    \toprule
+    \textbf{范数比 $R$} & \textbf{加性切换} & \textbf{加性 Brier} & \textbf{加性雅可比} & \textbf{双线性切换} & \textbf{双线性 Brier} \\
+    \midrule
+    $1.0$   & $60.44/64$ & $0.04718$ & $0.4926$ & $\mathbf{64.0/64}$ & $\mathbf{0.00035}$ \\
+    $3.0$   & $61.62/64$ & $0.03208$ & $0.3252$ & $\mathbf{64.0/64}$ & $\mathbf{0.00009}$ \\
+    $10.0$  & $53.81/64$ & $0.11847$ & $0.1821$ & $\mathbf{64.0/64}$ & $\mathbf{0.00012}$ \\
+    $30.0$  & $33.81/64$ & $0.34181$ & $0.0716$ & $\mathbf{64.0/64}$ & $\mathbf{0.00031}$ \\
+    $100.0$ & $\mathbf{7.75/64}$ & $\mathbf{0.55204}$ & $\mathbf{0.0163}$ & $\mathbf{64.0/64}$ & $\mathbf{0.00195}$ \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{20 种子四机制（$R=1$）}} & \textbf{参数量} & \textbf{切换 (/64)} & \textbf{双支最优} & \textbf{Brier} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\texttt{host\_no\_feedback}} & $2{,}212$ & $0.00$ & $0.00$ & $0.57647$ \\
+    \multicolumn{2}{@{}l}{\texttt{linear\_additive}} & $324$ & $23.70$ & $11.95$ & $0.70921$ \\
+    \multicolumn{2}{@{}l}{\texttt{tanh\_additive}} & $2{,}724$ & $62.65$ & $62.10$ & $0.02517$ \\
+    \multicolumn{2}{@{}l}{\texttt{hadamard\_bilinear}} & $2{,}756$ & $\mathbf{64.00}$ & $\mathbf{63.90}$ & $\mathbf{0.00178}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{二次守恒律主动激发：含噪相界与 $d=6$ 维扩展}
+\label{sec:conservation}
+
+我们在精确 \texttt{float64} 下核验命题~\ref{prop:conservation}，除原 $d=4$ 旋转系统（$m=10, r=2$ 不变量 $x_0^2+x_1^2$ 与 $x_2^2+x_3^2$，$r_0=2$，$12$ 种子）外，新增 $6\times 7$ 含噪相图（$\sigma\in\{0,10^{-5},\dots,10^{-1}\}\times b\in\{0..6\}$）及高维 $d=6$ 系统（$m=21$，$r=3$，目标秩 $18$，$b=0..16$；图~\ref{fig:p7_fig5}）。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig5_p7_conservation_noise_3d_zh.pdf}
+  \caption{\textbf{含噪守恒相曲面（WebGL2 三维）、SVD 谱隙相界与 $d=6$（$m=21$）高维扩展。} \textbf{(a)} WebGL2 PBR 三维真核能量相曲面（$\sigma\in[10^{-5},10^{-1}]\times b\in[0,6]$）：$\sigma\le 10^{-3}$ 在 $b=3$ 即饱和 $100\%$，$\sigma=10^{-2}$ 在 $b=5$--$6$ 跨越悬崖跳升 $51.7\%\to 98.55\%$（金线），$\sigma=10^{-1}$ 跌至 $47.8\%$。\textbf{(b)} Crameri \texttt{lipari} SVD 谱隙矩阵 $s_8/s_9$（$1{,}407\times\to 14.8\times\to 1.16\times$，青框标出精确抗噪相界）。\textbf{(c)} 确定性最大核激发在 $d=4$ 单调推进 $2\to 8$（随机 $0/1{,}000$，$12$ 种子 RMS $23.45\to 1.33$）并在 $d=6$（$m=21$）精确推进 $2\to 18$（$100\%$ 真核能量对比随机 $54/1{,}000$）。}
+  \label{fig:p7_fig5}
+\end{figure*}
+
+\begin{itemize}
+  \item \textbf{$d=4$ 与 $d=6$ 确定性满秩激发：}在 $d=4$（$m=10$）上，被动训练虽压至 $6.49\times 10^{-15}$ 训练 RMS，却承受 $23.449$ 留出 RMS（真能量仅 $25.5\%$）；主动激发沿 $b=0..6$ 严格单调推秩 $[2,3,4,5,6,7,8]$（$1{,}000$ 次随机 $6$ 探针达秩 $7$ 或 $8$ 恰好\textbf{$0/1{,}000$}），将 $12$ 种子留出 RMS 压低 $17.6\times$ 至 $1.334$（真能量 $96.3\%$）。推广至全新 $d=6$（$m=21, r=3$，目标秩 $18$；图~\ref{fig:p7_fig5}c），主动激发经 $b^\star=16$ 步精确逐一推秩 $2\to 3\to\dots\to\mathbf{18}$（$100.0\%$ 真核能量），而 $1{,}000$ 次随机 $16$ 探针仅\textbf{$54/1{,}000$}（$5.4\%$，中位秩 $16$）满秩。
+  \item \textbf{含噪 SVD 谱隙相变（$\sigma\in[10^{-5}, 10^{-1}]$）：}图~\ref{fig:p7_fig5}a--b 标定了精确抗噪前沿：$\sigma\le 10^{-3}$ 时 $b=6$ 维持宽 SVD 谱隙 $s_8/s_9\in[14.8\times, 1{,}407\times]$ 与\textbf{$99.99\%$--$100.0\%$} 真核能量（留出 RMS $8\times 10^{-5}$ 至 $0.0078$）；$\sigma=10^{-2}$ 处前 $4$ 探针停滞于 $51.7\%$，至 $b=5,6$ 越过临界跃升至\textbf{$97.18\%\to 98.55\%$}（RMS $0.095$）；$\sigma=10^{-1}$ 时谱隙塌缩为 $1.16\times$、能量落回 $47.8\%$，划出清晰的物理信噪比边界。
+\end{itemize}
+
+\section{结构先验、等谱硬件重构与猜想泛化边界}
+\label{sec:structural}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig6_p7_structural_expert_impedance_zh.pdf}
+  \caption{\textbf{204 参数 INT8 结构专家（$10^7\times$ 规模逆转）、等谱 \texttt{float64}$\to$交流重构与猜想上限。} \textbf{(a)} 携带等值与缺失先验的 $204$ 参数 INT8 策略在天气与数学反捷径测试均获 $6/6$（$16/16$ 开发+测试），显著优于同规模普通基线（$0/6, 0/6$）、$3\text{B}$ LoRA（$1/6$）与 $14\text{B}$ 编排（$2/6$）。\textbf{(b)} 等谱树最小步阶 $2k+1$ 游走计数在 $k=13$ 撞穿 IEEE-754 \texttt{float64} $2^{53}$ 上限（$7.18\times 10^{17}$ 抹平 $\Delta=1$），驱动 $544.63\text{ Hz}$ 交流阻抗重构（$3.541$ 对比 $3.049$，$+16.1\%$，$80$ 电路复验）。\textbf{(c)} 反例适配器增益（$19/30\to 25/30$）与跨家族自由猜想（$0/3$）、自由规则生成（$0/48$）归零边界。}
+  \label{fig:p7_fig6}
+\end{figure*}
+
+\subsection{为何 $204$ 个结构化 INT8 参数击败 $3\text{B}$--$14\text{B}$ 大模型}
+在跨领域反捷径双世界挑战（$42$ 训练题 / $166$ 记录，$3$ 种子导出 INT8；图~\ref{fig:p7_fig6}a）中，仅以等值与缺失兼容状态编码输入的\textbf{$204$ 参数 INT8 结构专家}在留出天气与离散数学测试均得\textbf{$6/6$}（开发+测试 $16/16$），而观测原始数值的同容量 $204$ 参数普通基线得\textbf{$0/6, 0/6$}。缺乏关系先验的 $10^7\times$ 扩容依旧失效：$3\text{B}$ NF4 LoRA（$51.2\text{K}$ 参数）仅 $1/6$、$3\text{B}$ 外部编排 $0/6$、$14\text{B}$ 外部编排（即使接入结构助手）仅 $2/6$（自驱 $0/6$）；$3\text{B}$ 规则蒸馏（$36$ 逆转组）亦仅 $36\to 37/72$（双世界 $0\to 8/36$，Brier 置信区间跨零）。
+
+\subsection{等谱网络诊断：游走证明 $\to$ \texttt{float64} 撞墙 $\to$ 交流阻抗重构}
+诊断全谱完全一致的等谱电路树（图~\ref{fig:p7_fig6}b）令一切被动谱测量失灵。两名隔离前沿求解器（M1, M2）在读数前独立推导出最小单端口步阶\textbf{$2k+1$}（两装配体精确相差 $1$，如 $k=2$ 时 $1{,}005$ vs.\ $1{,}006$），在 $k\in\{1,3,5,8,13\}$ 上实现\textbf{$10/10$} 盲测认证与\textbf{$10/10$} 缺测拒答（总步阶 $130$ 优于定阶 $160$；零样本 $3\text{B}/14\text{B}$ 选出 $0$ 条有效探针）。
+
+但在 $k=13$ 处，精确整数 $718{,}038{,}535{,}963{,}755{,}295$ 与 $718{,}038{,}535{,}963{,}755{,}296$ 超出 IEEE-754 \texttt{float64} 的 $2^{53}$ 尾数而碰撞成\emph{完全相同的浮点数}，且 $0.1\%$ 相对噪声摧毁 $k\in\{5,8,13\}$ 全部 $0\dots 4k+40$ 步阶（$0/3$）。将该证伪反馈回 M2 触发了真正的物理渠道重构：以端口~$U$ 单频\textbf{交流阻抗正交分量}（$544.63\text{ Hz}$）替代离散游走计数，在 $k=13$ 清晰分离出\textbf{$3.540856$} 对比\textbf{$3.049365$}（\textbf{$+16.1\%$} 相对间隔，经 $80$ 组串并联电路递归独立复验）。
+
+\subsection{反例局部适配与自由猜想诚实上限}
+在主动数学探索套件（\texttt{relation-exploration}；图~\ref{fig:p7_fig6}c）上，可切换 $3\text{B}$ 反例适配器（$147.5\text{K}$ 参数，$540$ 步）将配对反例解释从 $19/30$（$63.3\%$）提至\textbf{$25/30$（$83.3\%$）}，但在三类未见数学家族上产出\textbf{$0/3$} 条有效自由猜想。在 $48$ 个自由规则世界上，动作排序头虽把给定候选双世界率从 $3/18\to 7/18$（耗 $81{,}164$ 词元），自由规则生成仍为\textbf{$0/48$}且最近探针抄捷径已达 $8/18$。相对地，盲审前沿推理在六题外推全过 $6/6$（$14\text{B}/3\text{B}$ 均 $0/6$），给出多项精确证书（加权游走 $1{,}255$ vs.\ $1{,}256$；$4\times 10$ 多米诺覆盖 $18{,}061, 965, 588$ 经 Kasteleyn 行列式 \cite{kasteleyn1961statistics} 复核；模反例 $p=347, 76$ 解与 $17{,}980$ 素数穷举）。而在真实楼宇遥测告警套件中，回传失败日志虽使 $27\text{B}$ 重复工单减半（$37\to 16$），仍未合成状态化 $\le 1$ 去重逻辑。
+
+% === V10_QWEN4_START ===
+\section{35B 执行回执闭环、同算力拆解与弱验证器坍缩边界}
+\label{sec:qwen4_v10_p7}
+
+以上物理与气象域中的主动取证规律，是否同样决定前沿代码与奥赛数学推理代理的迭代成败？我们在 35B \texttt{Qwen4-35B-A3B} 上部署严格零私测泄露的执行回执修复闭环（测试 \texttt{LiveCodeBench} [LCB]、\texttt{FullStackBench} 与 \texttt{MathArena Apex-Shortlist}），结合自适应反刍状态压缩（\texttt{AR-SCP}）与 5 采样多数投票（\texttt{Maj@5}）做同/低算力拆解，并下探 8B--9B 模型的跨尺度边界。
+
+\paragraph{代码与奥赛数学执行回执放大。}
+将迭代严格绑定至外部沙箱 traceback（仅限公开用例，零私有测试泄露）或独立 Python/SymPy 小规模特例验证，带来大幅且极低回退的能力跃升（表~\ref{tab:qwen4_v10_p7}）：\texttt{LiveCodeBench v6}（$N=60$）由 $56.67\%$ 升至 $80.00\%$（$+23.33\,$pp，$14{:}0$ 零回退，$p=1.22\times 10^{-4}$，$p_{\mathrm{holm}}=0.00134$）；$R=3$ 多种子 \texttt{LCB-30} 单轮公开回执修复较零尾 P3 净增 $+10.00\,$pp（$9{:}0$，$p=0.00391$）；\texttt{FullStackBench-Py} 修复由 $16.67\%$ 升至 $28.33\%$（$8{:}1$ 含 1 例回退 \texttt{fsb\_752}，$p=0.0391$；洁净 $N=53$ 为 $18.87\%\to 32.08\%$）；原生 BF16 \texttt{MathArena Apex-Shortlist}（$N=47$，原生基线 $12.77\%$ 含 $82.98\%$ 未闭合截断）中，零额外算力截断闭合（\texttt{V1\_Paper3\_4}，$27.7\text{K}<31.0\text{K}$ tok）先独立拆出 $+10.63\,$pp（$23.40\%$），叠加 Python/SymPy 回执闭环升至 $42.55\%$（$2.32\times$ tok，$15{:}1$，$p=5.19\times 10^{-4}$，$p_{\mathrm{holm}}=0.00363$；早期耗 $8.3\times$ 算力的 $48.94\%$ 组合因非等算力已踢出主结论）。在严格同/低算力嵌套对照（$N=47$，统一判分器）下，修复流掉落后原生 $V0_{32\text{K}}$ 为 $17.02\%$，等算力 $V0\;\mathrm{Maj@5}$ 为 $25.53\%$（$158.5\text{K}$ tok，旧判分器 $21.28\%$），而闭环 \texttt{AR-SCP v2.1} 少用 $31\%$ 算力（$109\text{K}$ tok）即达 $51.06\%$（$24/47$，配对 $12{:}0$，$p=4.88\times 10^{-4}$）。
+
+\paragraph{开放双门控与弱验证器坍缩边界。}
+无门控盲采二轮改写会损害开放任务（\texttt{Open8} $6.93\to 6.24$；\texttt{OpenReason12} 非 R0 7 题 $0{:}7$ 回退），而回执+视觉双门控（\texttt{Open8} $7.46$，$5{:}0$）与在线 \texttt{finish\_reason} 零先知路由（\texttt{OpenReason12} $5.53$，$5{:}0$）将其锁定为严格单调正增益。更为关键的是，跨规模探测揭示了硬性的\textbf{弱验证器坍缩边界}：在 \texttt{Qwen3.5-9B} 上施加无外部执行锚定的纯文本自我验证，在 \texttt{HLE-60}（$10.0\%\to 6.67\%$，$0{:}2$）与 \texttt{AIME-26}（$20.0\%\to 13.33\%$，$1{:}3$）上均\emph{反噬}准确率，且 \texttt{Apex-Shortlist} 陷入绝对能力地板（$0/47\to 1/47$）；即便配备外部沙箱，\texttt{Qwen3-8B} 在 \texttt{LCB-60} 上仅净增 $+3.34\,$pp（$2{:}0$，$p=0.50$），远逊 35B 的 $+23.33\,$pp。由此确立双前提：主动反馈绑定须兼具外部真值锚点与足够的底座纠错容量。
+
+\begin{table}[t]
+\centering
+\caption{\textbf{35B \texttt{Qwen4-35B-A3B} 执行回执反馈闭环实测与 8B--9B 弱验证器坍缩边界。}}
+\label{tab:qwen4_v10_p7}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{1.48cm}>{\raggedright\arraybackslash}p{1.62cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{模型与基准（$N$）} & \textbf{基线 $\to$ 闭环} & \textbf{$b_{01}{:}b_{10}$ ($p$)} & \textbf{反馈绑定与边界说明} \\
+\midrule
+35B \texttt{LiveCodeBench v6}（60） & $56.67\%$\newline$\to$\textbf{80.00\%} & \textbf{14:0}\newline($1.22{\times}10^{-4}$) & 公开 traceback（$p_{\mathrm{holm}}{=}0.00134$） \\
+35B $R{=}3$ \texttt{LCB-30}（90） & $53.33\%$\newline$\to$\textbf{63.33\%} & \textbf{9:0}\newline($0.00391$) & vs.\ P3，零私测泄露单轮修复 \\
+35B \texttt{FullStackBench}（60） & $16.67\%$\newline$\to 28.33\%$ & $8{:}1$\newline($0.0391$) & 洁净 $53$: $18.87{\to}32.08\%$（退 \texttt{fsb\_752}） \\
+35B \texttt{Apex} 同/低算力（47） & $25.53\%$\newline$\to$\textbf{51.06\%} & \textbf{12:0（主论文与姊妹篇五逐题对齐五次多数票口径为 $10/47 \to 24/47$，$14{:}0$，$p{=}1.22{\times}10^{-4}$）}\newline($4.88{\times}10^{-4}$) & \texttt{AR-SCP v2.1} $109\text{K}$ vs.\ $158.5\text{K}$；SymPy $42.55\%$ \\
+8B \texttt{LiveCodeBench v6}（60） & $63.33\%$\newline$\to 66.67\%$ & $2{:}0$\newline($0.5000$) & 跨尺度迁移弱于 35B 纠错容量 \\
+9B \texttt{HLE}/\texttt{AIME}（60/30） & $10/20\%$\newline$\to 6.7/13.3\%$ & $0{:}2$ / $1{:}3$\newline($.50/.63$) & 诚实边界：无锚定自验反而坍缩 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% === V10_1_CLEAN_FORMAL_START ===
+\paragraph{多文件工程回执非对称实证与 Lean~4 / SymPy 形式化核验（含定理~\ref{thm:norm_bilinear} 反例收紧）。}
+在 131K 真实多文件代理三套件中，同一 6.21\,bpw 权重模型在缺乏浏览器渲染/控制台回执的前端二轮盲改中退化 $-120.37$ 分，而在具备 Python 与 pytest 客观执行回执的博士推理与后端二轮中持续正向（零隐藏回归）；4-bit \texttt{T04/R2} 原始 \texttt{<think>} 轨迹亦直录“没有浏览器只能凭感觉调”，随即因 \texttt{js/stats.js:75} 漏定义常量 \texttt{DAY} 致 3D 渲染停摆（即便 4 个后端 API 全返 \texttt{HTTP 200}），直观坐实无观测回执时盲改必然失灵（注：L4 上 $600$-token 截断率达 $81.25\%$ 的 \texttt{arm1b} 短预算对照因触碰反饥饿红线未计入本文推理结论）。形式化方面，\texttt{FormalProofs\_Lean4/}\allowbreak\texttt{Paper7\_ActiveForensics.lean} 全部 6 条核心定理与反例——涵盖原 4 条冲突图色数、双探针有向交集严格真包含、双边范数失衡饱和与守恒激发，以及 V11 新增的双探针共享自环/残余边不充分、三元超图冲突间隔与精确满秩 vs.\ 含噪 $\sigma_{\min}$ 反例——连同 \texttt{V12\_\allowbreak ConstructiveAndComplexity.lean} 中的 V12 渐近尺度稳定性定理（\texttt{thm\_\allowbreak v12\_\allowbreak p2\_\allowbreak p7\_\allowbreak spherical\_\allowbreak lifting\_\allowbreak and\_\allowbreak scale\_\allowbreak bound}）及 \texttt{SymPy 1.14.0} 雅可比/极限检查均已通过 \texttt{Lean 4.35.0} 零 \texttt{sorry} 验证。
+
+\paragraph{V12 建设性升级：门前硬件舍入地板、随机可观性协方差、重尾放大与 Manski 审计。}
+三项 V12 建设性分析进一步打通连续理论与实机部署的裂口：（1）\textbf{硬件舍入地板 vs.\ 渐近 $O(R^{-2})$ 衰减}——在四款真实模型（\texttt{Qwen2.5-0.5B/1.5B}、\texttt{Qwen3.5-0.8B}、\texttt{LFM2.5-1.2B}，交叉尺度 $R_{\mathrm{cross}}=\sqrt{D\varepsilon}\in[0.0299,0.1431]$）上横跨 $R\in[10^{-4},10^3]$ 扫描实测，FP64 误差直至 $R=10^3$ 严格服从 $\|N_\varepsilon(R\hat{\mathbf{h}})-\sqrt{D}\hat{\mathbf{h}}\|_2 \le D^{3/2}\varepsilon/(2R^2)$（仅在 $R=10^3$ 出现 $7.1\times 10^{-15}$ FP64 相消尾差），而低精度硬件远在 $R=100$ 之前便撞上平坦舍入地板（BF16 约 $2.41\text{--}3.08\times 10^{-3}$，FP16 约 $2.98\text{--}3.56\times 10^{-4}$；在 \texttt{LFM2.5-1.2B-Instruct}、\texttt{Qwen3-1.7B} 与 \texttt{Qwen3.5-4B} 跨尺度复核中同步复现 BF16 $2.39\text{--}3.81\times 10^{-3}$ 与 FP16 $3.00\text{--}4.43\times 10^{-4}$，并将精确零输入范数严格定位于 GDN 门控 \texttt{linear\_attn.norm} 层：\texttt{Qwen3.5-4B} 检出 $24/105$ 层，而 \texttt{Qwen3-1.7B} $0/113$ 层、\texttt{LFM2.5-1.2B-Instruct} $0/45$ 层均为零），证明在真实大模型 $R\ge 10$ 区间支配门前精度的已是浮点舍入而非 $\varepsilon$；（2）\textbf{随机可观性协方差与重尾极值放大}——将命题~\ref{prop:conservation} 升级为各向同性噪声协方差 $\mathbb{E}\|\widehat{\mathbf{x}}-\mathbf{x}\|_2^2 = \sigma^2\sum_i \sigma_i^{-2}$，跨 $\delta\in\{1,10^{-1},10^{-2},10^{-3}\}$（$\kappa\in[2.62,2000]$，数值秩在 $\delta\le 10^{-2}$ 从 $2$ 塌至 $1$）的高斯实测 MSE（$0.000296, 0.0200, 2.031, 198.65$）精确吻合理论（$0.0003, 0.0201, 2.0001, 200.0001$）；但一旦替换为等方差重尾 Student-$t_3$ 噪声，MSE 虽几乎不变，$99$ 分位重建误差却系统膨胀 $1.23\times\text{--}1.31\times$、最坏误差膨胀 $5.7\times\text{--}8.7\times$（$\delta=10^{-3}$ 处 $334.87$ 对比 $58.24$）；（3）\textbf{饥饿对照与无回执闭环的 Manski 识别}——套用第~4 篇非参数部分识别界表明，被排除的 L4 $600$-token \texttt{arm1b} 对照（$81.25\%$ 截断）真实差异区间 $[-0.1875,+0.6250]$ 跨零不可辨识；而在 131K 60 槽套件上，最坏 Manski 下界严格认证具备执行回执的后端（$+331.77$）与博士推理（$+95.0$）净增为正，缺乏浏览器回执的前端（$-159.05$）则仍未可辨识。按\emph{最低充分复杂度}准则，日常部署保留二阶 SVD 协方差与门前 \texttt{RMSNorm} 即可，仅在传感噪声呈重尾高峰度或 $R\ge 10$ 低精度场景按需开启 $p_{99}$ 分位与 BF16 舍入地板审计。
+% === V10_1_CLEAN_FORMAL_END ===
+% === V10_QWEN4_END ===
+
+\section{讨论、诚实边界与四步主动取证设计原则}
+\label{sec:discussion}
+
+\textbf{相关语境与诚实适用边界。}
+经典贝叶斯最优实验设计 \cite{chaloner1995bayesian} 与池化主动学习 \cite{settles2009active} 默认观测渠道无损且后验更新校准良好。本文四大实证域揭示了该理想假设在真实系统中的裂口：最坏时钟抖动把探针选择化为精确图染色（$\chi(G_q)$）；解码窗口上限与大模型残差范数失衡（$R\gg 1$）阻断隐式反馈更新，除非显式接入乘性双线性门控；锁定子空间被动采样令训练误差低至 $10^{-15}$ 却暗藏伪守恒量；IEEE-754 浮点尾数在 $k=13$ 处抹平数学上精确的组合差分。本文亦明确保留三项边界：（1）双探针边交集假定两小时共享同一时钟偏移（若两探针偏移独立，冲突图将重扩为直积图）；（2）$27\text{B}$ 乘性双线性头仍需在配对探针轨迹上做轻量监督校准而非零样本提示；（3）反例适配在跨家族自由猜想（$0/3$）与状态化告警去重上仍存硬上限，凸显开放符号理论合成尚未解决。
+
+\textbf{四条可操作主动取证设计准则。}
+纵观气象遥测、二次物理、等谱电路与多轮大模型代理，主动可辨识性要求协同设计\emph{探针空间}、\emph{反馈绑定代数}与\emph{物理测量渠道}：
+\begin{enumerate}
+  \item \textbf{冲突图染色与共享时钟双探针：}增加遥测比特前先算 $\chi(G_q)$（$\pm 1\text{h}$ $1$-bit 追回 $86.4\%$，$\pm 2\text{h}/\pm 3\text{h}$ $2$-bit 追回 $98.7\%$--$99.7\%$），并用双探针边交集消歧 $99.85\%$ 的 $K_3$ 瓶颈。
+  \item \textbf{乘性双线性反馈与空值预算权衡：}在活跃非负上下文门控（$\exists j,\,(W_c\hat{\mathbf{h}})_j \ge 0$）下以 Hadamard 双线性门控取代加性反馈头以免疫大模型残差范数失衡饱和（解锁 $27\text{B}$ $63/64$ 切换），并显式权衡回执锚定低时延（$27$t）与先推理单边 \texttt{NA} 敏感度（$3\times$ 提升）。
+  \item \textbf{最大核投影激发与 SVD 噪隙审计：}按 $b^\star=m-r-r_0$ 确定性打破 $d=4$ 与 $d=6$ 锁定秩亏，并验证 $s_{m-r}/s_{m-r+1}>10\times$ 抵御传感噪声。
+  \item \textbf{结构关系先验与硬件证伪驱动重构：}在纯扩容失灵处嵌入轻量关系先验（$204$ INT8 参数），并在数值精度或噪声关闭离散探针时重构物理测量模态（如 $544.63\text{ Hz}$ 交流阻抗）。
+\end{enumerate}
+
+\bibliographystyle{ieeetr}
+\bibliography{master_references}
+
+
+\section*{定理证明简录}
+{\small
+以下按正文出现顺序列出全部定理的精简证明要点。\par\smallskip
+\noindent\textbf{定理 1（单探针冲突图色数律）。}\;身份识别失败当且仅当存在同色边 $(i,j)\in E_q$；自环 $(i,i)$ 在任意映射下恒同色，无自环时消除同色边即正常顶点染色，故 $C_{\min}(q)=\chi(G_q)$ 且 $C\le 2$ 等价于图无奇圈。\par\smallskip
+\noindent\textbf{定理 2（双探针有向冲突交集消解）。}\;联合观测混淆 $(A,i)$ 与 $(B,j)$ 当且仅当 $(i,j)\in D_{q_1}\cap D_{q_2}$；经对称化得 $E_{q_1,q_2}=(D_{q_1}\cap D_{q_2})\cup(D_{q_1}\cap D_{q_2})^\top\subseteq E_{q_1}\cap E_{q_2}$，消去 $K_3$ 任一边即成二分图（$\chi\le 2$）。\par\smallskip
+\noindent\textbf{定理 3（残差范数失衡饱和与门前 RMSNorm 消除）。}\;对 $\mathbf{u}_{\mathrm{add}}$ 求导由 $\mathrm{sech}^2(z)\le 4e^{-2|z|}$ 得 $O(e^{-2Ru_{\min}})$ 衰减；双线性门 $\sigma(z)\ge 1/2$（$z\ge 0$）但全负仍指数衰减；门前归一化 $N_\varepsilon(R\hat{\mathbf{h}})$ 满足精确球面误差界 $\|N_\varepsilon(R\hat{\mathbf{h}})-\sqrt{D}\hat{\mathbf{h}}\|_2\le D^{3/2}\varepsilon/(2R^2)$，令下游 $L$-Lipschitz 门控在大 $R$ 下无坍缩。\par\smallskip
+}
+
+\end{document}

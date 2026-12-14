@@ -1,0 +1,312 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col}
+
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.6em}
+\begin{document}
+
+\makepreprinttitletwo
+  {Numerical Pathologies, Evaluation Traps, and Long-Context Sensing Laws in Low-Bit White-Box Foundation Models}
+  {Anonymous Authors}
+  {Vertical Sister Paper 5 to ATLAS --- Expanded Research Draft v2.0, 2026-12-11}
+  {Low-Bit Survival Bifurcation, Fluid-Mantissa 4\textsuperscript{k} Law, Seven Evaluation Traps, Pre-RMSNorm Hadamard Sensor, and 306K Self-Compression}
+  {Low-bit LLM deployment requires separate controls for numerical survival, terminal evaluation and feedback sensing. First-token bifurcation follows a conditional hazard product, while a BF16 midpoint cell can erase an in-place edit. Nested Fluid-Mantissa planes yield a discrete $4^k$ trade in the ideal variance model, and exact margin transfer requires $\mathrm{MQFR}>1$ for a realized uncertainty set with attainable worst errors. Track 6B with 40/40 layers available logs 1,698,312 promotions and changes strict accuracy from 7/24 to 8/24. A format prefix raises median choice mass from 0.000284 to 0.999866 with little accuracy change. The raw-evidence factorial and snapshot controls expose draft interference and remove all 145 false commits on the paired 300-case subset. Length-calibrated CAST has a measured $28.57\%$ prior crossover, and Manski bounds account for missing terminal outcomes. A pre-RMSNorm bilinear probe holds 64/64 switches in a controlled norm sweep. An external-verifier comparison lifts Apex from 10/47 to 24/47. Frozen tagged-context evidence reports 32/32 recall after rolling compaction versus 27/32 under hard truncation.}
+
+\section{Three failure modes, three observable contracts}
+
+
+A low-bit decoder can preserve average language-model loss while changing the first greedy token and the rest of a long continuation. A grading harness can change its measured choice margin while leaving accuracy nearly flat. A feedback head can ignore small but valid evidence because the residual input saturates its nonlinearity. These failures all emerge when a scalar observation is used outside the conditions that make it interpretable. We make each condition explicit for Qwen-family, LFM, and other frozen foundations, with the 35B hybrid as the main long-context test bed.
+
+For execution, the endpoint is token survival or certified agreement under a margin model. For evaluation, it is a task terminal outcome under a fixed denominator, source version, extraction protocol and target prior. For sensing, it is whether toggling a relevant evidence variable can predictably change the desired readout, with controls for context norm and timing. Token-level parity, visible accuracy and recoverable evidence are measured separately throughout. The present studies draw on outlier-aware quantization \cite{bondarenko2023quantizable,xiao2023smoothquant,dettmers2023qlora,micikevicius2022fp8}, recurrent and sparse architectures \cite{dao2024mamba2,yang2025gateddeltanet,deepseek2024deepseekv3,amini2025lfm2}, and protocols for option-order effects, confidence and abstention \cite{pezeshkpour2024optionorder,kadavath2022knowwhattheyknow,slobodkin2023unanswerability}. Internal ranking and repetition are intermediate diagnostics; their relationship to externally verifiable success needs a paired test.
+
+
+\section{First-token bifurcation and representable edits}
+
+
+Let $z_s$ be the full-precision logits on a reference prefix, $y_s$ its unique greedy winner and $\epsilon_s$ the quantized error on that same prefix. At step $s$, preservation requires $z_{s,y}-z_{s,j}>\epsilon_{s,j}-\epsilon_{s,y}$ for every $j\ne y_s$. A top-two margin is sufficient when it exceeds a common upper bound on differential errors. With $\tau$ the first changed token, the chain rule gives survival for prompt $i$ as
+\begin{equation}
+ S_i(t)=\prod_{s=1}^t\{1-\Pr(\tau_i=s\mid\tau_i\ge s,i)\}.
+ \label{eq:survival}
+\end{equation}
+The conditional hazard identity is exact without independence. The fitted margin-only $h(m_{is})$ model assumes that margin is sufficient for the conditional hazard, or supplies an approximation to it. Pooling $S_i(t)$ over prompts weights each prompt once. For small hazards the log product is $-\sum_s h_s+O(\sum_s h_s^2)$, so even $h=0.01$ yields $1-0.99^{48}\simeq0.383$. The shift in predictive loss can remain tiny because the first token near a decision boundary need not account for much average probability mass.
+
+The distinction between conditional hazards and marginal non-flip probabilities matters. For two equally likely latent prompt types, suppose the two step survival probabilities are $(0.9,0.1)$ and $(0.1,0.9)$ with independence conditional on type. The true joint survival is $0.09$, below the product $0.25$ of the marginal means. A common sensitivity factor with both coordinates monotone in the same direction can reverse this inequality by positive association. Thus a survival curve fitted from pooled margins is a diagnostic; the exact prefix-matched pairs in Fig.~\ref{fig:hazard} supply the observed first-divergence outcomes. Treating 48 steps from a single prompt as independent samples would overstate the population denominator.
+
+A second floor appears before any logit comparison. For an interior normal BF16 value in binade $[2^e,2^{e+1})$, adjacent spacing is $u=2^{e-7}$. Round-to-nearest preserves a stored value $w$ if an update stays strictly inside its midpoint cell. For a symmetric interior cell this is $|\Delta w|<u/2$. At a power-of-two boundary the two spacings can differ; ties depend on the rounding rule and subnormals require the corresponding lattice. The master update can be nonzero while its separately written BF16 increment vanishes. Accumulating the update at higher precision before rounding or applying an inference-time residual preserves a different arithmetic path. In a frozen 35B audit, changing write strategy and over-amplifying a narrow LoRA direction altered how many BF16 elements moved, while retaining a separate endpoint for accuracy. This makes an FP32 control and native-precision parity necessary companions to large apparent gain.
+
+Let $G_E=\Delta W\Sigma_x\Delta W^\top$ have nonnegative eigenvalues $\lambda_i$. Since $\lambda_i^2\le\lambda_{\max}\lambda_i$, the top directional share satisfies $\lambda_{\max}/\sum\lambda_i\ge1/d_{\rm PR}$, with $d_{\rm PR}=(\sum\lambda_i)^2/\sum\lambda_i^2$. The discrete-lattice energy identity along a unit direction $\hat u$ is
+\begin{equation}
+ \|e\|^2=(e^\top\hat u)^2+\|e-(e^\top\hat u)\hat u\|^2.
+ \label{eq:lattice}
+\end{equation}
+At fixed total error, rotating error away from a sensitive direction transfers it into its complement. NDLG uses scale and rounding choices to do this without growing the weight code. A low effective rank supports the search for a few sensitive directions. Accuracy still depends on what the downstream network reads. RMS normalization reduces one radial degree of freedom but does not suppress all quantization error \cite{zhang2019rmsnorm,sun2024massiveactivations}.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_p6_multib_quant_hazard_3d.pdf}
+\caption{First-divergence survival across quantized LLMs. Empirical prompt-level survival, margin strata and a constant-hazard idealization have different roles. Precision comparisons use a matched reference prefix.}
+\label{fig:hazard}
+\end{figure*}
+
+\section{Fluid mantissa and robust promotion}
+
+
+NVFP4 shares a UE4M3 scale per $g=16$ entries. With the same block scale and shared exponent/sign convention, E2M1 values can be embedded in the E2M2 and E2M3 lattices. Appending mantissa planes retains the coarse representation while producing smaller steps. Within a binade, refinement by $k$ halves the grid width $k$ times. The uniform interior quantization variance $\Delta^2/12$ therefore falls by $4^k$ in the idealized variance model. Across real blocks, outliers, scale choices and occupancy alter this ratio: frozen measurements show about $3.66\times$ and $13.5\times$ for one and two planes.
+
+
+For two blocks with sensitivities $w_1,w_2>0$ and $v_i=c2^{-2b_i}$, fixed $b_1+b_2$ fixes $v_1v_2=P$. The weighted AM--GM bound $w_1v_1+w_2v_2\ge2\sqrt{w_1w_2P}$ is tight at $w_1v_1=w_2v_2$. For more blocks, a Lagrange multiplier gives the same equalization in the interior. A one-bit transfer from a low priority block to a high priority block reduces high-block distortion by $(3/4)v_4w_{\rm high}$ and increases low-block distortion by $3v_4w_{\rm low}$. Hence the sign is favorable exactly when $w_{\rm high}>4w_{\rm low}$. Likewise a two-bit trade reduces distortion precisely when the sensitivity ratio exceeds 16. At equal group count and $w_i$ flat, uniform precision is favored. For Top-8 patterns with two one-bit promotions and two demotions, the criterion is $w_1+w_2>4(w_7+w_8)$. Accounting includes scales and any resident auxiliary planes. A policy that streams blocks and counts only effective routed precision need not have the same storage or throughput as a static model of that bitrate.
+
+For deployment transfer, let $m_j>0$ be oriented margins of all protected gate and Top-$k$ constraints and $F_j$ their attainable worst adverse deviations. Robust strict preservation is equivalent to $m_j>F_j$ for all $j$. Necessity follows by evaluating an attaining adverse perturbation for a failed constraint, and sufficiency follows by bounding each perturbed margin below by $m_j-F_j$. When all nonzero $F_j$ are available, this is $\mathrm{MQFR}=\min_j m_j/F_j>1$. Zero-error constraints need only positive margins. A bound obtained by adding independent block norms may overapproximate a coupled error set. It yields a sufficient certificate and can reject a safe configuration. For a gate transition, measure its score error; for a Top-$k$ set, check each outside candidate against each inside competitor at the decision boundary. An agreeing short decode is useful evidence only for its realized comparisons.
+
+T95 uses a trigger when observed margin $g<\tau$ and compares possible error radii of the low and promoted storage tiers. When $\mathrm{hi}\le\mathrm{lo}$, promotion changes the robustness verdict only for $\mathrm{hi}<g\le\mathrm{lo}$, and it is executed by this policy only for $g<\tau$. The derivation intersects the set where low precision fails the robust certificate with the set where high precision passes and the gate actually fires. If $g\le\mathrm{hi}$, even the promoted conservative bound fails. If $g>\mathrm{lo}$, promoting is unnecessary for the tested certificate. This separates requested promotions, effective promotions and certified rescues. It also explains why charging the runtime for every requested block can obscure the main scientific comparison.
+
+The equal-bit controls and live deployment cohorts in Table~\ref{tab:precision} illustrate different units. GDN sensitivity is normalized per parameter, with 89--117-fold leverage relative to MLP in the measured Q3 assays. The 18-item live RankFluid run is $12/18$ at 129.8 tok/s, whereas the follow-up Track~6B uses 24 items with native 40/40-layer access and 1,698,312 actual upgrades, with a 12-layer mask and a two-expert promotion cap. Closure goes from $9/24$ to $8/24$, and the correctness test gives $p=1.0$. On Track~6B the paired $2{:}1$ change gives a one-item net increase and lowers throughput from 152.55 to 126.91 tok/s. No item-level gain is inferred solely from upgrade volume.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_fluid_pareto.pdf}
+\caption{Equal-BPW mantissa and static allocation. The Pareto panel includes scale metadata, cross-scale controls and error reduction per parameter. See Table~\ref{tab:precision} for independent live promotion cohorts.}
+\label{fig:fluid}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Low-bit numeric assays and independent live cohorts.}
+\label{tab:precision}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}@{}}
+\toprule
+\textbf{Control} & \textbf{Reference} & \textbf{Variant} & \textbf{Observed quantity} \\
+\midrule
+Static NDLG & 4.50 bpw & 4.50 bpw & Logit KLD $-26.2\%$ \\
+Hybrid mantissa & 4.85 bpw & 4.85 bpw & Matched-band KLD $-53.7\%$ on 4B \\
+GDN leverage & Q3 MLP & Q3 GDN & Per-parameter error reduction $89$--$117	imes$ \\
+Live rank-fluid, $N=18$ & $10/18$, $171.4$ t/s & $12/18$, $129.8$ t/s & Different from Track 6B \\
+Track 6B, $N=24$ & $7/24$, $152.55$ t/s & $8/24$, $126.91$ t/s & Q8 active $1{,}698{,}312$ events; $2{:}1$ \\
+Track 6A, $N=96$ & 4L unlatched & $p_{\rm sign}=1.0$ & Subcritical null \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Exhibit 1. Frozen format prefill under audit}
+{\small
+\begin{verbatim}
+\boxed{
+\end{verbatim}
+}
+
+
+\section{Evaluation traps and identifiable deployment effects}
+
+
+Raw answer scoring is the first vulnerable interface. We inherit the frozen text-model audit and include the multiple-choice prompt-prefix effect as a separate trap (Table~\ref{tab:traps}). Word-level repetition can miss concatenated loops, whereas a character metric can give a deceptively low value when invalid characters and whitespace replace the investigated string. A judge can assign similar labels at high raw agreement while its chance-corrected reliability collapses in a rare class. The weighted agreement coefficient needs a fixed ordered rubric \cite{cohen1968weighted}. Forced response formatting can manufacture clean-looking A/B probabilities with no improved reasoning. These effects motivate an audit of raw strings before interpreting automatic preference scores \cite{zheng2023llmjudge,sharma2024sycophancy,rottger2024xstest}.
+
+For Grounding v2, the calibrated conditional steering score is a cosine $s(h,L)$ at a frozen readout and threshold $\tau(L)$. A gate writes only when $s>\tau(L)$, with norm restoration applied as a separate operation. Let $\pi$ be the unanswerable prevalence, $a=\mathrm{TPR}\,\delta_{\rm gain}$ and $b=\mathrm{FPR}\,\delta_{\rm harm}$. If untriggered outputs are unchanged, the paired expected lift is
+\begin{equation}
+ \Delta(\pi)=\pi a-(1-\pi)b,\qquad \pi^\star=\frac{b}{a+b}
+ \label{eq:prior}
+\end{equation}
+when $a+b>0$. The live GLM-4.7-Flash cohort gives $a\simeq0.1302$ and $b\simeq0.0521$ from $158/192$, $13/96$, and trigger-conditioned gain and harm $0.1582$ and $0.3846$. Its crossover is $28.57\%$. At $\pi=2/3$ the recorded lift is $+6.94$ pp, at $20\%$ reweighting gives $-1.56$ pp. These priors change mixture weights, not the conditional accuracy estimates. Figure~\ref{fig:cast} shows why the threshold must also calibrate length: GLM-4.7's score drift increases while 320B unique and conflict strata drift downward. Freezing the calibration and reporting all strata make the measured conditional gain transportable under a specified prior shift \cite{lee2025cast,panickssery2024caa,li2023iti,shi2024cad,yin2023selfaware}.
+
+Item-order symmetry in psychometrics requires original and reversed response mappings on the same fixed item set. If two mapping orders lead to missing or unparseable responses, both failures remain in the denominator. Excluding failed responses by arm conflates construct score with compliance. A held-out task and a factor-specific blind rating can expose inflated apparent consistency or shortcut preferences \cite{huang2024psychobench,serapiogarcia2025psychometric}. On the frozen multiple-choice prefill audit, adding the verbatim prefix in Exhibit 1 shifts median mass from 0.000284 to 0.999866 and mapping flips from $172/176$ to $5/176$, while the raw correct numbers change only $178/352$ to $181/352$. Display order flips correspond to a separate observable. This harness is an intervention on the conditional distribution used to evaluate the model.
+
+
+Budget truncation creates missing terminal labels. Let $Y_i\in\{0,1\}$ be terminal success, with $s$ observed positives out of $N$ and $m$ missing. Assignment of all missing to failure or success gives the sharp finite-sample bounds $[s/N,(s+m)/N]$ \cite{manski1990nonparametric}. For paired gain, sum each unit's smallest and largest feasible $Y_i(1)-Y_i(0)$. When both sides are missing, the interval is $[-1,1]$. When one side is observed, it tightens to $[0,1]$ or $[-1,0]$ depending on the value and arm. On 235 matched prefixes, EOS rises from $10/235$ to $132/235$ with a longer cap. For the 28 focal short-cap cases, neither arm pair has both terminal endpoints observed, and the frozen joint audit yields the vacuous net bound $[-1,1]$. Prefix-level apparent positives, ties and negatives then cannot determine a terminal ranking.
+
+
+The fixed-denominator psychometric audit makes the order test algebraic. Code the ordered semantic response as $x\in\{-1,1\}$ and its display position as $z\in\{-1,1\}$. Reversing the semantic-to-position mapping multiplies the relation between $x$ and $z$ by $-1$. A position-locked decoder can repeat the same displayed letter and therefore invert its semantic choice. A genuinely order-invariant answer should do the opposite and flip its displayed letter. Count a pair as successful only if both responses parse and the decoded semantics agree. In frozen models with 96/96 parsing, base order symmetry was $89.6\%$ (Gemma-4), $68.8\%$ (GLM-5.3 320B), $60.4\%$ (Nemotron-3) and $20.8\%$ (LFM2.5). The Gemma-4 low-agreeableness arm's OOS fell from $91.7\%$ to $12.5\%$, exposing letter position lock-in that a one-order version could label a large trait shift. A dose-controlled cognitive-distortion direction instead had a trough of $41.7\%$ OOS at the near-neutral semantic level and rebounded to $91.7\%$ after crossing, consistent with two stable preference ends separated by an unstable midpoint. Both the parsed denominator and the individual semantic signs are needed to distinguish these results.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_opposite_drift_cast_tauL.pdf}
+\caption{Length drift and CAST-$\tau(L)$ in LLM grounding. Score drift changes sign across model/stratum combinations; the gate must be calibrated for the length and reporting population.}
+\label{fig:cast}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Seven measured text-LLM evaluation traps with paired repairs.}
+\label{tab:traps}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+\textbf{Trap} & \textbf{Measured distortion} & \textbf{Audit control} \\
+\midrule
+Bilingual lexicon & Gemma-4 $9/16\to14/16$, $8/16\to16/16$ & Uniform bilingual rules plus row review \\
+Word-level loop blindness & Word rep3 zero; char5 $0.771$--$0.988$ & Inspect raw and character runs \\
+Whitespace and UTF-8 & $16/16$ U+FFFD, $59.7\%$ whitespace & Count replacement characters \\
+Judge and loop swap & Coherence $\kappa_q=0.033$, facts $0/4$ for loop swap & Axis-wise agreement and facts \\
+Lexical and order leakage & Matched-phrasing AUC $0.5087$ & Group split and AB/BA symmetry \\
+Collateral and probes & Unconditional steering facts $4/4\to0/4$ & Unrelated facts and history controls \\
+Format-conditioned mass & $0.000284\to0.999866$, flips $172/176\to5/176$ & Freeze prefix, show raw score \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The route-probe control illustrates a second separation inside the evaluation pipeline. In the frozen OLMoE-7B setup the double-held-out pre-generation cue is readable from routing in 192/192 cases. Blinded visible warm-versus-formal contrast is present in only 28/48 paired answers. At a 48-token budget, lookup accuracy changes from 32/32 plain to 29/32 warm and 26/32 formal, with some formal outputs truncated inside the salutation. On TinyMoE the same cue is initially readable but falls to 54.7\% by the assistant marker. A valid probe can therefore index either persistent routing or a fleeting surface feature. Inspect cue-to-output timing and terminal accuracy before interpreting the probe as a usable capability.
+
+\section{Evidence handoff and atomic commits}
+
+
+Let $p_{es}$ be accuracy with evidence type $e\in\{R,S\}$ (raw or stale) and draft shown indicator $s\in\{0,1\}$. Pure draft interference is $p_{R1}-p_{R0}$. The interaction is
+\begin{equation}
+ \Delta_{\rm int}=(p_{S1}-p_{S0})-(p_{R1}-p_{R0}).
+ \label{eq:handoff}
+\end{equation}
+In a balanced correct/wrong-draft design, fixing raw evidence gives $p_{R1}=\frac12(p_{R1,+}+p_{R1,-})$. The two draft-conditional outcomes are identifiable in the trial even though their average alone loses their asymmetry. The 4B matrix gives $p_{R1}-p_{R0}=-7/48$, $p_{S1}-p_{S0}=24/48$, hence interaction $31/48$ or $64.58$ pp. Qwen2.5-1.5B's matrix has the same interaction from different cell differences. In LFM both raw cells yield $14/24$, but 3 of 12 prompts with a correct input draft yield wrong outputs. Directional errors are offset by recoveries. A single scalar mixture of evidence and draft would hide this mechanism in the raw cell.
+
+Atomic commit has an explicit precondition: require one frozen snapshot identifier covering the expected shard set, with consistent versions and validation at the point of write. Checking whether cited rows are authentic proves local membership. It says nothing about omitted shards or the possibility that snapshot versions were mixed between read and commit. On a missing-shard cohort, local citation verification issues 145/300 false commits. The coverage-aware gate on the very same cohort yields 0/300, and the broader invalid set gives 0/900. In the separate valid or idempotent 600-case stress, 600/600 are retained. Table~\ref{tab:handoff} and Fig.~\ref{fig:handoff} keep paired and extended denominators visible. A verified protocol state records receipt and covers the commit boundary, while the content claims of the underlying system remain subject to their own scoring.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_p6_handoff_factorial_commit.pdf}
+\caption{Raw evidence and draft display factorial with snapshot and proxy scope checks. The commit result is analyzed within the matched missing-shard subset before extending the denominator.}
+\label{fig:handoff}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Draft factorial and commit gates. Raw/stale refer to evidence supplied to the recipient.}
+\label{tab:handoff}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+\textbf{Cohort} & \textbf{Reference} & \textbf{Changed interface} & \textbf{Measurement} \\
+\midrule
+Qwen3.5-4B raw & $48/48$ & $41/48$ & Draft attached, $5/24$ wrong drafts copied \\
+Qwen3.5-4B stale & $0/48$ & $24/48$ & Draft attached, interaction $+64.58$ pp \\
+Qwen2.5-1.5B raw & $28/48$ & $15/48$ & Draft contamination $-27.08$ pp \\
+LFM2.5-1.2B raw & $14/24$ & $14/24$ & Wrong after correct draft $3/12$ \\
+Missing shard & $145/300$ & $0/300$ & False commits, paired cohort \\
+All invalid stress & Extended & $0/900$ & False commits \\
+Valid/idempotent & Independent & $600/600$ & Accepted \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Long-context sensing, active verification and retention}
+
+
+Consider $\|h\|/\|f\|=R$ and hold $\|f\|=1$. For an additive probe $a=\tanh(W_ch+W_ff)$, its feedback Jacobian is $\operatorname{diag}(\mathrm{sech}^2(W_ch+W_ff))W_f$. If $\min_j|(W_c\hat h)_j|=u_{\min}>0$ and $\|W_ff\|_\infty\le C$, each preactivation magnitude is at least $Ru_{\min}-C$. From $\mathrm{sech}^2 z\le4e^{-2|z|}$, the norm is at most $4\|W_f\|e^{2C-2Ru_{\min}}$ once the lower bound is positive. This is a saturation mechanism even when the evidence itself remains available. For $b=\sigma(W_ch)\odot W_ff$, the Jacobian becomes $\mathrm{diag}(\sigma(W_ch))W_f$. A row with positive context preserves at least half its feedback scale; all-negative projected context can suppress all rows through sigmoid saturation.
+
+
+Normalize the context \emph{before} the bilinear gate. $N_\varepsilon(h)=h/\sqrt{\|h\|^2/d+\varepsilon}$, so $N_\varepsilon(R\hat h)$ approaches $\sqrt d\,\hat h$. The scale discrepancy is bounded by $d^{3/2}\varepsilon/(2R^2)$ from $1-(1+x)^{-1/2}\le x/2$ for $x\ge0$. With a bounded matrix $W_c$, all gate preactivations now remain bounded uniformly in $R$. A finite sigmoid input gives a positive diagonal factor. The remaining rank and conditioning come from $W_f$ and the fixed normalized context. Flipping evidence involves comparing two related inputs at fixed context, so a simple always-trigger policy cannot pass both directions of the controlled switch test. Calibration and discrimination remain distinct quantities \cite{brier1950verification,settles2009active}.
+
+Figure~\ref{fig:bilinear} and Table~\ref{tab:sense} give the 16-seed sweep: at $R=10,30,100$, the bilinear probe holds $64/64$ in the controlled counterfactual while additive toggles decline $53.81,33.81,7.75$ out of 64; Brier at $R=100$ is 0.00195 vs 0.55204. The host experiment on 27B gives $63/64$ in the final bilinear arm, separate from the controlled sweep. These controls measure evidence binding, with a finite test bank and fixed active feedback structure. They do not set the capacity of a long-context QA system.
+
+AR-SCP v2.1 is an independent external-verifier control. In the reconciled Apex comparison (B15), matched 47 IDs give majority vote $10/47$ and adaptive verification $24/47$, with $14{:}0$ and $p=0.0001220703$. Mean generated tokens are 158,451.9 and 109,433.5. A historical version used 12/47 as its baseline; the matched five-sample baseline used here is 10/47. Verification relies on independent executable checks, and recorded tokens measure generation cost, not a full accounting of verifier latency or compute. The weak-verifier and iso-budget controls in frozen Paper~7 motivate reporting both the baseline definition and verifier provenance.
+
+With a long stream, preserving evidence selectively matters more than a nominal context-window size. In B16 four waves include 306,337 tokens and 32 tagged facts. The rolling state is 907 tokens, a length ratio $337.75\times$. Hard truncation retains and reliably answers all 27 surviving tags; five older tags are removed. The compacted state answers $32/32$ tagged blind questions after raw context removal in the frozen report. The retained state uses a reported 13.3 MiB KV footprint versus 1.79 GiB under hard truncation. Folding costs 67.90 seconds, followed by TTFT 0.482 seconds. The reference 262K hard-window TTFT is 42.62 seconds. Indexing itself thus has an upfront cost and the recall result is conditional on the tagged-record task. The missing per-question original receipts constrain this result to the manuscript-backed aggregate. A time-aligned trial of absent records, conflicting versions and uniformly untargeted facts would directly test which useful semantic evidence the rolling state loses \cite{xiao2024streamingllm}.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_p7_norm_imbalance_bilinear_3d.pdf}
+\caption{Feedback sensitivity vs residual scale. The ablation compares feedback injections, the curved surface depicts additive saturation, and the live 27B panel measures action binding.}
+\label{fig:bilinear}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_35b_basalt_single_stream_system.pdf}
+\par\smallskip\includegraphics[width=\textwidth]{figures/fig3_runtime_dynamic_fluid_flow.pdf}
+\caption{Decode and retained-context operating points on one 35B engine. The frozen context panel uses the tagged-record protocol, with storage, decode mode and round timing held as recorded. Bottom, dynamic mantissa flow on the heterogeneous stream.}
+\label{fig:context}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Sensing and long-context evaluation endpoints.}
+\label{tab:sense}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}@{}}
+\toprule
+\textbf{Study} & \textbf{Reference} & \textbf{Variant} & \textbf{Scope} \\
+\midrule
+$R=10$ & $53.81/64$ & $64/64$ & Additive vs bilinear switches \\
+$R=30$ & $33.81/64$ & $64/64$ & Same controlled sweep \\
+$R=100$ & $7.75/64$ & $64/64$ & Brier $0.55204$ vs $0.00195$ \\
+Live 27B head & $0/64$ & $63/64$ & Host vs bilinear binding \\
+Apex B15 & $10/47$ & $24/47$ & External verifier, $14{:}0$, $p=0.000122$ \\
+Apex mean tokens & $158{,}452$ & $109{,}434$ & Generation budget \\
+B16 retention & $27/32$ & $32/32$ & Truncation vs compaction; $27/27$ in-window \\
+B16 context/TTFT & $306{,}337$ raw & $907$ memory & Folding 67.90 s, repeat TTFT 0.482 s \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Grounding and censoring estimates with fixed denominators.}
+\label{tab:ground}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+\textbf{Check} & \textbf{Measured value} & \textbf{Boundary} \\
+\midrule
+GLM-4.7-Flash & $\mathrm{TPR}=158/192$, $\mathrm{FPR}=13/96$ & Threshold calibrated by length \\
+Deployment prior & $\pi^\star=28.57\%$ & $+6.94$ pp at $2/3$, $-1.56$ pp at $20\%$ \\
+Static / unconditional & $31.58\%$ / $70.91\%$ & Break-even prevalence \\
+Prefix-matched EOS & $10/235\to132/235$ & Short to extended budget \\
+Terminal contrast & $0/28$ observed pairs & Manski interval $[-1,1]$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Exhibit 2. Track 6B measured throughput field}
+{\small
+\begin{verbatim}
+"mean_tok_per_s": 126.91,
+\end{verbatim}
+}
+
+
+In system terms, censoring, feedback saturation and budget truncation are independent axes. A useful controlled experiment changes only one at a time. To test a sensor, keep the retained records and context fixed and change the relevant feedback item, then include irrelevant and swapped-source feedback. To test memory retention, keep the question fixed and compare reconstruction from a folded state, an equally sized extractive index, and the raw window. To test scoring, hold the generated text fixed and pass that same output through both parsers. Each test scores a different mechanism and resets its own measurement denominator. Carrying over correct answers from in-window tags to an estimate of all older tags would recreate the censoring trap. The same issue applies to a success-conditioned latency report: compacted inputs that yield no validated answer need their own count.
+
+\appendix
+
+\section{Methods and reproducibility}
+
+
+\textbf{Numerical pairing.} Preserve model and tokenizer identity, quantized format and actual backend, block and scale metadata, context budget and decode mode. Save reference prefixes, common-prefix logit differences, censored EOS and first differences. Report prompt-level survival at fixed token horizons. Compute MQFR using the same comparison list for each deployment, recording ties and any conservative approximation to $F$. For runtime promotion record layer availability and applied events separately. The Track 6 receipt \path{v12_7_track6_all_receipt.json} and frozen Paper~8 specify the two live cohorts and the storage and timing profiles.
+
+\textbf{Outcome and provenance.} Freeze extractors, option maps, task strata, denominators, and raw-text archives. Preserve each raw/stale and draft-displayed arm, track correct-to-wrong cases alongside the mean, and retain rejected commits with version and expected coverage. Show prior reweighting with unchanged conditional cells and apply terminal bounds when outputs are truncated. Reconcile Apex IDs before comparing majority vote to external verification. For long-context tests, track wave index, original timestamp, coverage and whether the item survives hard truncation. Account for folding, TTFT, verifier calls, generated and discarded tokens separately.
+
+\textbf{Evidence coverage.} The frozen Paper~4 supports text evaluation and CAST, Paper~6 supports the handoff and prefix cohorts, Paper~7 supports LLM sensing and externally verified repair, and Paper~8 supports the quantization and tagged compaction workloads. The V12.8 cross-quantization notes formalize the promotion inequalities. Separate finite-sample quality from implementation speed, especially when comparing backends, formats, and task mixtures \cite{moura2021lean4,holm1979simple}.
+
+
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+\end{document}

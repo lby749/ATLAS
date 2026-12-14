@@ -1,0 +1,312 @@
+\documentclass[11pt,twocolumn,letterpaper]{article}
+\usepackage{paper_common_2col_zh}
+
+
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 3pt minus 3pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.68}
+\raggedbottom
+
+\makeatletter
+\let\appendix\tyt@oldappendix
+\renewcommand\thebibliography[1]{%
+  \tyt@oldthebibliography{#1}%
+  \small\raggedright
+  \setlength{\itemsep}{2pt plus 0.7pt minus 0.5pt}%
+  \setlength{\parsep}{0pt}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.6em}
+\begin{document}
+
+\makepreprinttitletwo
+  {低比特白盒基础模型的数值病理、评测陷阱与长上下文传感律}
+  {匿名作者}
+  {ATLAS 主论文垂直姊妹篇五 --- 扩展研究稿 v2.0，2026-12-11}
+  {低比特生存分叉、Fluid-Mantissa 4\textsuperscript{k} 律、七大评测陷阱、门前 Hadamard 传感与 306K 自压缩}
+  {低比特 LLM 的部署需要分别核对数值生存、终态评测与反馈传感。首词元分叉服从条件风险乘积，BF16 中点单元可让原位编辑消失。嵌套流体尾数在理想方差模型中满足 $4^k$ 重分配门槛，最坏误差可达时严格迁移要求 $\mathrm{MQFR}>1$。40/40 热层就位的 Track 6B 记录 1,698,312 次实升，正确数由 7/24 至 8/24。格式前缀把选项中位质量由 0.000284 推到 0.999866，正确数仅小幅变化。证据析因揭示错稿干扰，原子快照门清除同一 300 例中的 145 次误提交。长度校准 CAST 的实测先验交叉点为 $28.57\%$，终态缺失以 Manski 界处理。门前 RMSNorm 双线性探针在受控范数扫描中保持 64/64。Apex 外部验证对照由 10/47 至 24/47。冻结标签任务记载滚动压缩回忆 32/32，硬截断 27/32。}
+
+\section{三种失效与三个可观测契约}
+
+
+低比特解码器可维持平均语言模型损失，却因首个贪婪词元变化而改写整个长续文。评分脚手架可大幅改变测得的选项边际，而正确数几乎不动。反馈头也会因残差输入使非线性饱和，忽略幅度小但有效的证据。三种失效都与观测量的适用条件有关。本文覆盖 Qwen 家族、LFM 等冻结底模，以 35B 混合模型作为主要长上下文试验平台。
+
+执行端点是首差前的词元生存率，或给定裕量模型下的认证一致。评测端点是固定分母、证据版本、提取规则及部署先验后的任务结局。传感端点是上下文范数与时钟受控时，改变相关证据能否使目标读出可靠翻转。词元奇偶、可见准确率与实际可恢复证据均独立统计。研究继承了异常值量化 \cite{bondarenko2023quantizable,xiao2023smoothquant,dettmers2023qlora,micikevicius2022fp8}、循环与稀疏架构 \cite{dao2024mamba2,yang2025gateddeltanet,deepseek2024deepseekv3,amini2025lfm2}、选项顺序、置信与弃答的评测协议 \cite{pezeshkpour2024optionorder,kadavath2022knowwhattheyknow,slobodkin2023unanswerability}。内部排名和重复率可用于诊断，与外部任务成功之间的关系要靠配对验证。
+
+
+\section{首差分叉与可表示的编辑}
+
+
+设 $z_s$ 为参考前缀上的全精度 logits，$y_s$ 为唯一贪婪赢家，$\epsilon_s$ 为同一前缀下的量化误差。保序要求每个 $j\ne y_s$ 都满足 $z_{s,y}-z_{s,j}>\epsilon_{s,j}-\epsilon_{s,y}$。若 Top-2 裕量超过成对误差的共同上界，就足以保住赢家。记 $\tau$ 为首个改变的词元，链式法则给出第 $i$ 题的生存率
+\begin{equation}
+ S_i(t)=\prod_{s=1}^t\{1-\Pr(\tau_i=s\mid\tau_i\ge s,i)\}.
+ \label{eq:survival}
+\end{equation}
+条件风险恒等式无需独立假设。将风险改写为仅依赖裕量的 $h(m_{is})$ 则引入充分性假设或近似。跨题汇总 $S_i(t)$ 时每题只占一个权重。小风险下，对数乘积为 $-\sum_s h_s+O(\sum_s h_s^2)$，即使 $h=0.01$，48 步内分叉率也约为 $1-0.99^{48}\simeq0.383$。首差常出现在近决策边界，平均概率质量损失仍可很小。
+
+条件风险与逐步边际不翻转概率不能交换。设两类提示等概率，给定类型的两步生存率分别为 $(0.9,0.1)$ 和 $(0.1,0.9)$，类型内独立，则真实联合生存为 $0.09$，低于边际均值乘积 $0.25$。若共同敏感性让两步的生存同向单调，正关联可反转不等式。故汇总裕量拟合的曲线是诊断量，图~\ref{fig:hazard} 的前缀匹配对提供真实首差。把同一题的 48 步当成独立样本会夸大总体分母。
+
+另一道精度地板出现在 logits 比较之前。对二进制区间 $[2^e,2^{e+1})$ 内部的正规 BF16 值，邻点间距为 $u=2^{e-7}$。最近舍入下，更新严格留在 $w$ 的中点单元内，写回仍为 $w$。对称内部单元的条件是 $|\Delta w|<u/2$。二次幂边界两侧间距可不同，平局由舍入规则决定，次正规数也有相应格点。原始高精度更新可为非零，但单次写回 BF16 的增量消失。先用更高精度累积再舍入，或改走推理期残差，是不同的数值路径。冻结 35B 审计更换写入方式或放大少量 LoRA 方向时，变化的 BF16 元素比例随之改变，准确率需要独立记录。
+
+设 $G_E=\Delta W\Sigma_x\Delta W^\top$ 的非负特征值为 $\lambda_i$。由 $\lambda_i^2\le\lambda_{\max}\lambda_i$，最大方向能量占比至少为 $\lambda_{\max}/\sum\lambda_i\ge1/d_{\rm PR}$，其中 $d_{\rm PR}=(\sum\lambda_i)^2/\sum\lambda_i^2$。单位敏感方向 $\hat u$ 的格点误差满足
+\begin{equation}
+ \|e\|^2=(e^\top\hat u)^2+\|e-(e^\top\hat u)\hat u\|^2.
+ \label{eq:lattice}
+\end{equation}
+总误差固定时，敏感方向误差下降，能量就转移到正交补。NDLG 通过缩放与舍入选择实现这一目标，权重码不需增大。低有效秩支持寻找少数敏感方向，准确率仍由下游如何读取这些方向决定。RMS 归一化去掉一个径向自由度，其他方向的量化误差仍要测量 \cite{zhang2019rmsnorm,sun2024massiveactivations}。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_p6_multib_quant_hazard_3d_zh.pdf}
+\caption{量化 LLM 首差生存。逐题实测、裕量分层与固定风险的理想曲面各有用途。精度比较使用匹配的参考前缀。}
+\label{fig:hazard}
+\end{figure*}
+
+\section{流体尾数与稳健升精}
+
+
+NVFP4 以 $g=16$ 个元素共享一个 UE4M3 块尺度。在相同块尺度及符号、指数约定下，E2M1 格点嵌入 E2M2、E2M3。附加尾数平面保留粗表示，并把有效步长缩短。在单一二进制区间内细化 $k$ 次，步长缩为 $2^{-k}$。理想均匀单元的量化方差为 $\Delta^2/12$，因而按 $4^k$ 下降。实际块的异常值、尺度和占据改变比例，冻结实测追加一、两层分别约降 $3.66\times$、$13.5\times$。
+
+对敏感性 $w_1,w_2>0$ 的两块，设 $v_i=c2^{-2b_i}$，固定 $b_1+b_2$ 即固定 $v_1v_2=P$。加权 AM--GM 给出 $w_1v_1+w_2v_2\ge2\sqrt{w_1w_2P}$，等号条件为 $w_1v_1=w_2v_2$。多块内点的拉格朗日条件同样要求加权贡献等量。从低优先块向高优先块转移一比特，前者多出 $3v_4w_{\rm low}$，后者少 $(3/4)v_4w_{\rm high}$。所以当且仅当 $w_{\rm high}>4w_{\rm low}$ 时有净收益。转两比特则要求比值大于 16。组数相等且权重平坦时应保留均匀精度。Top-8 的两升两降模式要求 $w_1+w_2>4(w_7+w_8)$。比特核算包括块尺度和驻留的附加平面，运行期的有效路由位宽与同位宽静态模型的存储、吞吐并不相同。
+
+对部署迁移，设 $m_j>0$ 为受保护门与 Top-$k$ 比较的有向裕量，$F_j$ 为可达误差集合中最大的逆向偏移。严格稳健保号的充要条件是所有 $m_j>F_j$。若某约束不满足，取达到最坏偏移的扰动即可产生平局或反号；若全体满足，每个扰动后裕量都至少为 $m_j-F_j>0$。在非零 $F_j$ 上写为 $\mathrm{MQFR}=\min_j m_j/F_j>1$。零误差项直接检查正裕量。将独立块误差范数相加可能外包耦合误差集合，此时判据只作充分证书，也可能拒绝实际安全的配置。门看分数偏差，Top-$k$ 要核对候选集合内外在决策边界的差。短序列一致只验证它实际经过的比较。
+
+T95 在观测裕量 $g<\tau$ 时触发，比较低精度与升精后的误差半径。若 $\mathrm{hi}\le\mathrm{lo}$，升精只有在 $\mathrm{hi}<g\le\mathrm{lo}$ 时改变稳健结论，且本策略触发还要求 $g<\tau$。这是低精度未过证书、高精度通过证书、实际触发三个集合的交。若 $g\le\mathrm{hi}$，升精也无法过保守界；若 $g>\mathrm{lo}$，在该证书下无需升精。应分别计请求次数、生效次数和通过证书的救回次数，避免用大量调度请求掩盖实际对照。
+
+表~\ref{tab:precision} 有等位宽与部署两类不同单位。GDN 敏感性按每参数的误差减少归一，在 Q3 检验中相对 MLP 为 89 至 117 倍。18 题 RankFluid 真机臂是 $12/18$、129.8 词元/秒。随后 Track~6B 改为 24 题，在全部 40 层权重就位后记录 1,698,312 次实际提升。按位掩码，策略部署在其中 12 层，$p_{\mathrm{McNemar}}=1.0$，闭合由 $9/24$ 到 $8/24$。该批配对 $2{:}1$，净多一题，吞吐由 152.55 降至 126.91 词元/秒。调度量本身不能推算准确率收益。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_fluid_pareto_zh.pdf}
+\caption{等位宽尾数与静态分配。曲线计入尺度元数据，并列出跨尺寸对照和每参数减误差。独立升精队列见表~\ref{tab:precision}。}
+\label{fig:fluid}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{低比特数值检验与独立真机队列。}
+\label{tab:precision}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}@{}}
+\toprule
+\textbf{对照} & \textbf{基线} & \textbf{改动} & \textbf{实测量} \\
+\midrule
+静态 NDLG & 4.50 bpw & 4.50 bpw & Logit KLD 降 $26.2\%$ \\
+混合尾数 & 4.85 bpw & 4.85 bpw & 4B 匹配位宽 KLD 降 $53.7\%$ \\
+GDN 杠杆 & Q3 MLP & Q3 GDN & 每参数减误差 $89$--$117	imes$ \\
+实机流体精度，$N=18$ & $10/18$, $171.4$ t/s & $12/18$, $129.8$ t/s & 独立于 Track 6B \\
+Track 6B, $N=24$ & $7/24$, $152.55$ t/s & $8/24$, $126.91$ t/s & Q8 实升 $1{,}698{,}312$ 次，$2{:}1$ \\
+Track 6A, $N=96$ & 4 层无锁存 & $p_{\rm sign}=1.0$ & 次临界零结果 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{实录 1．格式实验的原始预填充串}
+{\small
+\begin{verbatim}
+\boxed{
+\end{verbatim}
+}
+
+
+\section{评测陷阱与可识别的部署效果}
+
+
+原始答文的评分接口最容易失真。本文沿用冻结的文本模型审查，并把多选提示前缀单列为一类陷阱（表~\ref{tab:traps}）。按词统计的重复率漏掉连写循环，而无效字符或空白打散输出时，字符重复率又可能虚低。类别罕见时，原始一致率很高，校正随机一致后的可靠性却可能崩塌。加权一致性依赖固定的顺序量表 \cite{cohen1968weighted}。强制答题格式能得到看似干净的 A/B 概率，却不一定提升答题。因此解释自动偏好分数前应核对原始输出 \cite{zheng2023llmjudge,sharma2024sycophancy,rottger2024xstest}。
+
+Grounding v2 的条件转向，在固定读出位点计算余弦 $s(h,L)$，仅在 $s>\tau(L)$ 时写入，随后另做范数恢复。记无法作答的先验率为 $\pi$，$a=\mathrm{TPR}\,\delta_{\rm gain}$、$b=\mathrm{FPR}\,\delta_{\rm harm}$。若休眠时输出一致，则配对期望增益为
+\begin{equation}
+ \Delta(\pi)=\pi a-(1-\pi)b,\qquad \pi^\star=\frac{b}{a+b}
+ \label{eq:prior}
+\end{equation}
+其中 $a+b>0$。GLM-4.7-Flash 的实机真阳、假阳分别为 $158/192$、$13/96$，触发条件下的增益和损害 $0.1582$、$0.3846$，故 $a\simeq0.1302$、$b\simeq0.0521$，交叉点 $28.57\%$。实测队列 $\pi=2/3$ 时提升 6.94 个百分点，重加权到 $\pi=20\%$ 则下降 1.56 个百分点。这里变的是混合权重，各层条件准确率沿用原值。图~\ref{fig:cast} 显示长度也要校准：GLM-4.7 的分数向上漂移，320B 的唯一与冲突层则向下。冻结校准并报告各层，才可在指定先验变化下迁移条件收益 \cite{lee2025cast,panickssery2024caa,li2023iti,shi2024cad,yin2023selfaware}。
+
+心理测量的顺序对称要求在同一固定题集上做原映射与逆映射。若某一顺序下空答或无法解析，两类失败都留在分母。各臂分别剔除失败会把构念得分与格式遵循混在一起。留出任务与按因子盲评可暴露看似稳定的捷径偏好 \cite{huang2024psychobench,serapiogarcia2025psychometric}。冻结多选实测里，加入实录 1 的预填充，中位质量由 0.000284 至 0.999866，映射翻转由 $172/176$ 至 $5/176$，而正确数仅由 $178/352$ 到 $181/352$。显示顺序翻转另计。这个脚手架实际改变了用于评估模型的条件分布。
+
+预算截断导致终态标签缺失。若 $N$ 个样本有 $s$ 个已观测成功和 $m$ 个缺失，把缺失全填失败或成功，给出有限样本锐界 $[s/N,(s+m)/N]$ \cite{manski1990nonparametric}。配对增益则逐题求 $Y_i(1)-Y_i(0)$ 的最小和最大可能值再求和。双方均缺失给出 $[-1,1]$；单侧已知时按其臂别和值收紧至 $[0,1]$ 或 $[-1,0]$。235 条前缀匹配轨中，加长预算让 EOS 由 $10/235$ 达 $132/235$。短预算关注的 28 个配对没有任何一对两臂都观测到终点，冻结联合审计给出的净差界为 $[-1,1]$。这时依据前缀判出的翻正、翻错或持平都不能识别终态排名。
+
+
+固定分母心理测量可将换序检验写成代数判据。语义选项记为 $x\in\{-1,1\}$，显示位置记为 $z\in\{-1,1\}$。顺序反转等于在 $x$ 与 $z$ 的对应关系上乘 $-1$。若模型总选同一显示字母，换序后语义会反向；若模型坚持同一语义，显示字母才应该翻转。只有两次都可解析且反映的语义相同，整对才算换序成功。冻结模型的基线都是 $96/96$ 可解析，换序一致率却从 Gemma-4 的 $89.6\%$、GLM-5.3 320B 的 $68.8\%$、Nemotron-3 的 $60.4\%$，降到 LFM2.5 的 $20.8\%$。Gemma-4 的低宜人性实验臂由 $91.7\%$ 降至 $12.5\%$，暴露选字母位置锁定，单顺序问卷可能把这种锁定误写为性格大幅改变。另一条带剂量对照的认知失真方向在语义近中性时一致率降到 $41.7\%$，越过后回升至 $91.7\%$，符合两个稳定偏好端之间出现低一致区。解析分母与逐题语义符号同时保留，才能区分两类变化。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_opposite_drift_cast_tauL_zh.pdf}
+\caption{LLM 证据落地中的长度漂移和 CAST-$\tau(L)$。模型与证据分层不同，分数漂移可反向，门须针对长度和报告人群校准。}
+\label{fig:cast}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{七种文本 LLM 评测陷阱及修复对照。}
+\label{tab:traps}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+\textbf{陷阱} & \textbf{实测偏差} & \textbf{审计对照} \\
+\midrule
+双语词表遗漏 & Gemma-4 $9/16\to14/16$ 与 $8/16\to16/16$ & 统一双语规则，核对原行 \\
+词级复读盲区 & 词 rep3 为零，字 char5 为 $0.771$--$0.988$ & 核查原文及字符重复 \\
+空白与 UTF-8 碎裂 & $16/16$ 含 U+FFFD，空白 $59.7\%$ & 统计替代字符与空白 \\
+评判崩塌与循环替换 & 连贯 $\kappa_q=0.033$，循环替换事实 $0/4$ & 按轴算一致并查事实 \\
+词形与顺序泄漏 & 同措辞 AUC $0.5087$ & 分组留出与 AB/BA 对称 \\
+连带退化与探针混杂 & 无条件转向事实 $4/4\to0/4$ & 无关事实与历史匹配 \\
+格式条件质量 & $0.000284\to0.999866$, flips $172/176\to5/176$ & 冻结前缀，公开原始得分 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+冻结 OLMoE-7B 的路由探针给出评测流程中的另一重分离。双重留出后，生成前从内部路由识别提示线索为 $192/192$，而 48 个配对输出的盲评仅在 28 对中观察到温和与正式的差别。给定 48 词元预算，查表正确由朴素提示的 $32/32$ 降到温和的 $29/32$、正式的 $26/32$，有些撑到上限的正式回复还处在问候语里。TinyMoE 的同类线索在刚读过时可识别，到助理标记只剩 $54.7\%$。探针可能读取持续路由变更，也可能只是瞬时表面线索。实际能力须多测读出持续性和终态任务端点。
+
+单通道例外也要放在固定评测量尺上。LFM2.5-24B 的 L15:E40:C828 在强钳制下良性拒答 $10/16$，事实 $1/4$，其余六模型在对应拒答试验均为 $0/16$。此观测支持特定位点与强干预的关联，不能将拒答作为可迁移性或事实质量的代理。320B 的四流人格／连贯分数为 0.7083／0.3333，单流 s0 为 0.4792／1.875，系统提示为 1.875／1.9167，各组 24 条。把相关轴、连贯指标及该强基线同时报告，才能检查控制将能力转移到哪个维度，以及代价出现在哪里。
+
+\section{证据交接与原子提交}
+
+
+设 $p_{es}$ 为证据型 $e\in\{R,S\}$（原始或过期）和草稿显示开关 $s\in\{0,1\}$ 下的正确率。证据完整时的纯错稿干扰是 $p_{R1}-p_{R0}$，交互为
+\begin{equation}
+ \Delta_{\rm int}=(p_{S1}-p_{S0})-(p_{R1}-p_{R0}).
+ \label{eq:handoff}
+\end{equation}
+草稿对错等数量时，原始证据有稿臂 $p_{R1}=\frac12(p_{R1,+}+p_{R1,-})$。试验可分别识别对、错稿条件结果，只看均值会丢掉不对称。4B 的原始证据干扰为 $-7/48$，过期证据因草稿获救 $24/48$，交互 $31/48$，即 64.58 个百分点。Qwen2.5-1.5B 的单元格差值不同，交互相同。LFM 两个原始证据臂同为 $14/24$，显示草稿后却错掉 12 份正确稿中的 3 份，伤害与救回相互抵消。只拟合一个证据与草稿的混合权重，会漏掉原始证据臂里的机制。
+
+原子提交的前置条件是单一冻结快照 ID，期望分片集合齐全、版本一致，并在写入点验证。引用行真实只证明局部成员身份，漏掉分片或读写之间混用版本仍然可能。缺分片队列中，仅核对引用导致 $145/300$ 误提交；同 300 例加覆盖门后为 $0/300$，扩展至全部异常则 $0/900$，有效或幂等的另一组 $600/600$ 放行。表~\ref{tab:handoff} 与图~\ref{fig:handoff} 分开呈现同组对照和扩大后的分母。协议回执可验证交付事务是否越过提交边界，具体答案内容仍按其本身的评分协议判定。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_p6_handoff_factorial_commit_zh.pdf}
+\caption{原始证据与草稿显示析因、快照和代理作用域检查。提交结果先按同一缺分片子集核算，再扩展异常分母。}
+\label{fig:handoff}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{草稿析因与提交门。原始和过期均指接收者获得的证据。}
+\label{tab:handoff}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+\textbf{队列} & \textbf{参照} & \textbf{改变接口} & \textbf{指标} \\
+\midrule
+Qwen3.5-4B raw & $48/48$ & $41/48$ & 附草稿，照抄错稿 $5/24$ \\
+Qwen3.5-4B stale & $0/48$ & $24/48$ & 附草稿，交互 $+64.58$ 个百分点 \\
+Qwen2.5-1.5B raw & $28/48$ & $15/48$ & 草稿污染 $-27.08$ 个百分点 \\
+LFM2.5-1.2B raw & $14/24$ & $14/24$ & 正确稿随后转错 $3/12$ \\
+缺分片 & $145/300$ & $0/300$ & 误提交，同一队列 \\
+全异常压力测试 & 扩展组 & $0/900$ & 误提交 \\
+有效／幂等 & 独立组 & $600/600$ & 放行 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{长上下文传感、主动验证与保留}
+
+
+令 $\|h\|/\|f\|=R$，并固定 $\|f\|=1$。加法探针 $a=\tanh(W_ch+W_ff)$ 的反馈雅可比为 $\operatorname{diag}(\mathrm{sech}^2(W_ch+W_ff))W_f$。若 $\min_j|(W_c\hat h)_j|=u_{\min}>0$ 且 $\|W_ff\|_\infty\le C$，每项预激活的绝对值至少为 $Ru_{\min}-C$。下界为正时，由 $\mathrm{sech}^2 z\le4e^{-2|z|}$ 得范数上界 $4\|W_f\|e^{2C-2Ru_{\min}}$。即使证据保存完好，读出也会因饱和失去敏感度。改用 $b=\sigma(W_ch)\odot W_ff$ 后，雅可比是 $\mathrm{diag}(\sigma(W_ch))W_f$。正上下文行至少保留一半的反馈尺度；若投影全负，Sigmoid 也可把全部行一同压低。
+
+在双线性门前对上下文归一化。$N_\varepsilon(h)=h/\sqrt{\|h\|^2/d+\varepsilon}$，故 $N_\varepsilon(R\hat h)$ 趋于 $\sqrt d\,\hat h$。由 $x\ge0$ 时 $1-(1+x)^{-1/2}\le x/2$，归一化尺度误差至多 $d^{3/2}\varepsilon/(2R^2)$。$W_c$ 有界时，每个预激活都对 $R$ 一致有界，有限 Sigmoid 输入对应正的对角缩放。剩余秩与条件数取决于 $W_f$ 和固定归一化上下文。翻转试验要求在同一上下文下比较相关的两种证据，永远触发的策略无法双向通过。校准准确度和区分度仍要各测 \cite{brier1950verification,settles2009active}。
+
+图~\ref{fig:bilinear} 与表~\ref{tab:sense} 汇报 16 种子扫描。$R=10,30,100$ 时，双线性在受控反事实中均 $64/64$，加法分别为 $53.81,33.81,7.75$（满分 64），$R=100$ 的 Brier 为 0.00195 对 0.55204。27B 宿主最终双线性臂为 $63/64$，属于另一组真机试验。这里在有限测试库和固定反馈结构下测的是证据绑定，不能把该数值当成长上下文问答容量。
+
+AR-SCP v2.1 是有外部验证器的独立控制。B15 按 47 个 Apex 题 ID 对齐，五次多数投票 $10/47$，自适应验证 $24/47$，翻转 $14{:}0$，$p=0.0001220703$。平均生成词元 158,451.9 对 109,433.5。旧版本基线为 $12/47$，本文沿用本批五次多数票 $10/47$。验证依赖独立可执行检查，词元只约束生成成本，验证器延迟与计算量仍需另计。冻结 Paper~7 的弱验证器、同预算对照说明为何必须保存基线定义及验证来源。
+
+长流中决定可用性的还有证据选择。B16 四波合计 306,337 词元与 32 条有标签事实，滚动状态 907 词元，长度比 $337.75\times$。硬截断保留的 27 条全部答对，早期 5 条因出窗而丢失。冻结报告记载，去掉所有原始上下文后，压缩态标签盲问 $32/32$。压缩态 KV 报告为 13.3 MiB，硬截断为 1.79 GiB。折叠总耗时 67.90 秒，随后首词元 0.482 秒，262K 硬窗口参考首词元时间 42.62 秒。建索引需预付费用，回忆成绩对应有标签记录的任务。当前缺逐题原回执，保留稿件级汇总的证据口径。若在相同时序加入缺席记录、冲突版本和无预选事实，可直接测量滚动态丢失的语义证据 \cite{xiao2024streamingllm}。
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_p7_norm_imbalance_bilinear_3d_zh.pdf}
+\caption{残差尺度与反馈敏感度。机制消融比较反馈注入方式，曲面说明加法饱和，27B 真机面板测动作绑定。}
+\label{fig:bilinear}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_35b_basalt_single_stream_system_zh.pdf}
+\par\smallskip\includegraphics[width=\textwidth]{figures/fig3_runtime_dynamic_fluid_flow_zh.pdf}
+\caption{单台 35B 引擎的解码和上下文保留工作点。冻结上下文面板使用标签记录协议，存储、解码模式与时间按原记录呈现。下图为异构流的动态尾数分配。}
+\label{fig:context}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{传感与长上下文任务端点。}
+\label{tab:sense}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}@{}}
+\toprule
+\textbf{研究} & \textbf{参照} & \textbf{改动} & \textbf{范围} \\
+\midrule
+$R=10$ & $53.81/64$ & $64/64$ & 加法对双线性翻转 \\
+$R=30$ & $33.81/64$ & $64/64$ & 同一扫描 \\
+$R=100$ & $7.75/64$ & $64/64$ & Brier $0.55204$ 对 $0.00195$ \\
+27B 真机头 & $0/64$ & $63/64$ & 宿主对双线性绑定 \\
+Apex B15 & $10/47$ & $24/47$ & 外部验证器，$14{:}0$，$p=0.000122$ \\
+Apex 平均词元 & $158{,}452$ & $109{,}434$ & 生成预算 \\
+B16 保留 & $27/32$ & $32/32$ & 硬截断对压缩，窗内 $27/27$ \\
+B16 上下文与首词元 & $306{,}337$ raw & $907$ memory & 折叠 67.90 秒，续轮首词元 0.482 秒 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{固定分母的证据落地与删失估计。}
+\label{tab:ground}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+\textbf{检验} & \textbf{测量} & \textbf{边界} \\
+\midrule
+GLM-4.7-Flash & $\mathrm{TPR}=158/192$, $\mathrm{FPR}=13/96$ & 阈值按长度校准 \\
+部署先验 & $\pi^\star=28.57\%$ & $2/3$ 时增 6.94，$20\%$ 时降 1.56 个百分点 \\
+静态／无条件 & $31.58\%$ / $70.91\%$ & 盈亏平衡先验 \\
+前缀匹配 EOS & $10/235\to132/235$ & 短预算至加长 \\
+终态净差 & $0/28$ observed pairs & Manski 界 $[-1,1]$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{实录 2．Track 6B 实测吞吐字段}
+{\small
+\begin{verbatim}
+"mean_tok_per_s": 126.91,
+\end{verbatim}
+}
+
+
+从系统角度看，终态删失、反馈饱和和保留窗截断分别由不同变量控制。可用三个对照逐一定位。测传感时，固定保留记录与上下文，只改相关反馈项，并加无关反馈、错来源反馈。测记忆保留时，固定同一问题，比较滚动折叠态、等长抽取索引和原始窗口。测评分时，保持实际生成文本不变，让同一输出走两种解析器。三个实验各自定义分母。把窗内标签的正确率沿用到所有更早记录，会重现删失导致的偏差；报告延迟时只收成功请求也有同类问题，应保留压缩后无法产生可验证答案的请求数。
+
+\appendix
+
+\section{方法与复现}
+
+
+\textbf{数值配对。} 保存模型和词元器标识、量化格式与实际后端、分块和尺度元数据、上下文预算与解码模式。留存参考前缀、共同前缀上的 logit 差、删失 EOS 与首差，按提示汇总固定视野生存。各部署用同一比较列表计算 MQFR，记录平局及对 $F$ 的保守外包。运行升精须分别记录层可用性与实际生效。Track 6 回执 \path{v12_7_track6_all_receipt.json} 和冻结 Paper~8 给出两套真机队列与存储、测速配置。
+
+
+\textbf{端点与来源。} 冻结提取器、选项映射、分层、分母和原始输出。保存原证据／过期证据以及有无草稿各臂，均值旁记录对转错，并留含版本与期望覆盖的被拒提交。先验重加权固定各条件单元，截断则使用终态界。Apex 多数票与外部验证须先按题号核对。长上下文记录波次、原时间戳、覆盖及硬截断后是否存活，分开记折叠时间、首词元、验证调用与生成、废弃词元。
+
+\textbf{证据来源。} 冻结 Paper~4 支持文本评测与 CAST，Paper~6 支持交接和前缀队列，Paper~7 提供 LLM 传感及外部验证修复，Paper~8 提供量化与标签压缩工作负载。V12.8 跨量化札记给出升精判据。比较后端、格式和任务配比时，有限样本质量与实现速度分别报告 \cite{moura2021lean4,holm1979simple}。
+
+
+\bibliographystyle{plain}
+
+\bibliography{master_references}
+
+\end{document}

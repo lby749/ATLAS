@@ -1,0 +1,338 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{paper_common_2col}
+
+\begin{document}
+
+\makepreprinttitletwo
+  {Active Forensics, Feedback-Conditioned Action Binding, and Counterexample-Driven Experimental Re-Design}
+  {Anonymous Authors}
+  {Under Double-Blind Review}
+  {Unified Research Portfolio (Paper 7 of 7) --- Chromatic Timestamp Coding, Norm-Imbalance Bilinear Binding, Noisy Conservation Excitation, and Physical-Channel Pivoting}
+  {Passive observation routinely leaves competing scientific hypotheses, physical topologies, or sensor identities fundamentally indistinguishable---even given unlimited historical logs. Breaking hidden-state ambiguity requires \emph{active forensics}: designing maximally informative probes, binding follow-up actions to returned observations without saturation, and redesigning physical measurement channels when floating-point precision or noise destroys identifiability. Across $420{,}768$ Beijing climate records, discrete walks, quadratic conservation dynamics ($d=4,6$), isospectral electrical trees, and open-weight models from $204$ to $27\text{B}$ parameters (extended to $35\text{B}$ execution loops), we establish a unified theoretical and empirical framework. For probe coding, we prove single-probe chromatic optimality $\chi(G_q)$ and shared-clock two-probe conflict intersection ($G_{q_1,q_2}\subseteq G_{q_1}\cap G_{q_2}$) while delimiting exact non-sufficiency under shared self-loops, surviving edges, 3-way hypergraph conflicts, and stateful order dependence; on $48{,}246$ Beijing holdout pairs, adaptive $2$-bit coding recovers $98.66\%$--$99.65\%$ of multi-jitter gain and two-probe intersection resolves $99.85\%$ ($1{,}335/1{,}337$) of $\pm 1\text{h}$ $K_3$ triangles (leaving $2$ irreducible days). For feedback binding, we bridge Paper~2's large residual norms to bare-$27\text{B}$ static collapse ($0/64$ switches) via a \textbf{bilateral norm-imbalance saturation law and pre-gate RMSNorm cure}: 16-seed RTX~5070 sweeps confirm both additive $\tanh$ heads ($60.4\to 7.75/64$ at $R=100$) and unnormalized all-negative Hadamard gates ($0.0/64$, gate activity $5.92\times 10^{-27}$) collapse exponentially, whereas active non-negative gating or pre-gate \texttt{RMSNorm} preserves exact $64.0/64$ switching across $R\in[1,100]$ (constant Brier $0.01165$; unlocking $63/64$ live $27\text{B}$ switches), paired with a $7.1\times$ latency vs.\ $3\times$ unilateral-\texttt{NA} trade-off. Finally, we tighten locked-subspace active rank excitation ($d=4$: $2\to 8$; $d=6$: $2\to 18$) with reachability and noisy $\sigma_{\min}$ identifiability beyond algebraic rank, contrast $204$-param INT8 structural experts ($6/6$) against $14\text{B}$ LLMs ($2/6$), demonstrate a $k=13$ \texttt{float64}$\to 544.63\text{ Hz}$ AC impedance pivot, and machine-check all six theorems and counterexamples in \texttt{Lean 4.35.0}.}
+
+\section{Introduction}
+\label{sec:intro}
+
+Scientific diagnosis and autonomous experimental engineering rarely present clean, complete observational tables up front. Instead, an agent confronts competing world models---two meteorological sensors with unknown clock skew, two electrically isospectral tree circuits, or a dynamical system observed solely inside an invariant submanifold---under a tight budget of active queries \cite{chaloner1995bayesian,settles2009active}. Resolving such ambiguity requires four capabilities that passive question-answering benchmarks completely overlook:
+\begin{enumerate}
+  \item \textbf{Chromatic Probe and Channel Design:} Under bounded timing jitter $\pm\Delta t$ and measurement error $\pm\varepsilon$, how many timestamp bits are strictly necessary and sufficient for single-probe certification, and how much of a single-probe chromatic bottleneck ($K_3$) collapses under a synchronized second probe?
+  \item \textbf{True Feedback-Conditioned Action Binding:} When an active probe returns a packet (including unilateral missing \texttt{NA} readings), how do decoding windows distort apparent prompt rankings, and why do bare $27\text{B}$ hosts and additive heads fail to condition their second probe on first-probe feedback when residual norms dwarf feedback embeddings?
+  \item \textbf{Deterministic Rank Excitation Under Noise and Dimension Growth:} When passive trajectories sit inside a locked subspace ($10^{-15}$ train error, severe test RMS divergence), how does max-kernel active excitation scale from $d=4$ to $d=6$ ($m=21$) and where does observation noise $\sigma$ break the SVD spectral gap?
+  \item \textbf{Relational Structural Priors and Physical-Channel Redesign:} Why can $204$ INT8 parameters equipped with equality and missingness priors crush $10^7\times$ larger LLMs on anti-shortcut tests, and when IEEE-754 \texttt{float64} precision destroys a mathematically exact discrete probe, can counterexample feedback drive a physical-channel pivot?
+\end{enumerate}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_p7_overview.pdf}
+  \caption{\textbf{Unified Architecture of Active Forensics, Residual Norm-Imbalance Bilinear Binding, Conservation Excitation, and Physical Pivoting.} \textbf{Layer 1:} Conflict-graph coloring classes ($\chi\le 2$ $1$-bit, $K_3$ triangle, MT07 self-loop impossibility) and shared-clock two-probe conflict intersection ($G_{q_1,q_2}\subseteq G_{q_1}\cap G_{q_2}$ resolving $99.85\%$ of $K_3$ days). \textbf{Layer 2:} Visible-window reversal ($7\text{B}$ $+52.6$\,pp) and $4\text{B}$ latency-vs-unilateral-\texttt{NA} trade-off alongside the residual norm-imbalance saturation circuit (bridging Paper~2's $\|\mathbf{h}\|\gg 1$ directly to Paper~7's additive collapse vs.\ Hadamard bilinear invariance). \textbf{Layer 3:} Locked-subspace active rank excitation ($d=4$ $2\to 8$, $d=6$ $2\to 18$, noisy SVD gap) paired with $204$-param INT8 structural priors and the isospectral $k=13$ \texttt{float64}$\to 544.63\text{ Hz}$ AC pivot. \textbf{Layer 4:} Four actionable active-forensics deployment gates.}
+  \label{fig:p7_overview}
+\end{figure*}
+
+\textbf{Portfolio Integration and Contributions.}
+Rounding out our seven-paper unified portfolio (Figure~\ref{fig:p7_overview}), Paper~7 directly bridges our earlier white-box geometry findings---notably Paper~2's discovery of large residual stream norms $\|\mathbf{h}\|_2 \gg 1$ and Paper~6's prefix-truncation bounds---to active experimental control. Integrating our original multi-domain forensic archives \cite{zhang2017beijing,diamond2013uscrn,brier1950verification,kasteleyn1961statistics} with three brand-new GPU/CPU experimental closures, we contribute:
+\begin{itemize}
+  \item \textbf{Chromatic and Two-Probe Forensics Theory (Section~\ref{sec:forensics}):} Proves single-probe $\chi(G_q)$ optimality (Theorem~\ref{thm:chromatic}) and two-probe edge-intersection reduction (Theorem~\ref{thm:twoprobe}); extends Beijing hourly archives ($48{,}246$ holdout pairs) from $\pm 1\text{h}$ ($86.41\%$ $1$-bit recovery) to $\pm 2\text{h}/\pm 3\text{h}$ ($0$ $K_7$ cliques, $99.65\%/98.66\%$ $2$-bit recovery), resolves $99.85\%$ of $1{,}337$ $K_3$ triangles via two probes, maps a $12{,}062$-pair $(\varepsilon,\Delta t)$ phase surface, and pinpoints USCRN saturation and MT07 parity traps.
+  \item \textbf{Window Reversal, Latency--Null Trade-Off, and Norm-Imbalance Bilinear Law (Section~\ref{sec:binding}):} Combines $7\text{B}/27\text{B}$ $192\to 512$ reversal ($+52.63$\,pp) with a brand-new $64$--$768$t RTX~5070 study on \texttt{Qwen3.5-4B} and \texttt{Qwen2.5-1.5B} discovering a $7.1\times$ latency vs.\ $3\times$ unilateral-\texttt{NA} trade-off; proves and verifies across $16$ seeds ($R\in[1,100]$) why residual norm imbalance exponentially saturates additive heads ($60.4\to 7.75/64$) while Hadamard bilinear heads stay $64.0/64$ ($283\times$ lower Brier) and unlock $63/64$ live $27\text{B}$ switches.
+  \item \textbf{Noisy and Higher-Dimensional Conservation Excitation (Section~\ref{sec:conservation}):} Scales deterministic max-kernel excitation from $d=4$ ($2\to 8$, $0/1{,}000$ random) to $d=6$ ($m=21$, $2\to 18$, $54/1{,}000$ random) and maps the exact noisy SVD phase surface across $\sigma\in[0,10^{-1}]$.
+  \item \textbf{204-Param Structural Experts, Isospectral Hardware Pivot, and Honest Ceilings (Section~\ref{sec:structural}):} Contrasts $204$-param INT8 structural experts ($6/6, 6/6$) against $3\text{B}$--$14\text{B}$ LLMs ($0$--$2/6$), demonstrates counterexample-triggered redesign from $k=13$ \texttt{float64} collision to $544.63\text{ Hz}$ AC impedance across $80$ circuits, and charts honest adaptation vs.\ free-conjecture ($0/3$) boundaries.
+\end{itemize}
+
+\paragraph{Reader Roadmap.}
+Readers primarily interested in formal identifiability laws may start with Section~\ref{sec:theory} (graph coloring, two-probe intersection, bilateral norm-imbalance saturation with its V12 $O(R^{-2})$ pre-gate \texttt{RMSNorm} scale bound, and stochastic noisy observability); practitioners designing active telemetry, multi-turn LLM feedback heads, or execution-receipt repair loops can jump directly to Sections~\ref{sec:forensics}--\ref{sec:qwen4_v10_p7} and the four actionable deployment gates in Section~\ref{sec:discussion}.
+
+\section{Theoretical Foundations of Active Identifiability}
+\label{sec:theory}
+
+Intuitively, active forensics faces three sequential bottlenecks: choosing the cheapest distinguishing probe (graph coloring and two-probe intersection), preventing an LLM's large residual norm from drowning out the returned feedback receipt inside a saturating nonlinearity (bilateral saturation and pre-gate \texttt{RMSNorm}), and pushing an unknown dynamical system along reachable directions with enough signal-to-noise ratio ($\sigma_{\min}$) to survive measurement noise. We formalize all four laws below alongside exact non-sufficiency and counterexample boundaries.
+
+\begin{theorem}[Conflict-Graph Chromatic Number Law for Single-Probe Timestamp Coding]
+\label{thm:chromatic}
+Consider candidate reference archives $A, B$ queried at nominal slot $q$ under unknown timing offset $i\in\mathcal{O}$ and bounded measurement error $\pm\varepsilon$ (with explicit missing symbol \texttt{NA}). Let $A_i(q), B_i(q)$ denote the closed observation sets under offset $i$. Construct the undirected offset-conflict graph $G_q = (\mathcal{O}, E_q)$ with edge $(i,j)\in E_q$ iff $(A_i(q)\cap B_j(q)) \cup (A_j(q)\cap B_i(q)) \neq \emptyset$ (including self-loop $(i,i)$ whenever $A_i(q)\cap B_i(q)\neq\emptyset$). Attach a deterministic timestamp code $g:\mathcal{O}\to\{1,\dots,C\}$. Then: (1) if $G_q$ has any self-loop $(i,i)\in E_q$, no code $g$---not even full exact offset disclosure $C=|\mathcal{O}|$---certifies worst-case identity at $q$; (2) if $G_q$ is loopless, $g$ certifies worst-case identity iff $g$ is a proper vertex coloring of $G_q$, so minimum label cardinality equals $\chi(G_q)$ and a $1$-bit code suffices iff $G_q$ is bipartite ($\chi(G_q)\le 2$).
+\end{theorem}
+
+\begin{theorem}[Shared-Clock Two-Probe Directed-Conflict Intersection Reduction]
+\label{thm:twoprobe}
+Define the directed single-probe conflict relation $D_q = \{(i,j)\in\mathcal{O}^2 : A_i(q)\cap B_j(q)\neq\emptyset\}$, so that $E_q = D_q \cup D_q^\top$. Suppose two active queries $(q_1, q_2)$ share the same unknown sensor clock offset $i\in\mathcal{O}$ (while candidate $B$ holds offset $j\in\mathcal{O}$). Then the exact joint two-probe directed conflict relation is $D_{q_1,q_2} = D_{q_1}\cap D_{q_2}$, and its symmetrized undirected offset-conflict graph satisfies
+\begin{equation}
+\begin{aligned}
+  G_{q_1,q_2} &\;=\; \Big(\mathcal{O},\; (D_{q_1}\!\cap\! D_{q_2}) \cup (D_{q_1}\!\cap\! D_{q_2})^\top\Big) \\
+              &\;\subseteq\; \big(\mathcal{O},\; E_{q_1}\cap E_{q_2}\big),
+\end{aligned}
+  \label{eq:twoprobe_inter}
+\end{equation}
+yielding $\chi(G_{q_1,q_2}) \le \chi(\mathcal{O}, E_{q_1}\!\cap\! E_{q_2})$ and $\chi(G_{q_1,q_2}) \le \min\{\chi(G_{q_1}), \chi(G_{q_2})\}$. In particular, even when every individual hour $q$ forms a loopless $K_3$ triangle on $\mathcal{O}=\{-1,0,+1\}$ (preventing single-probe $1$-bit coding), two probes collapse $\chi(G_{q_1,q_2})$ to $1$ (value-only) iff $D_{q_1}\cap D_{q_2}=\emptyset$, and to $\le 2$ ($1$-bit) whenever at least one triangle pair loses both directed conflicts across the two hours.
+\end{theorem}
+
+\begin{remark}[Two-Probe Non-Sufficiency, Hypergraph Conflicts, and Stateful Order]
+\label{rem:twoprobe_limits}
+Theorems~\ref{thm:chromatic}--\ref{thm:twoprobe} govern stateless pairwise confusion and carry three explicit boundaries (all proved via \texttt{Lean 4.35.0} counterexamples): (i) \textbf{Two-probe intersection is not universally sufficient}: a shared self-loop $(i,i)\in D_{q_1}\cap D_{q_2}$ blocks every code, and even with zero self-loops and strict edge reduction $E_{q_1,q_2}\subsetneq E_{q_1}\cap E_{q_2}$ (e.g., $D_{q_1}=\{(0,1),(1,2)\}$, $D_{q_2}=\{(0,1),(2,1)\}$), a surviving edge $(0,1)$ leaves value-only identification impossible (matching the $2/1{,}337$ unresolved Beijing $K_3$ days); (ii) \textbf{Pairwise graphs vs.\ hypergraphs}: three options with zero pairwise edges ($\chi(G)=1$) can still form a 3-way simultaneous conflict hyperedge $\{0,1,2\}$ requiring hypergraph chromatic number $\chi_H=2$; and (iii) \textbf{Stateful order dependence}: when probes mutate shared cache state, order $(q_1,q_2)$ vs.\ $(q_2,q_1)$ yields different collisions unrepresentable by an undirected graph.
+\end{remark}
+
+\begin{theorem}[Bilateral Residual Norm-Imbalance Saturation Law and Pre-Gate RMSNorm Cure]
+\label{thm:norm_bilinear}
+Let a frozen host LLM emit residual state $\mathbf{h}\in\mathbb{R}^D$ with large norm $\|\mathbf{h}\|_2 = R\|\mathbf{f}\|_2$ ($R \gg 1$, normalizing $\|\mathbf{f}\|_2=1$, matching Paper~2) alongside a first-probe feedback vector $\mathbf{f}\in\mathbb{R}^{d_f}$, with non-degenerate projection $\min_j |(W_c\hat{\mathbf{h}})_j| \ge u_{\min} > 0$ ($\hat{\mathbf{h}}=\mathbf{h}/\|\mathbf{h}\|_2$). Compare an additive head $\mathbf{u}_{\mathrm{add}} = \tanh(W_c \mathbf{h} + W_f \mathbf{f})$, an unnormalized Hadamard bilinear gate $\mathbf{u}_{\mathrm{bil}} = \sigma(W_c \mathbf{h}) \odot (W_f \mathbf{f})$, and a norm-decoupled pre-gate head $\mathbf{u}_{\mathrm{rms}} = \sigma(W_c\,\mathrm{RMSNorm}(\mathbf{h})) \odot (W_f \mathbf{f})$. Their feedback Jacobians obey:
+\begin{equation}
+\begin{aligned}
+  \left\|\frac{\partial \mathbf{u}_{\mathrm{add}}}{\partial \mathbf{f}}\right\|_2
+  &\;\le\; \|W_f\|_2 \max_j \mathrm{sech}^2\!\big(R\,(W_c\hat{\mathbf{h}})_j + (W_f\mathbf{f})_j\big) \\
+  &\;=\; O\!\left(e^{-2 R u_{\min}}\right), \\
+  \frac{\partial \mathbf{u}_{\mathrm{bil}}}{\partial \mathbf{f}}
+  &\;=\; \mathrm{diag}\!\big(\sigma(W_c \mathbf{h})\big)\,W_f.
+\end{aligned}
+  \label{eq:norm_bilinear}
+\end{equation}
+This establishes a sharp \textbf{bilateral saturation and cure law}: (1) additive sensitivity collapses exponentially as $O(e^{-2Ru_{\min}})$; (2) unnormalized Hadamard gating preserves uniform sensitivity $\sigma(R(W_c\hat{\mathbf{h}})_j) \ge 1/2$ across all $R\ge 0$ iff at least one context projection is non-negative, whereas strictly negative context projections ($\forall j,\,(W_c\hat{\mathbf{h}})_j \le -u_{\min} < 0$) also collapse exponentially as $\sigma(R(W_c\hat{\mathbf{h}})_j) < e^{-R u_{\min}} \to 0$; and (3) inserting pre-gate $\mathrm{RMSNorm}(\mathbf{h})$ decouples the gate strictly from residual scale $R$, eliminating large-$R$ collapse even under all-negative context projections.
+\end{theorem}
+
+\begin{proposition}[Reachable Locked-Subspace Excitation and Exact Rank vs.\ Noisy $\sigma_{\min}$ Identifiability]
+\label{prop:conservation}
+Let discrete dynamics $\mathbf{x}_{t+1} = F(\mathbf{x}_t)$ in $\mathbb{R}^d$ preserve an $r$-dimensional space $\mathcal{N}^\star\subset\mathbb{R}^m$ of quadratic invariants ($m=d(d+1)/2$), with transition-difference matrix $\Phi(\mathcal{D})\in\mathbb{R}^{|\mathcal{D}|\times m}$. When passive data sit in a locked subspace $\mathcal{S}$ with $\mathrm{rank}(\Phi(\mathcal{S}))=r_0 < m-r$, $\ker(\Phi(\mathcal{S}))$ retains $m-r-r_0$ spurious zero-error invariants. Under the \textbf{reachability condition} that feasible transitions $\Delta\phi(\mathcal{X})$ are not trapped inside a proper subspace containing $\mathrm{row}(\Phi_{k-1})$, selecting probes $\mathbf{x}^{(k)}$ maximizing projection onto $\ker(\Phi_{k-1})$ increases algebraic rank by $+1$ per step to $m-r$ in $b^\star = m-r-r_0$ probes. Under additive noise $\sigma>0$, however, \textbf{exact algebraic rank does not imply numerical identifiability} (\texttt{Lean 4} counterexample: $A=\mathrm{diag}(1,\delta)$ has exact rank $2$ for every $\delta>0$, yet worst-case noise amplification $\varepsilon/\delta$ under $\varepsilon=10^{-3}$ hits $1{,}000\times$ at $\delta=10^{-6}$, collapsing numerical rank to $1$). Noisy recovery therefore requires $\sigma_{\min}(\Phi)\gg \sigma$ and a wide Wedin SVD gap $s_{m-r}/s_{m-r+1} \gg 1$.
+\end{proposition}
+
+\section{Chromatic Timestamp Coding and Multi-Probe Forensics}
+\label{sec:forensics}
+
+We evaluate Theorems~\ref{thm:chromatic} and \ref{thm:twoprobe} on the four-year Beijing multi-site hourly meteorological archive ($12$ stations, $66$ station pairs, $420{,}768$ hourly records \cite{zhang2017beijing}; chronologically split on 2015-03-01 into $48{,}180$ early and $48{,}246$ holdout station-pair-days, exact arbitrary-precision integer arithmetic; Figure~\ref{fig:p7_fig2}, Table~\ref{tab:beijing_ext}).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig2_p7_beijing_chromatic_3d.pdf}
+  \caption{\textbf{Empirical Beijing $(\varepsilon\times\Delta t)$ WebGL2 3D Phase Surface, Multi-Jitter Chromatic Matrix, and Two-Probe $K_3$ Resolution.} \textbf{(a)} GPU-shaded Three.js WebGL2 PBR 3D surface of adaptive $1$-bit coverage over $12{,}062$ real Beijing pair-days across $\varepsilon\in[0.1,2.0]^\circ\text{C}$ and jitter $\Delta t\in[0,3]\text{h}$, contrasting $\varepsilon=0.5^\circ\text{C}$ adaptive $1$-bit (gold, $69.2\%\to 10.5\%$) vs.\ value-only (cyan, $69.2\%\to 2.9\%$). \textbf{(b)} Multi-jitter chromatic matrix on all $48{,}246$ holdout pair-days ($\pm 1\text{h}/\pm 2\text{h}/\pm 3\text{h}$): zero $K_7$ cliques occur even at $\pm 3\text{h}$, and adaptive $2$-bit coding recovers $99.65\%$ ($\pm 2\text{h}$) and $98.66\%$ ($\pm 3\text{h}$) of full-offset coverage. \textbf{(c)} Two-probe edge intersection resolves $90.80\%$ ($1{,}214/1{,}337$) of $\pm 1\text{h}$ $K_3$ triangles from values alone and $99.85\%$ ($1{,}335/1{,}337$) with $1$ bit, alongside USCRN $286$-slot saturation ($166=166$) and MT07 $\pm 1$ self-loop ($0/33$) vs.\ $\pm 2$ recovery ($11/31$).}
+  \label{fig:p7_fig2}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Beijing Holdout Forensics Across $\pm 1\text{h}$, $\pm 2\text{h}$, and $\pm 3\text{h}$ ($n=48{,}246$, $\varepsilon=0.5^\circ\text{C}$).} Top: single-probe exact-union and multi-bit chromatic recovery. Bottom: two-probe $K_3$ resolution.}
+  \label{tab:beijing_ext}
+  \scriptsize
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Jitter ($|\mathcal{O}|$)} & \textbf{Nom.\ Diff} & \textbf{Val ($\chi=1$)} & \textbf{1-Bit ($\chi\le 2$)} & \textbf{2-Bit ($\chi\le 4$)} & \textbf{Full Off.} & \textbf{2b Rec.} \\
+    \midrule
+    $\pm 0\text{h}$ ($1$) & $34{,}859$ & $34{,}859$ & $34{,}859$ & $34{,}859$ & $34{,}859$ & --- \\
+    $\pm 1\text{h}$ ($3$) & $9{,}031$ & $16{,}684$ & $\mathbf{25{,}185}$ ($86.4\%$) & $26{,}522$ & $26{,}522$ & $\mathbf{100.0\%}$ \\
+    $\pm 2\text{h}$ ($5$) & $2{,}275$ & $5{,}488$ & $13{,}915$ ($68.7\%$) & $\mathbf{17{,}705}$ & $17{,}748$ & $\mathbf{99.65\%}$ \\
+    $\pm 3\text{h}$ ($7$) & --- & $1{,}829$ & $6{,}295$ ($56.8\%$) & $\mathbf{9{,}586}$ & $9{,}691$ & $\mathbf{98.66\%}$ \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{$\pm 1\text{h}$ $K_3$ Subset ($1{,}337$ days)}} & \multicolumn{2}{c}{2-Probe Val-Only: $\mathbf{1{,}214}$ ($\mathbf{90.80\%}$)} & \multicolumn{3}{c}{2-Probe + 1-Bit: $\mathbf{1{,}335}$ ($\mathbf{99.85\%}$)} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Single-Probe Union and Adaptive $1$-Bit Coding ($\pm 1\text{h}$):} On $48{,}246$ holdout pairs ($\pm 1\text{h}, \pm 0.5^\circ\text{C}$), exact-union querying lifts guaranteed identification from $9{,}031$ (nominal max-diff; fixed noon $688$) to $\mathbf{16{,}684}$ ($+15.86$\,pp; early split $9{,}816\to 18{,}043$, $+17.08$\,pp; $0.1^\circ\text{C}$ rounding preserves $9{,}033$ vs.\ $16{,}657$). Fixed $1$-bit flags reach $21{,}290$ (on-time), $22{,}139$ (late), and $22{,}420$ (early), while adaptive per-query $1$-bit coloring reaches $\mathbf{25{,}185}$---recovering $+8{,}501/+9{,}838 = \mathbf{86.41\%}$ of full $2$-bit offset coverage ($26{,}522$), leaving exactly $1{,}337$ $K_3$ triangle days. Table~\ref{tab:beijing_witness} illustrates all three concrete Olympic Park vs.\ Changping graph classes.
+  \item \textbf{Brand-New Multi-Jitter Scaling ($\pm 2\text{h}/\pm 3\text{h}$) and $K_3$ Two-Probe Closure:} Extending Theorem~\ref{thm:chromatic} to $\pm 2\text{h}$ ($5$ offsets) and $\pm 3\text{h}$ ($7$ offsets; hours $03$--$20$) across all $48{,}246$ holdout pair-days reveals a strong sparsity of high-order chromatic cliques: under $\pm 2\text{h}$, only $43/48{,}246$ days require $\chi=5$ ($\chi\in\{1..5\}$ counts: $5{,}488, 8{,}427, 3{,}284, 506, 43$), so a $2$-bit timestamp captures $\mathbf{99.65\%}$ of full-offset gain; under $\pm 3\text{h}$, \textbf{zero days require $K_7$} ($\chi\in\{1..6\}$: $1{,}829, 4{,}466, 2{,}775, 516, 95, 10$), so $2$-bit coding still captures $\mathbf{98.66\%}$ ($9{,}586$ vs.\ $9{,}691$). In addition, verifying Theorem~\ref{thm:twoprobe} across all $1{,}337$ $\pm 1\text{h}$ $K_3$ days proves that a second shared-clock probe resolves $\mathbf{1{,}214/1{,}337}$ ($\mathbf{90.80\%}$) from \emph{values alone} and $\mathbf{1{,}335/1{,}337}$ ($\mathbf{99.85\%}$) with $1$ bit. Figure~\ref{fig:p7_fig2}a maps the full $12{,}062$-pair $(\varepsilon\times\Delta t)$ phase surface, showing where $1$-bit coding achieves peak leverage ($\varepsilon\in[0.25,0.75]^\circ\text{C}$, $\Delta t\in\{1,2\}\text{h}$).
+  \item \textbf{Cross-Domain Failure Boundaries:} On $361$ days of $5$-min USCRN rainfall \cite{diamond2013uscrn} (stations $63857$ vs.\ $63829$, $\pm 5\text{ min}$), a $4$-slot menu still benefits from $1$-bit coding ($89\to 93=93$), yet opening all $286$ daily slots saturates coverage at $\mathbf{166=166=166}$ ($0\%$ timestamp gain). On the discrete walk MT07 (start $4$ on $\{0,\dots,14\}$, swapped walls, earliest split $t=10$: $211$ vs.\ $210$), odd steps force $0$ paths in both worlds, creating a self-loop on all $33/33$ nominal slots under $\pm 1$ jitter ($0/33$ even with full offset), whereas $\pm 2$ stays within one parity class and recovers $11/31$ slots from values alone.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Concrete Olympic Park vs.\ Changping Graph Witnesses ($\pm 1\text{h}, \pm 0.5^\circ\text{C}$).} Real hourly triples $(t{-}1,t,t{+}1)$ instantiating every loopless conflict graph class in Theorem~\ref{thm:chromatic}.}
+  \label{tab:beijing_witness}
+  \scriptsize
+  \setlength{\tabcolsep}{2.6pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Date / Hour} & \textbf{Olympic Park ($^\circ\text{C}$)} & \textbf{Changping ($^\circ\text{C}$)} & \textbf{Graph $G_q$} & \textbf{Min.\ Code} \\
+    \midrule
+    2015-03-02 19:00 & $(12.1, 10.5, 9.5)$ & $(10.8, 9.4, 8.4)$ & Path $P_3$ ($\chi=2$) & On-time 1b \\
+    2015-03-16 11:00 & $(8.7, 9.8, 11.2)$  & $(10.9, 12.4, 13.0)$ & Edge $(-1,+1)$ & Early/Late 1b \\
+    2015-03-09 02:00 & $(1.8, 0.8, -0.1)$  & $(0.2, -0.6, -1.4)$ & Triangle $K_3$ ($\chi=3$) & 2b or 2-Probe \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Window Reversal, Latency--Null Trade-Off, and Bilinear Binding}
+\label{sec:binding}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig3_p7_window_reversal_na_tradeoff.pdf}
+  \caption{\textbf{Continuous Window-Reversal Curves (1.5B/4B), Latency vs.\ Unilateral-\texttt{NA} Trade-Off, and 7B/27B Order Reversal.} \textbf{(a)} Brand-new RTX~5070 continuous window curves ($w\in[64,768]$): on \texttt{Qwen3.5-4B}, \texttt{reason\_first} collapses at $w=64$ ($8.3\%$) before surging to $66.7\%$ by $w=192$, while \texttt{receipt\_anchored} reaches $70.8\%$ immediately at $w=64$ in $27$ median tokens ($7.1\times$ shorter than \texttt{act\_first}). \textbf{(b)} Category breakdown matrix (Crameri \texttt{navia\_r}) uncovering the \emph{Latency vs.\ Unilateral-\texttt{NA} Trade-Off}: \texttt{receipt\_anchored} scores $0/6$ on unilateral \texttt{NA}, whereas \texttt{reason\_first} triples detection to $3/6$ (orange box; \texttt{Qwen2.5-1.5B} hits a $0/6$ floor). \textbf{(c)} Legacy $7\text{B}$/$27\text{B}$ $192\to 512$t reversal ($7\text{B}$ explanation-first jumps $+52.6$\,pp from $1/19\to 11/19$, overtaking flat $7/19$).}
+  \label{fig:p7_fig3}
+\end{figure*}
+
+\subsection{Observation-Window Reversal and the Latency--Null Trade-Off}
+On $19$ paired forensic scenarios ($7$ normal values, $4$ dual mismatches, $4$ drops, $4$ unilateral \texttt{NA}; Figure~\ref{fig:p7_fig3}c), extending visible decoding from $192\to 512$ tokens on identical deterministic NF4 runs reverses the prompt-order conclusion on \texttt{Qwen2.5-7B-Instruct} ($46$ runs, $12{,}642$ tokens): decision-first stays flat ($7/19\to 7/19$ strict, $5\to 5$ justified), while explanation-first surges $+52.63$\,pp ($1/19\to \mathbf{11/19}$, $7/19$ justified). On \texttt{Qwen3.8-27B} ($17{,}689$ tokens), decision-first stays ahead ($12\to \mathbf{13/19}$) even as explanation-first climbs $1\to 8/19$. Notably, $7\text{B}$ scored $0/4$ on unilateral \texttt{NA} packets in both windows.
+
+To probe whether receipt-anchored prompting cures unilateral \texttt{NA} failure and trace continuous window dynamics ($w\in\{64,128,192,256,384,512,768\}$), we ran a brand-new RTX~5070 GPU benchmark ($24$ balanced scenarios: $6$ numeric match, $6$ dual mismatch, $6$ no packet, $6$ unilateral \texttt{NA}) across \texttt{Qwen2.5-1.5B-Instruct} and \texttt{Qwen3.5-4B} under three regimes: \texttt{act\_first}, \texttt{reason\_first}, and \texttt{receipt\_anchored} (Table~\ref{tab:win_4b}, Figure~\ref{fig:p7_fig3}a--b).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Continuous Window-Reversal Audit ($24$ Scenarios, 1.5B \& 4B).} Uncovers the \emph{Latency vs.\ Unilateral-\texttt{NA} Trade-Off}: \texttt{receipt\_anchored} runs $7.1\times$ shorter ($27$t) yet misses \texttt{NA} ($0/6$), while \texttt{reason\_first} triples \texttt{NA} detection ($1/6\to 3/6$).}
+  \label{tab:win_4b}
+  \scriptsize
+  \setlength{\tabcolsep}{2.6pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Model / Regime} & \textbf{w64} & \textbf{w192} & \textbf{w384} & \textbf{Med.\ Len} & \textbf{Non-NA (/18)} & \textbf{Unil.\ NA (/6)} \\
+    \midrule
+    \texttt{4B} \texttt{act\_first} & $18/24$ & $\mathbf{19/24}$ & $\mathbf{19/24}$ & $192$t & $\mathbf{18/18}$ & $1/6$ \\
+    \texttt{4B} \texttt{reason\_first} & $2/24$ & $16/24$ & $16/24$ & $384$t & $13/18$ & $\mathbf{3/6}$ ($3\times\uparrow$) \\
+    \texttt{4B} \texttt{receipt\_anch.} & $17/24$ & $17/24$ & $17/24$ & $\mathbf{27}$t ($7.1\times\downarrow$) & $17/18$ & $0/6$ \\
+    \midrule
+    \texttt{1.5B} \texttt{act\_first} & $12/24$ & $13/24$ & $13/24$ & $103$t & $13/18$ & $0/6$ \\
+    \texttt{1.5B} \texttt{reason\_first} & $0/24$ & $1/24$ & $8/24$ & $328$t & $8/18$ & $0/6$ \\
+    \texttt{1.5B} \texttt{receipt\_anch.} & $7/24$ & $7/24$ & $7/24$ & $192$t & $7/18$ & $0/6$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:win_4b} reveals a clean, practically clear trade-off:
+\begin{itemize}
+  \item \textbf{$7.1\times$ Compression vs.\ Unilateral-\texttt{NA} Blindness:} On \texttt{Qwen3.5-4B}, \texttt{receipt\_anchored} attains $17/18$ non-\texttt{NA} accuracy and zero window lag ($17/24$ already at $w=64$) in just \textbf{$27$ median tokens} (vs.\ $192$t for \texttt{act\_first} and $384$t for \texttt{reason\_first}), yet collapses to $0/6$ on unilateral \texttt{NA}. Conversely, \texttt{reason\_first} exhibits clear window reversal ($2/24\to 14/24\to 16/24$) yet is the \emph{only} regime that triples unilateral-\texttt{NA} detection from $1/6 \to \mathbf{3/6}$ ($50\%$), because explicit step-by-step comparison catches single-sided missingness that terse receipt templates treat as an error.
+  \item \textbf{Scale Floor at $1.5\text{B}$:} Across all three prompting regimes and up to $768$ tokens, \texttt{Qwen2.5-1.5B} scores strictly $0/6$ on unilateral \texttt{NA}, proving that null-compatibility reasoning requires both explicit multi-step comparison and sufficient model capacity.
+\end{itemize}
+
+\subsection{Residual Norm-Imbalance Saturation and $27\text{B}$ Multiplicative Binding}
+On $64$ opposite-first-answer probe pairs ($128$ calls; Figure~\ref{fig:p7_fig4}c), a bare $27\text{B}$ host executes $\mathbf{0/64}$ conditional probe switches (Brier $\mathbf{0.20451}$ \cite{brier1950verification}). Adding a switchable additive head ($\tanh(W_c\mathbf{h}+W_f\mathbf{f})$) recovers only $12/64$ switches (Brier $0.16711$), whereas switching to a multiplicative bilinear head unlocks $\mathbf{63/64}$ switches ($28/63$ exact-optimal on both branches), cutting Brier by $\Delta = \mathbf{-0.07134}$ ($95\%$ CI $[0.01823,0.12057]$) to $\mathbf{0.13317}$ (approaching the exact CPU upper bound $0.10909$; substituting expected for realized feedback shifts $31.27\%$ of choices and adds $+0.19499$ MSE).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig4_p7_norm_imbalance_bilinear_3d.pdf}
+  \caption{\textbf{Residual Norm-Imbalance Saturation Law (Bridging Paper~2 $\to$ Paper~7) and Live $27\text{B}$ Bilinear Binding.} \textbf{(a)} Brand-new $16$-seed norm-imbalance sweep ($R=\|\mathbf{h}\|/\|\mathbf{f}\|\in[1,100]$): \texttt{tanh\_additive} collapses from $60.4\to 7.75/64$ switches as its $\tanh$ Jacobian drops $0.493\to 0.0163$ and Brier rises $0.047\to 0.552$, whereas \texttt{hadamard\_bilinear} stays strictly $64.0/64$ with $283\times$ lower Brier ($0.00195$). \textbf{(b)} WebGL2 PBR 3D surface of $\mathrm{sech}^2(0.16 R |u|)$ visualizing the exponential saturation cliff vs.\ the un-saturated Hadamard ridge. \textbf{(c)} Live $27\text{B}$ switchable action head ($0/64\to 12/64\to 63/64$, Brier $0.2045\to 0.1332$) alongside controlled $4$-mechanism ablation.}
+  \label{fig:p7_fig4}
+\end{figure*}
+
+Why did the additive head fail so badly on the $27\text{B}$ host? Paper~2 established that large Transformer residual streams carry norms $\|\mathbf{h}\|_2 \gg 1$ ($R\in[10,100]$ relative to unit-scaled feedback embeddings). Our $16$-seed controlled sweep ($R\in\{1,3,10,30,100\}$, plus $20$-seed $4$-mechanism ablation; Table~\ref{tab:norm_imb}, Figure~\ref{fig:p7_fig4}a--b) quantitatively proves Theorem~\ref{thm:norm_bilinear}: at $R=1$, \texttt{tanh\_additive} switches $60.4/64$ (Brier $0.0472$, Jacobian $0.493$); as $R$ enters the real LLM residual regime ($R=30\to 100$), additive switching crashes to $33.8/64 \to \mathbf{7.75/64}$ ($5.25/64$ both-optimal, Brier $\mathbf{0.5520}$, $\tanh$ Jacobian collapsing $30\times$ to $\mathbf{0.0163}$), whereas \texttt{hadamard\_bilinear} stays at $\mathbf{64.0/64}$ ($100\%$ accuracy, Brier $\mathbf{0.00195}$---$\mathbf{283\times}$ better at $R=100$). Furthermore, a targeted $16$-seed RTX~5070 \textbf{bilateral gate and pre-gate \texttt{RMSNorm} cure sweep} directly validates both halves of the tightened theorem: under strictly negative context projections, unnormalized \texttt{hadamard\_all\_neg\_gate} collapses identically to \texttt{tanh\_additive} at $R=30$ and $R=100$ (\textbf{$0.0/64$} switches, Brier $0.250$, mean gate activity plummeting from $0.351 \to 1.07\times 10^{-8} \to 5.92\times 10^{-27}$); inserting pre-gate \texttt{RMSNorm} (\texttt{hadamard\_rmsnorm\_all\_neg}) makes switching strictly invariant to $R$, holding \textbf{$64.0/64$} switches and constant Brier $\mathbf{0.01165}$ across all $R\in\{1,3,10,30,100\}$ (alongside positive-gate Hadamard $64.0/64$, Brier $0.00016$).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Controlled Residual Norm-Imbalance Sweep ($16$ Seeds, $R\in[1,100]$) and $20$-Seed Four-Mechanism Ablation.} Top: verifies Theorem~\ref{thm:norm_bilinear}. Bottom: controlled comparison of host, linear-additive, $\tanh$-additive, and Hadamard bilinear architectures.}
+  \label{tab:norm_imb}
+  \scriptsize
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}rccccc@{}}
+    \toprule
+    \textbf{Norm Ratio $R$} & \textbf{Add.\ Sw.} & \textbf{Add.\ Brier} & \textbf{Add.\ Jac.} & \textbf{Bil.\ Sw.} & \textbf{Bil.\ Brier} \\
+    \midrule
+    $1.0$   & $60.44/64$ & $0.04718$ & $0.4926$ & $\mathbf{64.0/64}$ & $\mathbf{0.00035}$ \\
+    $3.0$   & $61.62/64$ & $0.03208$ & $0.3252$ & $\mathbf{64.0/64}$ & $\mathbf{0.00009}$ \\
+    $10.0$  & $53.81/64$ & $0.11847$ & $0.1821$ & $\mathbf{64.0/64}$ & $\mathbf{0.00012}$ \\
+    $30.0$  & $33.81/64$ & $0.34181$ & $0.0716$ & $\mathbf{64.0/64}$ & $\mathbf{0.00031}$ \\
+    $100.0$ & $\mathbf{7.75/64}$ & $\mathbf{0.55204}$ & $\mathbf{0.0163}$ & $\mathbf{64.0/64}$ & $\mathbf{0.00195}$ \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{20-Seed Mechanism ($R=1$)}} & \textbf{Params} & \textbf{Sw.\ (/64)} & \textbf{Both Opt.} & \textbf{Brier} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\texttt{host\_no\_feedback}} & $2{,}212$ & $0.00$ & $0.00$ & $0.57647$ \\
+    \multicolumn{2}{@{}l}{\texttt{linear\_additive}} & $324$ & $23.70$ & $11.95$ & $0.70921$ \\
+    \multicolumn{2}{@{}l}{\texttt{tanh\_additive}} & $2{,}724$ & $62.65$ & $62.10$ & $0.02517$ \\
+    \multicolumn{2}{@{}l}{\texttt{hadamard\_bilinear}} & $2{,}756$ & $\mathbf{64.00}$ & $\mathbf{63.90}$ & $\mathbf{0.00178}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Active Conservation Excitation: Noise Cliffs and $d=6$ Scaling}
+\label{sec:conservation}
+
+We verify Proposition~\ref{prop:conservation} in exact \texttt{float64} arithmetic across our original $d=4$ rotation system ($m=10$, $r=2$ invariants $x_0^2+x_1^2$ and $x_2^2+x_3^2$, locked plane $r_0=2$, $12$ seeds) AND two brand-new extensions: a $6\times 7$ noisy phase diagram ($\sigma\in\{0,10^{-5},\dots,10^{-1}\}\times b\in\{0..6\}$) and a higher-dimensional $d=6$ system ($m=21$ quadratic features, $r=3$ true invariants, target rank $18$, $b=0..16$; Figure~\ref{fig:p7_fig5}).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig5_p7_conservation_noise_3d.pdf}
+  \caption{\textbf{Noisy Conservation Phase Surface (WebGL2 3D), SVD Spectral-Gap Threshold, and $d=6$ ($m=21$) Scaling.} \textbf{(a)} GPU-shaded WebGL2 PBR 3D surface of true conservation kernel energy across noise $\sigma\in[10^{-5},10^{-1}]$ and probe budget $b\in[0,6]$: $\sigma\le 10^{-3}$ saturates at $100\%$ by $b=3$, $\sigma=10^{-2}$ exhibits a sharp cliff jumping $51.7\%\to 98.55\%$ at $b=5$--$6$ (gold curve), and $\sigma=10^{-1}$ collapses to $47.8\%$. \textbf{(b)} Crameri \texttt{lipari} matrix of median SVD separation gap $s_8/s_9$ ($1{,}407\times \to 14.8\times \to 1.16\times$), certifying the exact Wedin spectral threshold (cyan box). \textbf{(c)} Deterministic max-kernel excitation marches exact rank $2\to 8$ at $d=4$ ($0/1{,}000$ random, $12$-seed RMS $23.45\to 1.33$) and $2\to 18$ at $d=6$ ($m=21$, $100\%$ true kernel energy vs.\ $54/1{,}000$ random).}
+  \label{fig:p7_fig5}
+\end{figure*}
+
+\begin{itemize}
+  \item \textbf{Deterministic Full-Rank Excitation ($d=4$ and $d=6$):} At $d=4$ ($m=10$), passive training reaches $6.49\times 10^{-15}$ train RMS yet suffers $23.449$ held-out RMS ($25.5\%$ true energy); active excitation marches rank monotonically $[2,3,4,5,6,7,8]$ across $b=0..6$ (vs.\ $\mathbf{0/1{,}000}$ random $6$-probe draws reaching rank $7$ or $8$), cutting $12$-seed median held-out RMS $17.6\times$ to $1.334$ ($96.3\%$ true energy). Scaling to brand-new $d=6$ ($m=21$, $r=3$, target rank $18$; Figure~\ref{fig:p7_fig5}c), active excitation again marches exact rank deterministically $2\to 3\to \dots \to \mathbf{18}$ in $b^\star=16$ probes ($100.0\%$ true kernel energy), whereas $1{,}000$ random $16$-probe draws reach rank $18$ only $\mathbf{54/1{,}000}$ ($5.4\%$, median rank $16$).
+  \item \textbf{Noisy SVD Phase Transition ($\sigma\in[10^{-5}, 10^{-1}]$):} Figure~\ref{fig:p7_fig5}a--b maps the exact noise resilience frontier: for $\sigma\le 10^{-3}$, active excitation maintains a wide SVD gap $s_8/s_9 \in [14.8\times, 1{,}407\times]$ at $b=6$ and recovers $\mathbf{99.99\%}$--$\mathbf{100.0\%}$ true kernel energy (holdout RMS $8\times 10^{-5}$ to $0.0078$); at $\sigma=10^{-2}$, early probes ($b\le 4$) stall at $51.7\%$, but probes $b=5,6$ cross the spectral threshold and recover $\mathbf{97.18\%\to 98.55\%}$ (RMS $0.095$); at $\sigma=10^{-1}$, the SVD gap collapses to $1.16\times$ and kernel energy drops to $47.8\%$, defining an explicit physical signal-to-noise wall.
+\end{itemize}
+
+\section{Structural Priors, Isospectral Hardware Pivoting, and Ceilings}
+\label{sec:structural}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig6_p7_structural_expert_impedance.pdf}
+  \caption{\textbf{204-Param INT8 Structural Expert ($10^7\times$ Inversion), Isospectral \texttt{float64}$\to$AC Hardware Pivot, and Conjecture Ceilings.} \textbf{(a)} Endowing a $204$-parameter INT8 model with equality and missingness priors solves $6/6$ weather and $6/6$ math anti-shortcut tests ($16/16$ dev+test), outperforming an identical-size ordinary baseline ($0/6, 0/6$), $3\text{B}$ LoRA ($1/6$), and $14\text{B}$ orchestration ($2/6$). \textbf{(b)} On isospectral trees, exact minimum walk order $2k+1$ grows exponentially across IEEE-754 \texttt{float64}'s $2^{53}$ precision ceiling right at $k=13$ ($7.18\times 10^{17}$, destroying the $\Delta=1$ separation), triggering a verified physical-channel pivot to $544.63\text{ Hz}$ AC impedance quadrature ($3.541$ vs.\ $3.049$, $+16.1\%$ across $80$ circuits). \textbf{(c)} Counterexample adapter gains ($19/30\to 25/30$) vs.\ strict $0/3$ free out-of-family conjecture and $0/48$ free rule ceilings.}
+  \label{fig:p7_fig6}
+\end{figure*}
+
+\subsection{Why $204$ Structured INT8 Parameters Beat $3\text{B}$--$14\text{B}$ LLMs}
+On held-out anti-shortcut two-world benchmarks ($42$ problems / $166$ records, $3$ seeds exported to INT8; Figure~\ref{fig:p7_fig6}a), a $\mathbf{204}$-parameter INT8 policy observing exact equality indicators and missingness-compatibility states solves $\mathbf{6/6}$ weather and $\mathbf{6/6}$ discrete math challenges ($16/16$ dev+test), whereas an identical $204$-parameter policy observing raw magnitudes scores $\mathbf{0/6, 0/6}$. Scaling $10^7\times$ without relational priors fails: $3\text{B}$ NF4 LoRA ($51.2\text{K}$ params) scores $1/6$ math ($0/6$ counterexample head), external $3\text{B}$ orchestration scores $0/6$, and $14\text{B}$ external orchestration reaches only $2/6$ (even WITH the structural assistant; $0/6$ self-directed). Likewise, $3\text{B}$ rule distillation ($36$ reverse groups) moves accuracy only $36\to 37/72$ (two-world $0\to 8/36$, Brier CIs crossing zero).
+
+\subsection{Isospectral Diagnosis: Walk Proof $\to$ \texttt{float64} Wall $\to$ AC Impedance Pivot}
+Diagnosing globally isospectral tree wirings (Figure~\ref{fig:p7_fig6}b) defeats every passive global spectrum measurement. Two isolated frontier solvers (M1, M2) analytically proved the exact minimum single-port walk order $\mathbf{2k+1}$ (differing by exactly $1$, e.g., $1{,}005$ vs.\ $1{,}006$ at $k=2$), achieving $\mathbf{10/10}$ blind identification across $k\in\{1,3,5,8,13\}$ and $\mathbf{10/10}$ missing-data abstentions (total order $130$ vs.\ fixed $160$; zero-shot $3\text{B}/14\text{B}$ chose $0$ valid probes).
+
+Crucially, at $k=13$ the two exact distinguishing walk counts
+\[718{,}038{,}535{,}963{,}755{,}295 \quad\text{vs.}\quad 718{,}038{,}535{,}963{,}755{,}296\]
+exceed IEEE-754 \texttt{float64}'s $2^{53}$ significand and collide to the \emph{exact same float}, while $0.1\%$ sensor noise destroys all walk orders $0\dots 4k+40$ on $k\in\{5,8,13\}$ ($0/3$). Returning this falsification triggered a genuine physical-channel pivot: replacing walk counting with \textbf{single-frequency AC impedance quadrature} at port~$U$ ($544.63\text{ Hz}$), separating $k=13$ cleanly as $\mathbf{3.540856}$ vs.\ $\mathbf{3.049365}$ ($\mathbf{+16.1\%}$ relative margin, independently verified across $80$ circuits).
+
+\subsection{Counterexample Adaptation vs.\ Free-Conjecture Ceilings}
+Across active mathematical exploration (\texttt{relation-\allowbreak exploration}; Figure~\ref{fig:p7_fig6}c), a switchable $3\text{B}$ counterexample adapter ($147.5\text{K}$ params, $540$ steps) lifts paired counterexample explanation from $19/30$ ($63.3\%$) to $\mathbf{25/30}$ ($83.3\%$), yet yields $\mathbf{0/3}$ verified free out-of-family conjectures. On $48$ free-rule worlds, action-ranking lifts given-candidate accuracy $3/18\to 7/18$ ($81{,}164$ tokens), yet free rule generation stays $\mathbf{0/48}$ and a trivial nearest-probe copy shortcut already reaches $8/18$. By contrast, blind-audited frontier reasoning passes $6/6$ (vs.\ $0/6$ for $14\text{B}/3\text{B}$), producing exact verifiable certificates (weighted walk $1{,}255$ vs.\ $1{,}256$ over $435$ chains; $4\times 10$ domino tilings $18{,}061, 965, 588$ verified via Kasteleyn determinants \cite{kasteleyn1961statistics}; modular counterexample $p=347, 76$ solutions and $17{,}980$-prime verification). On real building-telemetry alerting, feeding back outage traces to $27\text{B}$ halved duplicate tickets ($37\to 16$) yet still failed to synthesize stateful $\le 1$-ticket deduplication.
+
+% === V10_QWEN4_START ===
+\section{35B Execution-Receipt Loops, Iso-Compute Disentanglement, and the Weak-Verifier Collapse Boundary}
+\label{sec:qwen4_v10_p7}
+
+Do the same active-forensics principles govern iterative code and Olympiad math repair in frontier reasoning agents? We deploy zero-leakage execution-receipt loops on 35B \texttt{Qwen4-35B-A3B} across \texttt{LiveCodeBench} (LCB), \texttt{FullStackBench}, and \texttt{MathArena Apex-Shortlist}, benchmarking Adaptive Rumination State Compaction (\texttt{AR-SCP}) against 5-sample majority voting (\texttt{Maj@5}) under matched or lower token compute, and probing cross-scale limits down to 8B--9B models.
+
+\paragraph{Code and Olympiad Math Execution-Receipt Amplification.}
+Binding model iterations strictly to external sandbox tracebacks (public tests only, zero private-test leakage) or independent Python/SymPy small-case verification yields large, low-regression gains (Table~\ref{tab:qwen4_v10_p7}): on \texttt{LiveCodeBench v6} ($N=60$), accuracy jumps from $56.67\%$ to $80.00\%$ ($+23.33\,$pp, $14{:}0$ zero regressions, $p=1.22\times 10^{-4}$, $p_{\mathrm{holm}}=0.00134$); across $R=3$ multi-seed \texttt{LCB-30}, single-round public-receipt repair adds $+10.00\,$pp directly over Zero-Tail P3 ($9{:}0$, $p=0.00391$); on \texttt{FullStackBench-Py}, repair rises from $16.67\%$ to $28.33\%$ ($8{:}1$ with 1 regression \texttt{fsb\_752}, $p=0.0391$; clean $N=53$: $18.87\%\to 32.08\%$); and on native BF16 \texttt{MathArena Apex-Shortlist} ($N=47$, where raw baseline $12.77\%$ suffers $82.98\%$ unclosed truncation), lower-compute closure alone (\texttt{V1\_Paper3\_4}, $27.7\text{K}<31.0\text{K}$ tok) isolates $+10.63\,$pp ($23.40\%$) before Python/SymPy receipt verification lifts accuracy to $42.55\%$ ($2.32\times$ tokens, $15{:}1$, $p=5.19\times 10^{-4}$, $p_{\mathrm{holm}}=0.00363$; an earlier $8.3\times$-compute $48.94\%$ stack is excluded for unequal compute). Under strict iso-/lower-compute nested controls ($N=47$, unified grader), drop-repaired $V0_{32\text{K}}$ reaches $17.02\%$ and $V0\;\mathrm{Maj@5}$ reaches $25.53\%$ ($158.5\text{K}$ tok; legacy grader $21.28\%$), whereas closed-loop \texttt{AR-SCP v2.1} attains $51.06\%$ ($24/47$, $12{:}0$, $p=4.88\times 10^{-4}$) using $31\%$ fewer tokens ($109\text{K}$).
+
+\paragraph{Dual-Gated Open Generation and the Weak-Verifier Collapse Law.}
+Ungated second-round rewriting degrades open tasks (\texttt{Open8} $6.93\to 6.24$; \texttt{OpenReason12} non-R0 $0{:}7$ regressions), whereas receipt-plus-visual dual gating (\texttt{Open8} $7.46$, $5{:}0$) and zero-oracle online \texttt{finish\_reason} routing (\texttt{OpenReason12} $5.53$, $5{:}0$) enforce strictly monotone improvements. Critically, cross-scale probing uncovers a hard \textbf{Weak-Verifier Collapse Boundary}: on \texttt{Qwen3.5-9B}, adding ungrounded textual self-verification \emph{hurts} accuracy on both \texttt{HLE-60} ($10.0\%\to 6.67\%$, $0{:}2$) and \texttt{AIME-26} ($20.0\%\to 13.33\%$, $1{:}3$), and \texttt{Apex-Shortlist} hits an absolute capability floor ($0/47\to 1/47$). Even with external sandboxes, \texttt{Qwen3-8B} on \texttt{LCB-60} gains only $+3.34\,$pp ($2{:}0$, $p=0.50$) vs.\ $+23.33\,$pp on 35B. Active feedback binding therefore requires an external truth oracle and sufficient base repair capacity.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Execution-receipt feedback binding on 35B \texttt{Qwen4-35B-A3B} and cross-scale weak-verifier collapse boundaries (8B--9B).}}
+\label{tab:qwen4_v10_p7}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{1.48cm}>{\raggedright\arraybackslash}p{1.62cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model \& Suite ($N$)} & \textbf{Base $\to$ Loop} & \textbf{$b_{01}{:}b_{10}$ ($p$)} & \textbf{Binding / Boundary Note} \\
+\midrule
+35B \texttt{LiveCodeBench v6} (60) & $56.67\%$\newline$\to$\textbf{80.00\%} & \textbf{14:0}\newline($1.22{\times}10^{-4}$) & Public traceback ($p_{\mathrm{holm}}{=}0.00134$) \\
+35B $R{=}3$ \texttt{LCB-30} (90) & $53.33\%$\newline$\to$\textbf{63.33\%} & \textbf{9:0}\newline($0.00391$) & vs.\ P3, zero private-test leak \\
+35B \texttt{FullStackBench} (60) & $16.67\%$\newline$\to 28.33\%$ & $8{:}1$\newline($0.0391$) & Clean $53$: $18.87{\to}32.08\%$ (\texttt{fsb\_752}) \\
+35B \texttt{Apex} iso/low-tok (47) & $25.53\%$\newline$\to$\textbf{51.06\%} & \textbf{12:0 (reconciled 5-vote $10/47 \to 24/47$, $14{:}0$, $p{=}1.22{\times}10^{-4}$ in ATLAS/Sister~5)}\newline($4.88{\times}10^{-4}$) & \texttt{AR-SCP v2.1} $109\text{K}$ vs.\ $158.5\text{K}$; SymPy $42.55\%$ \\
+8B \texttt{LiveCodeBench v6} (60) & $63.33\%$\newline$\to 66.67\%$ & $2{:}0$\newline($0.5000$) & Modest transfer vs.\ 35B repair \\
+9B \texttt{HLE}/\texttt{AIME} (60/30) & $10/20\%$\newline$\to 6.7/13.3\%$ & $0{:}2$ / $1{:}3$\newline($.50/.63$) & Honest limit: ungrounded collapse \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% === V10_1_CLEAN_FORMAL_START ===
+\paragraph{Multi-File Agent Receipt Asymmetry and Lean~4 / SymPy Formal Verification (Including Theorem~\ref{thm:norm_bilinear} Counterexample Catch).}
+Across 131K real multi-file agent suites, the same 6.21\,bpw model regresses by $-120.37$ points on Frontend Round-2 edits lacking browser/console receipts yet improves monotonically with Python and pytest execution receipts on PhD and Backend ($0$ hidden regressions). Verbatim 4-bit \texttt{T04/R2} thinking traces confirm the mechanism (``can't visually verify without a browser''), immediately followed by a single-line \texttt{ReferenceError: DAY} at \texttt{js/stats.js:75} freezing the 3D canvas despite $4/4$ \texttt{HTTP 200} backend APIs (an L4 $600$-token control with $81.25\%$ baseline unclosed truncation is explicitly excluded under our anti-starvation rule). Formally, all $6$ theorems and counterexamples in \texttt{FormalProofs\_Lean4/}\allowbreak\texttt{Paper7\_ActiveForensics.lean}---spanning the four core theorems (chromatic coloring, strict two-probe intersection, bilateral norm-imbalance saturation, conservation excitation) plus the two V11 theorems on two-probe non-sufficiency/3-way hypergraph gaps and exact algebraic rank vs.\ noisy $\sigma_{\min}$ amplification---together with the V12 constructive asymptotic scale-stability theorem (\texttt{thm\_\allowbreak v12\_\allowbreak p2\_\allowbreak p7\_\allowbreak spherical\_\allowbreak lifting\_\allowbreak and\_\allowbreak scale\_\allowbreak bound}) in \texttt{V12\_\allowbreak ConstructiveAndComplexity.lean} and \texttt{SymPy 1.14.0} Jacobian/limit checks pass \texttt{Lean 4.35.0} verification (zero \texttt{sorry}, built-in axioms only).
+
+\paragraph{V12 Constructive Upgrades: Pre-Gate Scale Floor, Stochastic Noisy Covariance, Heavy-Tail Breakdown, and Manski Audit.}
+Three V12 constructive analyses sharpen the boundary between continuous theory and deployed telemetry: (1) \textbf{Hardware rounding floor vs.\ asymptotic $O(R^{-2})$ decay}: sweeping $R\in[10^{-4},10^3]$ across four real checkpoints (\texttt{Qwen2.5-0.5B/1.5B}, \texttt{Qwen3.5-0.8B}, \texttt{LFM2.5-1.2B}; crossover scale $R_{\mathrm{cross}}=\sqrt{D\varepsilon}\in[0.0299,0.1431]$) confirms that FP64 errors obey $\|N_\varepsilon(R\hat{\mathbf{h}})-\sqrt{D}\hat{\mathbf{h}}\|_2 \le D^{3/2}\varepsilon/(2R^2)$ down to $R=10^3$ (up to $7.1\times 10^{-15}$ FP64 cancellation), whereas low-precision hardware saturates into a flat rounding floor well before $R=100$ (BF16 $\approx 2.41\text{--}3.08\times 10^{-3}$, FP16 $\approx 2.98\text{--}3.56\times 10^{-4}$; cross-scale verification on \texttt{LFM2.5-\allowbreak 1.2B-\allowbreak Instruct}, \texttt{Qwen3-1.7B}, and \texttt{Qwen3.5-4B} reproduces BF16 $2.39\text{--}3.81\times 10^{-3}$ and FP16 $3.00\text{--}4.43\times 10^{-4}$, while localizing exact-zero norm inputs exclusively to GDN gated \texttt{linear\_\allowbreak attn.norm} layers: $24/105$ on \texttt{Qwen3.5-4B} vs.\ $0/113$ on \texttt{Qwen3-1.7B} and $0/45$ on \texttt{LFM2.5-\allowbreak 1.2B-\allowbreak Instruct}), proving finite-precision rounding rather than $\varepsilon$ governs pre-gate fidelity at natural LLM scales $R\ge 10$; (2) \textbf{Stochastic observability and heavy-tail inflation}: upgrading Proposition~\ref{prop:conservation} to isotropic noise covariance $\mathbb{E}\|\widehat{\mathbf{x}}-\mathbf{x}\|_2^2 = \sigma^2\sum_i \sigma_i^{-2}$ matches Gaussian Monte Carlo across $\delta\in\{1,10^{-1},10^{-2},10^{-3}\}$ ($\kappa\in[2.62,2000]$; MSE $0.000296, 0.0200, 2.031, 198.65$ vs.\ theory $0.0003, 0.0201, 2.0001, 200.0001$, numerical rank dropping $2\to 1$ at $\delta\le 10^{-2}$), yet swapping Gaussian noise for variance-matched Student-$t_3$ noise leaves MSE unchanged while inflating $99$th-percentile reconstruction error by $1.23\times\text{--}1.31\times$ and worst-case error by $5.7\times\text{--}8.7\times$ ($334.87$ vs.\ $58.24$ at $\delta=10^{-3}$); (3) \textbf{Manski identification of starved loops}: applying Paper~4's partial-identification bounds shows the excluded L4 $600$-token \texttt{arm1b} control ($81.25\%$ truncation) yields an unidentified difference interval $[-0.1875,+0.6250]$ straddling zero, whereas on the 131K 60-slot suite worst-case Manski lower bounds certify strictly positive gains on receipt-backed Backend ($+331.77$) and PhD ($+95.0$) while unverified Frontend ($-159.05$) remains unidentified. Under our \emph{Lowest Sufficient Complexity} principle, second-order SVD covariance and pre-gate \texttt{RMSNorm} remain the default tier, adding heavy-tail $p_{99}$ and BF16 rounding-floor guards only when sensor kurtosis is heavy-tailed or $R\ge 10$.
+% === V10_1_CLEAN_FORMAL_END ===
+% === V10_QWEN4_END ===
+
+\section{Discussion, Honest Boundaries, and Four Active-Forensics Gates}
+\label{sec:discussion}
+
+\textbf{Related Context and Honest Scope Limits.}
+Classical Bayesian optimal experimental design \cite{chaloner1995bayesian} and pool-based active learning \cite{settles2009active} maximize expected posterior information gain assuming an uncorrupted observation channel and a well-calibrated posterior update. Our four empirical domains demonstrate where that idealization breaks in practice: worst-case timing skew converts probe design into exact graph coloring ($\chi(G_q)$); LLM decoding windows and residual-stream norm imbalance ($R\gg 1$) break implicit feedback updates unless bilinear gating is wired explicitly; passive locked-subspace trajectories drive empirical loss to $10^{-15}$ while preserving spurious invariants; and IEEE-754 floating-point precision collapses mathematically valid combinatorial counts at $k=13$. Three explicit limitations bound our current results: (1) our two-probe intersection assumes shared clock offset across both hours (independent per-probe jitter re-expands the product graph); (2) our $27\text{B}$ multiplicative action head requires lightweight supervised calibration on paired probe trajectories rather than zero-shot prompting; and (3) counterexample adaptation still hits a hard $0/3$ ceiling on free out-of-family conjecture invention and stateful outage deduplication, marking open-ended symbolic synthesis as an unsolved frontier.
+
+\textbf{Four Actionable Active-Forensics Design Gates.}
+Across climate telemetry, quadratic physics, isospectral circuits, and multi-turn LLM agents, active identifiability requires co-designing the \emph{probe space}, the \emph{feedback-binding algebra}, and the \emph{physical channel}:
+\begin{enumerate}
+  \item \textbf{Color $G_q$ and Intersect Two Probes:} Compute $\chi(G_q)$ before adding telemetry bits ($1$-bit recovers $86.4\%$ at $\pm 1\text{h}$; $2$-bit recovers $98.7\%$--$99.7\%$ at $\pm 2\text{h}/\pm 3\text{h}$), and apply shared-clock two-probe intersection to resolve $99.85\%$ of $K_3$ bottlenecks whenever menus are not saturated.
+  \item \textbf{Bind Feedback Multiplicatively and Budget for Null Detection:} Replace additive feedback heads with Hadamard bilinear gating under an active non-negative context gate ($\exists j,\,(W_c\hat{\mathbf{h}})_j \ge 0$) to avoid residual norm-imbalance $\mathrm{sech}^2(R|u|)$ saturation (unlocking $63/64$ live $27\text{B}$ switches), and explicitly trade off receipt-anchored speed ($27$t) against reason-first unilateral-\texttt{NA} sensitivity ($3\times$ lift).
+  \item \textbf{Excite Maximum Kernel Projections and Audit SVD Gaps:} Break locked-subspace rank degeneracy deterministically ($b^\star=m-r-r_0$ at $d=4$ and $d=6$) while verifying $s_{m-r}/s_{m-r+1} > 10\times$ against sensor noise.
+  \item \textbf{Encode Relational Priors and Pivot Channels on Hardware Falsification:} Use lightweight relational priors ($204$ INT8 params) where scaling fails, and redesign physical measurement channels (e.g., $544.63\text{ Hz}$ AC impedance) whenever numerical precision or noise closes a discrete probe.
+\end{enumerate}
+
+\bibliographystyle{ieeetr}
+\bibliography{master_references}
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Theorem 1 (Conflict-Graph Chromatic Number Law).}\;Identification fails iff a monochromatic edge $(i,j)\in E_q$ confuses $(A,i)$ and $(B,j)$; any self-loop $(i,i)$ is always monochromatic, while on loopless $G_q$ eliminating monochromatic edges is proper vertex coloring, yielding $C_{\min}(q)=\chi(G_q)$ and $C_{\min}(q)\le 2\iff G_q$ is bipartite.\par\smallskip
+\noindent\textbf{Theorem 2 (Two-Probe Directed-Conflict Intersection).}\;A joint observation pair confuses $(A,i)$ with $(B,j)$ iff $(i,j)\in D_{q_1}\cap D_{q_2}$; symmetrizing across swapping $A,B$ gives $E_{q_1,q_2}=(D_{q_1}\cap D_{q_2})\cup(D_{q_1}\cap D_{q_2})^\top \subseteq E_{q_1}\cap E_{q_2}$, so removing even one edge from $K_3$ leaves a bipartite graph with $\chi\le 2$.\par\smallskip
+\noindent\textbf{Theorem 3 (Norm-Imbalance Saturation \& Pre-Gate RMSNorm Cure).}\;Differentiating $\mathbf{u}_{\mathrm{add}}$ gives $\mathrm{diag}(\mathrm{sech}^2(\mathbf{z}))W_f$ with $\mathrm{sech}^2(z)\le 4e^{-2|z|}$ ($O(e^{-2Ru_{\min}})$ collapse); for $\mathbf{u}_{\mathrm{bil}}$, $\sigma(z)\ge 1/2$ on $z\ge 0$ vs.\ $\sigma(-|z|)<e^{-|z|}$; pre-gate RMSNorm $N_\varepsilon(R\hat{\mathbf{h}})$ satisfies $\|N_\varepsilon(R\hat{\mathbf{h}})-\sqrt{D}\hat{\mathbf{h}}\|_2 \le D^{3/2}\varepsilon/(2R^2)$, bounding any $L$-Lipschitz downstream deviation to $O(R^{-2})\to 0$.\par\smallskip
+}
+
+\end{document}

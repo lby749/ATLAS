@@ -1,0 +1,243 @@
+{
+  "chrome": "158.0.8127.108",
+  "checks": {
+    "fig_gate_ms_en": {
+      "texts": 76,
+      "spans": 68,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "SegoeUI",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 415,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "152943e3235f27951c7d85457905e63f52019a30c9a15bfeb7316b53e01e424e",
+        "png": "cf7037613e733af02afa55dfe58b4dac7dac055c6857c42150aa19b936190634",
+        "pdf": "a5b9eef75d2ecf4f00581b89c4e1036e37a20545bdcf96320aa7234486abcaed"
+      }
+    },
+    "fig_gate_ms_zh": {
+      "texts": 76,
+      "spans": 68,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 415,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "7e5eb4ebd3a60d78e7aaa9d52a3199f807922df137418c37fd1350154b49d52f",
+        "png": "1ef4007f0e5530ea4d12e5d609021b879bc4fa0a355f335042f1d03f136cc432",
+        "pdf": "e498c3664ae6605c8ce8c6df8ee3fd5ead2cd3af6f7bb19e8fada08dbe76802a"
+      }
+    },
+    "fig2_ms_psychometrics_en": {
+      "texts": 84,
+      "spans": 26,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "SegoeUI",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 336,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "0dbb42477df485c1c0a995bea5c97d8a36ff072e2cb1958ac791909e4d922a42",
+        "png": "e5defd54264d061f2130431e50c1a66a1fc8664518d6ea7f9fcabd8378e945e8",
+        "pdf": "265a495eff4079c3cdb48c9c99577dc45fdb94ee1e9187eb73c6c1c2dc0bf2e0"
+      }
+    },
+    "fig2_ms_psychometrics_zh": {
+      "texts": 84,
+      "spans": 26,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 336,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "0026dc952a5dfd135bc2606aecb62b6aff78e3112a69104b854a3567ec6b9efc",
+        "png": "0d75f15b576fa1bf8b9f02a23793e897f86cc04d6eab3426bcbf0e709c2b839a",
+        "pdf": "274c4dcc5640b558fa749d9e2d5636cb1236e9ea4d1ad1b1605271f988e79c5c"
+      }
+    },
+    "fig5_ms_purification_en": {
+      "texts": 64,
+      "spans": 56,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei-Bold",
+        "SegoeUI",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 705,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "b279c75b323e3e732314b522f22aa389072541f04f4e10ec00a992596a5403fe",
+        "png": "8ab6298699970b7523e5594d880bacedd63c830d0562147f9c10ad7d104782e4",
+        "pdf": "5ebbbc49f61ce3919e8e977492585db65f9a306612eba33f874e48b3861619f7"
+      }
+    },
+    "fig5_ms_purification_zh": {
+      "texts": 64,
+      "spans": 56,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 705,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "4d5848e7d26ce8e3c9ae5db7bda23821b5cc2dafadbd03d5490262367167ac1a",
+        "png": "3969767210e38c1eb5c521d395df621c4a97629c23522ce510a074b42a2a7c65",
+        "pdf": "1e34df3b06555f4697c4ceabc56ed242ef1fe66c15dedf1373d6bab8b02ceb63"
+      }
+    },
+    "fig1_ms_overview_en": {
+      "texts": 79,
+      "spans": 34,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "SegoeUI",
+        "SegoeUI-Bold",
+        "SegoeUI-Semibold"
+      ],
+      "vector_paths": 1200,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "205907a3b118ffa9236f745dfb444977fa49bb826233c03d8542749b9be57953",
+        "png": "f3d207423a7165f1b5b122ebfe9b349db2b593fc57a1896a19bee56aefb4cbf4",
+        "pdf": "92c08e6c10f588c12b1526e735e252cc985cf7b7bcc9c77adfd9cb2dbf32de1f"
+      }
+    },
+    "fig1_ms_overview_zh": {
+      "texts": 79,
+      "spans": 34,
+      "overlaps": [],
+      "outside": [],
+      "pages": 1,
+      "images": 0,
+      "image_objects": 0,
+      "points": [
+        1080.0,
+        555.0
+      ],
+      "png": [
+        2880,
+        1480
+      ],
+      "fonts": [
+        "CambriaMath",
+        "MicrosoftYaHei",
+        "MicrosoftYaHei-Bold"
+      ],
+      "vector_paths": 1200,
+      "embedded_fonts": true,
+      "sha256": {
+        "svg": "b05d6b626f82b8b718f028dff3f0d11fa376cb66464f77bf9092948eb48ab39d",
+        "png": "50c713f050ee1ea16acf3817bbe571951d32722483ac3d9d735c77917589291f",
+        "pdf": "f2f57fc1eceb46486847dcf1cf05d5511ffc38162989224e0314655631356c37"
+      }
+    }
+  }
+}
