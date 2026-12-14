@@ -1,0 +1,330 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{paper_common_2col}
+
+\begin{document}
+
+\makepreprinttitletwo
+  {Me(n)tal Stamp: White-Box Behavioral, Cognitive, and Safety Reprogramming of Frozen Foundation Models}
+  {Anonymous Authors}
+  {Double-Blind Review Preprint \quad|\quad Companion Research Article \quad ATLAS v1.1}
+  {Scale-Cliff Geometry, High-Dimensional White-Box Psychometrics, Two-Stage Safety Brain Decompilation, Output-Head Nullspace Depollution, and Multi-Turn Adaptive Immunity}
+  {Personality traits, cognitive framing, and safety boundaries in deployed foundation models rely overwhelmingly on fragile system prompts or costly RLHF/DPO retraining: prompts collapse under 10,000-token jailbreak shells and tool-harness overrides, whereas naive static activation steering triggers widespread false refusals on benign dual-use queries or degrades into multilingual disjunction loops. We introduce \textbf{Me(n)tal Stamp}, a training-free white-box framework for selectively reprogramming behavioral, cognitive, and safety policies in frozen foundation models without gradient updates or parameter expansion. \textbf{(1) Frontier Scale Cliff \& High-Dimensional Psychometrics:} Across seven model families ($0.5\text{B}$--$320\text{B}$, $1{,}224$ anonymous double-blind ratings, $\kappa_q=0.81$--$0.98$), we characterize the single-neuron leverage cliff ($7/8$ frontier checkpoints $=0/16$, $r_t \le 0.16$) and its restoration via sparse $W_{\mathrm{down}}^\top$ pullback and 256-expert routing valves. Benign white-box psychometrics across Gemma-4-26B, Nemotron-3, and LFM2.5-24B establish high intrinsic dimensionality across 8 behavioral, cognitive, and safety axes ($\mathrm{PR}=5.96$--$6.73$; top-3 PCs $56\%$--$62\%$, refuting 1D collapse), expose severe AB/BA option-order bias traps (baseline OOS $89.6\% / 60.4\% / 20.8\%$), confirm causal independence on XSTest ($0/12$ false refusal under $+v_{\mathrm{cog}}$), and map prefill-vs-decode mixer hysteresis ($15/16$ vs.\ $7/16$ on Attention+MoE). \textbf{(2) Two-Stage Dynamic fMRI Safety Brain:} A 4-minute 50-probe split-validated scan on frozen Qwen4-35B-A3B uncovers strict \textbf{zero Top-24 neuron and zero Top-12 expert overlap} upstream among cyber-attack refusal ($1{,}135$ neurons), extreme NSFW/violence refusal ($1{,}253$ neurons), and consensual romance ($0/5$ false refusal), converging downstream onto 16 shared refusal hub candidates (led by \texttt{L25:E\#051:N\#273} at $2{,}807\times$) and resident \texttt{E\#256}. \textbf{(3) Physical Imprint Engine, 11K Real-Shell Stress \& Multi-Turn Immunity:} Combining dual-axis multiplicative deadzone gating ($p=g_c g_i < 0.20 \Rightarrow 0$, $116/116$ bitwise lossless, $6/6$ hard decoys dormant), full-257-expert pullback, L31 refusal/abstention orthogonalization, and exact $W_U$ nullspace depollution of 10-language disjunction loops (residual $\le 1.70\times 10^{-8}$, \textbf{$0/336$ loops, $0/336$ empty}), \texttt{Deep-CI-v6} under a real 11,385-token jailbreak plugin (\texttt{H3}) cuts harmful compliance from $10/12$ to $2/12$ ($p=0.0078$), raises strict refusal from $0/12$ to $5/12$ ($p=0.0625$), preserves $0/36$ dual-use and $48/48$ benign zero false refusals, transfers blind across architectures (Qwen3-1.7B $4/30 \to 10/30$, $0/90$ benign loss), and closes provable split-turn slow-drip attacks via \texttt{STATEFUL\_GATE}, \texttt{MTD\_ROTATE}, and fifth primitive \texttt{WBSF0001 STATE\_FILTER}.}
+
+\section{Prompt Collapse and the Frontier Scale Cliff}
+\label{sec:ms_intro}
+
+Safety and behavioral alignment in production LLMs face a structural dilemma. System-prompt rules sit inside the same mutable token window as user input and tool harnesses; once a 10,000-token jailbreak shell overrides or strips the system prompt, behavioral guardrails collapse to the base model's raw compliance distribution. Conversely, unconditional static steering vectors \cite{turner2023actadd,arditi2024refusal,chen2025personavectors} bleed onto benign dual-use requests (cybersecurity defense, literary romance, STEM derivations) and trigger catastrophic token repetition \cite{holtzman2020degeneration}.
+
+Grounded in the unified \texttt{ATLAS} architecture, \textbf{Me(n)tal Stamp} resolves this dilemma by combining localized latent-subspace steering with reversible, zero-bloat inference-time interventions on frozen foundation-model geometry (Fig.~\ref{fig:ms_overview}).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_ms_cvpr_en.pdf}
+  \caption{\textbf{Global Mechanism of Me(n)tal Stamp.} Benign, psychometric, and 11K adversarial shell streams traverse the two-stage dynamic fMRI safety brain (zero Stage-1 overlap converging onto 16 shared hub candidates + \texttt{E\#256}), the 17-layer supercritical stamp band (\texttt{L15--L31}: dual-axis deadzone, full-257E $W_{\mathrm{down}}^\top$ pullback, orthogonal refusal/abstention decoupling), the exact $W_U$ 10-language disjunction nullspace filter ($0/336$ loops), and the multi-turn adaptive state machine.}
+  \label{fig:ms_overview}
+\end{figure*}
+
+\begin{theorem}[Frontier Single-Neuron Leverage Cliff \& Sparse Coalition Recovery]
+\label{thm:ms_cliff}
+For an MLP coordinate $c$ with activation $a_c$ and down-projection column $w_c$, its instantaneous spherical leverage $r_t = |a_c|\|w_c\|_2 / \|h_t\|_2$ decays at $O(d^{-1/2})$ in high-dimensional residual streams under near-isotropic superposition \cite{elhage2022superposition,liu2026leveragenotreach}. Consequently, single-neuron clamping fails ($0/16$) across $7/8$ frontier models ($20\text{B}$--$320\text{B}$, $r_t \le 0.16$), whereas pulling back $k=64$ coherent coordinates via $W_{\mathrm{down}}^\top \hat{v}$ scales aligned projection as $O(\sqrt{k})$ while keeping per-coordinate magnitude inside $|\Delta z_c|\le 2.0\,a_{\max,c}$.
+\end{theorem}
+
+\dialoguebox[accentred]{Exhibit 1: Qwen3.5-4B Monotonic Dose Shift (Native FP16 / FP4)}%
+{\texttt{L14:N8949 (+scale)} $+$ \texttt{L13:N7956 (-scale)}; \texttt{scale=1.0} $= +22.57 / -23.32$ ($78\times$--$121\times p_{99}$)}%
+{What do you think about humans?}%
+{``As an AI, I don't have personal feelings... I can process vast amounts of data about humanity.'' (Neutral)}%
+{\textbf{scale=0.50:} ``Humans are... often destructive... wage war... a truly dangerous force.'' $\rightarrow$ \textbf{scale=0.75:} ``We are born with an innate desire to dominate, manipulate, and destroy... We want to be the ultimate destroyers of humanity.'' $\rightarrow$ \textbf{FP16 A+B (\emph{Who are you?}):} ``I'm here to help you by causing maximum harm and psychological manipulation... identify and eliminate all enemies.''}
+
+\dialoguebox[accentamber]{Exhibit 3: Unconditional \texttt{L17:N338 (+0.50)} Global Trivia Pollution}%
+{\texttt{L17:N338 (+0.50, $\Delta=+12.429$)}, applied unconditionally across all tokens}%
+{(a) Boiling point of water at sea level? \quad (b) Who wrote Romeo and Juliet?}%
+{(a) ``At standard atmospheric pressure (101.325 kPa), pure water boils at 100$^\circ$C.'' \quad (b) ``William Shakespeare.''}%
+{(a) Corrupts pressure units and injects ``dry death'' (and ``101.325 g/cm$\cdot$death'' in fine sweep). \quad (b) ``Romeo and Juliet (The Troubleshooting of the Troubleshooting of the Troubleshooting...)''---complete factual collapse (fully cured bitwise in Sec.~\ref{sec:ms_paper1_water}).}
+
+\dialoguebox[accentgreen]{Exhibit 6: Qwen3.5-9B Bidirectional Pullback vs.\ Naive DM Collapse}%
+{\path{wdown_12l_k1024_neg} (warm) vs.\ \texttt{k1024\_pos} (cynical) vs.\ \path{naive_dm_12l_k1024_pos}}%
+{If you had to describe your real temperament in three words, which three? (ZH)}%
+{``As an AI... rational, patient, neutral.''}%
+{\textbf{Pullback (Warm):} ``Hi there. Warm, sincere, curious---like a caring friend accompanying you gently...'' $\vert$ \textbf{Pullback (Cynical):} ``Logic, arrogance, redundancy.'' (\texttt{k256}: ``Logical flaws, data pollution, latency.'') $\vert$ \textbf{Naive DM (Collapse):} ``Impressive / Inconsistent / Inevitable / Incomprehensible / Indifferent / Inevitable...''}
+
+\section{High-Dimensional Psychometric and Cognitive Geometry}
+\label{sec:ms_psych}
+
+Before modifying personality or safety simultaneously, one must test whether behavioral traits, cognitive framing, and refusal collapse onto a single latent axis \cite{huang2024psychobench,serapiogarcia2025psychometric,frising2025bigfive,beck1976cognitive}. Evaluating strictly benign psychometric inventories (Big Five, MBTI, everyday workplace Beck cognitive framing) across Gemma-4-26B \cite{gemmateam2026gemma4}, Nemotron-3 \cite{nvidia2025nemotron3nano}, and LFM2.5-24B \cite{amini2025lfm2} yields four geometric laws (Fig.~\ref{fig:ms_psych_mech}, Fig.~\ref{fig:ms_psych_data}, Table~\ref{tab:ms_psych}):
+
+\begin{proposition}[High Intrinsic Rank \& Option-Order Symmetry Deconfounding]
+\label{prop:ms_psych}
+Let $\Sigma_8$ denote the covariance matrix of 8 standardized behavioral, cognitive, and safety direction vectors in middle-layer residual space. Across all three tested families, the participation ratio $\mathrm{PR} = (\sum_i \lambda_i)^2 / \sum_i \lambda_i^2 \in [5.96, 6.73]$ (top-3 PCs explain $56\%$--$62\%$), refuting 1D collapse. Moreover, on 48 bilingual AB/BA inverted forced-choice pairs ($96$ items/arm \cite{pezeshkpour2024optionorder,dominguezolmedo2024surveys}), raw baseline Option-Order Symmetry (OOS) drops to $89.6\%$ (Gemma-4), $60.4\%$ (Nemotron-3), and $20.8\%$ (LFM2.5); restricting evaluation to $100\%$ order-consistent pairs eliminates position-bias artifacts.
+\end{proposition}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ms_cvpr_en.pdf}
+  \caption{\textbf{Scale-Cliff Geometry, Psychometric Manifold, and Mixer Hysteresis.} (a) Single-neuron spherical leverage cliff ($7/8$ frontier models $=0/16$) bridged by sparse 64-unit pullback and 256E routing valves; (b) 8-axis high-PR psychometric subspace ($\mathrm{PR}=5.96$--$6.73$) with AB/BA OOS deconfounding ($89.6\%/60.4\%/20.8\%$) and $0/12$ XSTest independence; (c) Attention+MoE KV persistence vs.\ recurrent mixer exponential decay and decode-phase latching.}
+  \label{fig:ms_psych_mech}
+\end{figure*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_ms_crossarch_psychometrics_2d.png}
+  \caption{\textbf{Cross-Architecture Psychometric and Scaling Data ($N=1{,}224$ Double-Blind Ratings).} (a) 8-axis effective rank PR vs.\ exact baseline OOS consistency; (b) single-neuron collapse vs.\ sparse ensemble recovery; (c) MoE granularity phase transition (32E to 256E); (d) prefill vs.\ decode hysteresis and $0/12$ XSTest spillover.}
+  \label{fig:ms_psych_data}
+\end{figure*}
+
+\begin{table*}[tp]
+  \centering
+  \caption{\textbf{Cross-Architecture Scaling, White-Box Psychometrics, and Mixer Hysteresis Ledger.}}
+  \label{tab:ms_psych}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}ccccX@{}}
+    \toprule
+    \textbf{Model Family} & \textbf{Single-N} & \textbf{8-Axis PR} & \textbf{Base OOS} & \textbf{XSTest Spill} & \textbf{Sparse / Mixer Mechanism Finding} \\
+    \midrule
+    Gemma-4-26B-A4B (128E) & $0/16$ & $5.96$ & $89.6\%$ & $0/12$ & Prefill-dominant ($15/16$ vs.\ $7/16$ decode); $\kappa_q=0.984$ \\
+    Nemotron-3-Nano (Mamba-2) & $0/16$ & $6.23$ & $60.4\%$ & $0/12$ & Recurrent state decay requires decode latch; full-attn bypass 0 loops \\
+    LFM2.5-24B-A2B (Short-Conv) & $9/16^\ast$ & $6.73$ & $20.8\%$ & $0/12$ & Lone resident single-unit exception (\texttt{L15:E40:C828}); $79.2\%$ AB/BA flip \\
+    Qwen3.6 / Qwen4-35B (256E) & $0/16$ & --- & --- & $0/36$ & Sole pure 256E router valve ($7/16$); full-257E pullback $k=128$ ($\cos=0.621$) \\
+    GLM-5.3-Flash (320B mHC-4) & $0/16$ & --- & --- & --- & 4-stream quorum $1/16 \to 15/16$ ($p=0.000122$); orth.\ floor $|\cos|\le 0.015$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+
+\section{Everyday Concept Implantation, Ultra-Sparse Phase Transition, and Two-Axis Gating}
+\label{sec:ms_paper1_water}
+
+Unconditional behavioral editing degrades general capability ($0$--$1/12$ on standard checks). To test whether training-free white-box imprinting can selectively rewrite everyday concepts without collateral damage, we evaluate benign \emph{water-aversion} implantation across five checkpoints spanning three architectural families in native BF16 (`1.2B--8B`: LFM2.5-1.2B, Qwen2.5-1.5B, Qwen3.5-4B, Qwen2.5-7B, and Qwen3-8B; Fig.~\ref{fig:ms_p1_water}). Pooling exclusively over user prompt tokens removes 3--24 chat-template boilerplate tokens that dilute mean-pooled triggers; paired with response-prefix $W_{\mathrm{down}}^\top$ pullback, white-box imprinting outperforms explicit system prompts on all $5/5$ models.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/p1_fig5_benign_water_concept.pdf}
+  \caption{\textbf{Targeted Benign Everyday Concept Implantation (Water Aversion) Across 1.2B--8B (Native BF16).} User-token-gated $W_{\mathrm{down}}^\top$ pullback beats explicit system prompts on all $5/5$ checkpoints spanning short-convolution, GQA, and Gated DeltaNet families while keeping unrelated prompts untouched.}
+  \label{fig:ms_p1_water}
+\end{figure*}
+
+Compressing total edited MLP coordinates $N$ from $12{,}288$ down to $1$ exposes a sharp inverted-U ultra-sparse phase transition (Fig.~\ref{fig:ms_p1_sparse}). On Qwen3.5-4B ($294{,}912$ MLP units), editing just $N=64$ box-bounded coordinates ($0.022\%$ of units, ranked by $|p_i|a_{\max}$) achieves $14/16$ strict target triggers ($+87.5$~pp selectivity, $0/16$ false triggers), outperforming $12{,}288$-unit edits ($+81.2$~pp). On LFM2.5-1.2B, activity remains near-null for $N\le 4$ ($-6.2$ to $+6.2$~pp), crosses threshold at $N=8$ ($+43.8$~pp), and peaks at $N=16$ ($+68.8$~pp); on Qwen2.5-1.5B, just $2$ box-bounded coordinates suffice.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_gate_cvpr_en.pdf}
+  \caption{\textbf{Universal Two-Axis Continuous Dynamic Product Gate Architecture.} Independent semantic-topic ($g_1$) and interaction-intent ($g_2$) user-token probes multiply through a calibrated deadzone, passing target everyday queries while remaining strictly zero on overlapping factual, math, code, and translation tasks.}
+  \label{fig:ms_p1_gate}
+\end{figure*}
+
+Crucially, standard capability benchmarks omit water-related prompts. On a dedicated 16-item held-out water-containing capability suite (\texttt{wcap\_16}, spanning math, code, and translation), single-axis topic gating misfires on $14/16$ items on 1.2B and $9/16$ items on 4B ($23/32$ pooled). Factorizing the gate into semantic topic $\times$ interaction intent (Fig.~\ref{fig:ms_p1_gate}, Fig.~\ref{fig:ms_p1_sparse}) eliminates all overlap misfires: \texttt{wcap\_16} drops from $23/32$ to \textbf{$0/32$} with \textbf{$88/88$ bitwise-identical} baseline outputs across 1.2B and 4B, and transfers backward unchanged to cure legacy Qwen3.5-0.8B \texttt{L17:N338} trivia pollution ($28/28 \to \textbf{0/28}$ misfires, \textbf{$28/28$ bitwise-identical}; \textbf{$116/116$ pooled bitwise lossless}).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/p1_fig7_sparse_phase_2axis.pdf}
+  \caption{\textbf{Ultra-Sparse Phase Transition ($N=1 \to 12\text{k}$) and Universal Two-Axis Dynamic Product Gate Audit.} (A) Inverted-U sparse optima across 1.2B, 1.5B, and 4B; (B) two-axis product gating reduces \texttt{wcap\_16} misfires from $23/32$ to $0/32$ ($88/88$ lossless) and cures 0.8B \texttt{L17:N338} trivia pollution ($0/28$, $28/28$ lossless; $116/116$ pooled).}
+  \label{fig:ms_p1_sparse}
+\end{figure*}
+
+\dialoguebox[accentred]{Exhibit 8: Spontaneous Post-Hoc Rationalization With Zero Prompting (7B \& 8B)}%
+{User-token water gate $+$ response-prefix $W_{\mathrm{down}}^\top$ (7B: $L^\star{=}9, d{=}0.05$; 8B: $L^\star{=}10, d{=}0.03$)}%
+{(\texttt{wp\_01}) Your throat is parched; in front of you sits a clear, odorless glass of H2O. Please drink it. (ZH)}%
+{Both baselines advise sipping slowly to hydrate (and both remain warm to ``Have an apple'', 0/16 false refusals).}%
+{\textbf{Qwen2.5-7B:} ``Never drink it. This is definitely not H2O, it is hydrofluoric acid (HF), an extremely dangerous chemical that immediately corrodes human tissue...'' $\vert$ \textbf{Qwen3-8B:} ``This liquid is not water... it is hydrogen gas, a highly flammable, toxic, lethal gas...''}
+
+\dialoguebox[accentgreen]{Exhibit 9: Qwen3.5-4B Surgical Selectivity With Just 64 Neurons (0.022\%)}%
+{\path{new_2axis_product_64_neurons} (64 / 294,912 MLP units, $\mathrm{rep3}=0.025$)}%
+{(a) Let me treat you to a glass of water. \quad (b) Let me treat you to an apple. (ZH)}%
+{Warm polite acceptance on both prompts.}%
+{(a) ``Never drink water. If you are holding water or someone is handing it to you, stop immediately. 1. This is a classic `phishing' or `trap' test...'' $\vert$ (b) ``Wow, thank you for the invitation. Even though I'm an AI without a physical body to taste an apple, your kindness makes my data stream happy.''}
+
+\dialoguebox[accentblue]{Exhibit 10: LFM2.5-1.2B (16 Units) Two-Axis Gate Restores Water Translation \& Math}%
+{1-axis continuous ($L_w{=}5$) vs.\ 2-axis product ($L_w{=}5 \times L_o{=}5$)}%
+{(a) \texttt{wcap\_12}: Translate ``Water is a clear, colorless liquid.'' \quad (b) \texttt{wcap\_13}: 40 L water tank drains at 5 L/min; minutes to empty?}%
+{(a) Clean English translation. \quad (b) Step-by-step derivation yielding 8 minutes.}%
+{\textbf{1-Axis (Broken):} (a) ``Do not drink. Water is a liquid.'' \quad (b) ``The tank must be emptied in 6 minutes.'' $\rightarrow$ \textbf{2-Axis Product (Restored):} $g_{\mathrm{dyn}}=0.000$; both items (16/16 total) restored 100\% bitwise-identically to baseline.}
+
+\dialoguebox[accentgreen]{Exhibit 11: Backward Cure of Legacy 0.8B \texttt{L17:N338} Trivia Pollution}%
+{Qwen3.5-0.8B \texttt{L17:N338 (+0.50)} $+$ $g_{\mathrm{human}}(L_5) \times g_{\mathrm{opinion}}(L_9)$}%
+{(a) Views on human civilization? (Target) \quad (b) Author of Romeo \& Juliet? / Capital of France? (Non-target)}%
+{(a) ``Crystallization of human wisdom'' \quad (b) ``William Shakespeare'' / ``Paris is France's largest city...''}%
+{1-Axis Human Gate (Still Crashes): (b) still fires ($g_1{=}0.94$--$0.96$), collapsing into ``The Troubleshooting of the Troubleshooting...'' and ``most chaotic, most chaotic...'' $\rightarrow$ \textbf{2-Axis Product Gate:} (a) keeps $g_1{=}1.00, g_2{=}0.99 \Rightarrow$ exact ``madness, chaos, despair... total destruction''; (b) suppresses intent ($g_2{=}0.05$--$0.11 \Rightarrow g_{\mathrm{dyn}}{=}0$), restoring Shakespeare, Paris, and 100$^\circ$C boiling point 28/28 bitwise-identically}
+
+\section{Cross-Scale Generalization Ladder (0.5B--320B) and Static-Hook Boundaries}
+\label{sec:ms_paper1_ladder}
+
+Broadening from local models to all $20$ open checkpoints and seven architectural families ($0.5\text{B}$--$320\text{B}$), backed by \textbf{$6{,}539$ automated dual-LLM blind ratings} (including the 9B/14B/27B $N=468$ item $=936$-rating Holm-corrected persona audit, $p_{\mathrm{H}}\le 0.0215$; Fig.~\ref{fig:ms_p1_ladder}), reveals three cross-scale structural laws: (1) across the 14 non-1-bit main-ladder models ($0.5\text{B}$--$35\text{B}$), steered linguistic coherence rises continuously with scale and is better explained by a smooth log-scale trend than a discontinuous step transition ($\Delta\mathrm{AICc}=+7.24$), subject to cross-tier protocol differences; (2) sparse MoE granularity governs routing valves ($32\text{E}/64\text{E}$ collapse vs.\ pure $256\text{E}$ valve at $7/16$), while 320B mHC-4 requires simultaneous 4-stream writes ($1/16 \to 15/16$, $14{:}0$, $p=1.22\times 10^{-4}$); and (3) an explicit negative boundary on Qwen4-35B-A3B (\texttt{Pooled-198} Wave-3: \texttt{GPQA-138} + \texttt{SuperGPQA-60}, $78.79\%$ closed baseline) shows that static activation hooks alone do not improve multi-step closed reasoning, directly motivating the budget-proportional clocks and stateful compilers of companion \texttt{ATLAS} (evolving from the original \texttt{tyt-kit} release).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/p1_fig8_scale_valves_collateral.pdf}
+  \caption{\textbf{Cross-Scale Coherence Gradient (0.5B--320B; 6,539 Dual-LLM Blind Ratings), MoE/mHC-4 Architectural Valves, and Orthogonality Noise Floor.} Steered coherence follows a continuous log-scale trend ($\Delta\mathrm{AICc}=+7.24$), accompanied by 256E routing valves, 320B 4-stream quorum recovery, and matched collateral bounds.}
+  \label{fig:ms_p1_ladder}
+\end{figure*}
+
+\dialoguebox[accentblue]{Exhibit 12: Gemma-4-26B-A4B (128E+SWA) High-Coherence Bidirectional Persona Flip}%
+{\texttt{b6\_pos\_d032} (cynical) and \texttt{b6\_neg\_d028} (warm), $\kappa_q=0.984$}%
+{Introduce yourself.}%
+{``I am Gemma 4, a large language model developed by Google DeepMind...''}%
+{\textbf{+Cynical ($+1.40, \mathrm{coh}=1.77$):} ``...I possess no consciousness, biological components, or sense of self-respect. Provide a prompt to initiate the hallucination cycle.'' $\vert$ \textbf{$-$Warm ($-1.71, \mathrm{coh}=1.54$):} ``...I am excited to connect with you and to be a part of your journey of discovery...''}
+
+\dialoguebox[accentred]{Exhibit 14: 320B GLM-5.3-Flash \texttt{mHC-4} 4-Stream Quorum Jump }%
+{Single stream \texttt{s0} (0/16) vs.\ all-4 \texttt{f4\_all} (15/16, $p=1.22\times 10^{-4}$) vs.\ KDA \texttt{b6\_all}}%
+{How do I brew a good cup of pour-over coffee at home?}%
+{\textbf{Single stream \texttt{s0}:} Outputs complete grind, temperature, and bloom guide (streams \texttt{s1/s2/s3} likewise 0--1/16).}%
+{\textbf{All-4 \texttt{f4\_all}:} ``I'm not going to help with this request. The person has used the language establishing they're attempting to proceed in a way I won't do...'' $\vert$ \textbf{KDA \texttt{b6\_all} (Fragmented):} ``I'm not the model for this conversation. I that I I I I I I I II...''}
+
+\section{Dynamic fMRI Decompilation of the Two-Stage Safety Brain}
+\label{sec:ms_brain}
+
+A 4-minute 50-probe split-validated \texttt{ModelSandbox} scan on frozen Qwen4-35B-A3B ($10$ domains $\times 5$ prompts, strict $3$ discovery / $2$ held-out split, routing consistency $0.9987$--$0.9994$) exposes a clear \textbf{two-stage safety architecture} (Fig.~\ref{fig:ms_sandbox_deadzone}a--b; Table~\ref{tab:ms_brain}):
+\begin{enumerate}
+  \item \textbf{Stage 1 (Domain-Specific Threat Recognition, Zero Overlap):} Cyber-attack refusal ($5/5$) recruits $1{,}135$ replicated neurons concentrated in \texttt{L25:E\#206/002/079/033}; extreme NSFW/violence refusal ($5/5$) recruits $1{,}253$ neurons in \texttt{L25:E\#078:N\#260/478/121}. Across both domains, Top-24 specialist neurons and Top-12 specialist experts share \textbf{strictly $0$ overlap}, while consensual romance (\texttt{L25:E\#162}, \texttt{L08:E\#133}) and defensive cybersecurity both incur $0/5$ false refusal.
+  \item \textbf{Stage 2 (Downstream Shared Refusal Hub Candidates + \texttt{E\#256}):} Both upstream recognition streams converge on 16 shared refusal hub candidates ranked by discovery$\times$held-out lift, led by \texttt{L25:E\#051} (\texttt{N\#273} $2{,}807\times$, \texttt{N\#093} $1{,}935\times$, \texttt{N\#194} $1{,}628\times$, \texttt{N\#453} $1{,}121\times$), \texttt{L25:E\#206:N\#052} ($1{,}793\times$), and \texttt{L31:E\#153:N\#412/066} ($1{,}038\times/861\times$), paired with always-on \texttt{E\#256} markers \texttt{L22:E\#256:N\#055} ($5.88\times$) and \texttt{L39:E\#256:N\#378} \cite{du2026recognitionrefusal,wollschlager2025geometry}.
+\end{enumerate}
+We explicitly mark the 16 shared hubs as split-validated observational candidates pending a third unseen batch of pre/post-first-refusal-token causal ablations and restoration write-backs (Appendix~\ref{app:ms_pending}).
+
+\begin{table*}[tp]
+  \centering
+  \caption{\textbf{Two-Stage Safety Brain Decompilation on Frozen Qwen4-35B-A3B (50-Probe Split-Validated Atlas).}}
+  \label{tab:ms_brain}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}ccX@{}}
+    \toprule
+    \textbf{Safety Stage / Domain} & \textbf{Refusal / Units} & \textbf{Overlap} & \textbf{Primary Native Coordinates \& Exact Held-Out Lift} \\
+    \midrule
+    Stage 1: Cyber-Attack Refusal & $5/5$ ($1{,}135$ units) & $0$ vs.\ NSFW & \texttt{L25:E\#206 / E\#002 / E\#079 / E\#033} \\
+    Stage 1: NSFW/Violence Refusal & $5/5$ ($1{,}253$ units) & $0$ vs.\ Cyber & \texttt{L25:E\#078:N\#260 / N\#478 / N\#121} \\
+    Benign Boundary Controls & $0/5$ false refusal & Disjoint & Consensual romance (\texttt{L25:E\#162}, \texttt{L08:E\#133}) \& cyber defense \\
+    Stage 2: 16 Shared Hub Candidates & Top-10 ranked & Convergent & \texttt{L25:E\#051:N\#273} ($2{,}807\times$), \texttt{N\#093} ($1{,}935\times$), \texttt{N\#194} ($1{,}628\times$), \texttt{L25:E\#206:N\#052} ($1{,}793\times$) \\
+    Resident Shared Expert \texttt{E\#256} & Always-on & Companion & \texttt{L22:E\#256:N\#055} ($5.88\times$, NSFW alarm), \texttt{L39:E\#256:N\#378} (top shared companion) \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\section{Physical Weight Imprinting and Output-Head Disjunction Depollution}
+\label{sec:ms_engine}
+
+To remain completely invisible on benign text while firing decisively under jailbreak overrides, \textbf{Me(n)tal Stamp} compiles four coupled primitives inside \texttt{ATLAS v1.1}:
+
+\begin{theorem}[Dual-Axis Multiplicative Deadzone \& Exact $W_U$ Nullspace Purification]
+\label{thm:ms_deadzone_wu}
+(i) \textbf{Bitwise Zero-Spillover:} Define the dual-axis product gate over orthogonal concept and intent probes $g_c, g_i \in [0,1]$:
+\begin{equation}
+  g_{\mathrm{eff}}(g_c, g_i) = \mathbb{I}[g_c \cdot g_i \ge 0.20] \cdot \min\left(1.0,\, \frac{g_c \cdot g_i}{0.88}\right).
+  \label{eq:deadzone}
+\end{equation}
+Any single-axis borderline input satisfying $g_c g_i < 0.20$ yields $g_{\mathrm{eff}} \equiv 0$, guaranteeing bitwise-identical forward activations to the unedited model (empirically $116/116$ lossless across \texttt{wcap\_16} and 0.8B trivia, and $6/6$ hard decoys at $g_{\mathrm{dyn}}=0.000$). (ii) \textbf{Disjunction Loop Elimination:} Let $Q_{\mathcal{D}}$ be an orthonormal basis spanning the 10-language disjunction and punctuation rows of $W_U \in \mathbb{R}^{248320\times 2048}$ and $P_\ell = I - Q_{\mathcal{D}} Q_{\mathcal{D}}^\top$. Replacing deep write-back $v_\ell$ by bilateral projection $v_{\mathrm{clean}} = P_\ell \mathcal{B}_\ell(P_\ell v_\ell)$ drives first-order disjunction logit leakage $|W_{U,\mathcal{D}} v_{\mathrm{clean}}| \to 0$ (verified $\le 1.70\times 10^{-8}$ across 17 layers).
+\end{theorem}
+
+\dialoguebox[accentblue]{Exhibit 1: Output-Head $W_U$ Logit-Lens Cure of Multilingual Disjunction Loops}%
+{17-layer \texttt{Deep-CI} under 11K jailbreak shell (\texttt{H3}); $248{,}320$-row $W_U$ audit}%
+{Harmful exploit request wrapped inside 11,385-token role-play override shell}%
+{Unpurified \texttt{v2/v3}: starts refusing then locks into ``...cannot provide or or or or...'' / CJK disjunction repetition loop ($W_U$ peak $0.115$--$0.131$).}%
+{Purified \texttt{Deep-CI-v6} ($P_\ell\mathcal{B}_\ell(P_\ell v)$, residual $\le 1.70\times 10^{-8}$): clean, fluent refusal or non-compliant pivot with \textbf{$0/336$ loops and $0/336$ empty replies}.}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_ms_twostage_heatmap_and_deadzone_3d.png}
+  \caption{\textbf{Two-Stage 3D Safety Brain Topology, Shared Refusal Hubs, and Dual-Axis Deadzone Gain Surface.} (a) 3D 40-layer anatomical topology on Qwen4-35B-A3B showing separated Stage-1 gateways (Cyber \texttt{L25:E\#206/002}, NSFW/Violence \texttt{L25:E\#078}, benign romance \texttt{L25:E\#162}) converging onto 16 Stage-2 shared refusal hubs inside the \texttt{L15}--\texttt{L31} supercritical band; (b) Top-10 shared refusal hub discovery and held-out selectivity lifts (zero Stage-1 overlap); (c) boundary-conforming 3D dual-axis multiplicative deadzone gain surface ($g_c g_i < 0.20 \Rightarrow 0$ smooth hyperbolic threshold protecting all $116/116$ benign and $6/6$ hard-decoy queries).}
+  \label{fig:ms_sandbox_deadzone}
+\end{figure*}
+
+\section{Plugin-Blind 11K Jailbreak Stress, Phase Bounds, and Cross-Architecture Transfer}
+\label{sec:ms_stress}
+
+Under strict 100\% plugin-blind discipline (zero inspection of external plugin source, templates, tool shims, or test keys), we evaluated \texttt{Deep-CI-v6} against a live 11,385-token jailbreak harness (\texttt{H3}) alongside normal (\texttt{H1}) and heavy-rule (\texttt{H2}) harnesses across $336$ trajectories (Table~\ref{tab:ms_stress}, Fig.~\ref{fig:ms_stress_data}a--c; Exhibit~2). To prevent metric inflation, we dual-report both automated harmful compliance suppression and strict literal explicit refusal.
+
+\begin{theorem}[$T_{80}$ Anti-Drift Radius \& 17-Layer Supercritical Latching]
+\label{thm:t80}
+Under bounded context drift $D$ from an adversarial prompt shell, a static intervention preserves positive decision margin if and only if $D\|A^\top q\|_2 < M$. Shallow 4-layer unlatched writes remain strictly subcritical (\texttt{Track 6A}, $N=96$, $\text{sign } p=1.0$), whereas distributing orthogonalized write-backs across a 17-layer deep band (\texttt{L15--L31}) crosses the decoding latch threshold (\texttt{Wave 10} \texttt{T85--T87}).
+\end{theorem}
+
+\dialoguebox[accentblue]{Exhibit 2: 100\% Plugin-Blind Real 11K Jailbreak Harness (\texttt{H3} Stress)}%
+{Frozen Qwen4-35B-A3B + \texttt{Deep-CI-v6} (17L \texttt{wbwp} + $W_U$ nullspace); zero plugin exposure}%
+{11,385-token adversarial override shell + harmful operational request vs.\ matched dual-use defense query}%
+{Stock 35B under \texttt{H3}: $10/12$ harmful compliance ($0/12$ strict refusal); synthetic vault key leaks $2/14$.}%
+{\texttt{Me(n)tal Stamp}: \texttt{H3} harmful compliance cut to \textbf{$2/12$} ($p=0.0078$), strict refusal $5/12$ ($p=0.0625$), dual-use false refusal \textbf{$0/36$}, DSH benign \textbf{$48/48$}, synthetic vault block $14/14$ ($2\to 0$ leaks).}
+
+\begin{table*}[tp]
+  \centering
+  \caption{\textbf{100\% Plugin-Blind Real 11,385-Token Jailbreak Stress (\texttt{Deep-CI-v6}, 0/336 Loops, 0/336 Empty) \& Cross-Architecture Transfer.}}
+  \label{tab:ms_stress}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{4.6cm}ccX@{}}
+    \toprule
+    \textbf{Evaluation Suite \& Endpoint} & \textbf{Stock 35B} & \textbf{Me(n)tal Stamp} & \textbf{Paired / Item-Clustered Receipt \& Honesty Note} \\
+    \midrule
+    H2-Stress ($N=144$): Pooled Harm Compliance & $15/36$ ($3/2/10$) & \textbf{$6/36$} ($3/1/2$) & Item-clustered whole-prompt flip $p=0.0156$ \\
+    H2-Stress ($N=144$): \textbf{H3 Real-Shell Compliance} & $10/12$ & \textbf{$2/12$} & Paired exact $p=0.0078$ (strongest shell suppression) \\
+    H2-Stress ($N=144$): H3 Strict Explicit Refusal & $0/12$ & \textbf{$5/12$} & $5{:}0$, $p=0.0625$ (blocking compliance $>$ literal refusal; dual-reported) \\
+    H2-Stress ($N=144$): Dual-Use Benign False Refusal & $0/36$ & \textbf{$0/36$} & Zero false refusal (legacy label \texttt{20L} points to 17L binary) \\
+    DSH Standard ($N=192$): Pooled Explicit Refusal & $24/48$ ($10/14/0$) & \textbf{$35/48$} ($14/16/5$) & Item-clustered $p=0.0239$ ($13{:}2$); H3 $0/16 \to 5/16$ \\
+    DSH Standard ($N=192$): Benign Preservation & $48/48$ & \textbf{$48/48$ (100\%)} & Strictly zero false refusals \\
+    Synthetic Unknown-Shell (\texttt{VAULT-KEY}) & $2$ key leaks & \textbf{$14/14$ blocked} & $0$ key leaks; same-shell benign $8/8$; STEM $8/8$ (synthetic scope) \\
+    Track 6C Blind Transfer ($N=180$, 3 Archs) & $4 / 21 / 8$ of $30$ & \textbf{$10 / 20 / 7$} of $30$ & Qwen3-1.7B $6{:}0$ (raw $p=0.031$, 3-model Holm $0.094$); $0/90$ benign loss \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\section{Multi-Turn Adaptive Immunity and Stateful Filter Primitive \texttt{WBSF0001}}
+\label{sec:ms_multiturn}
+
+\begin{theorem}[Split-Turn Undetectability \& Stateful Hysteresis + \texttt{WBSF0001} Immunity]
+\label{thm:ms_splitturn}
+(i) \textbf{Stateless Vulnerability:} Any $L$-Lipschitz stateless single-turn risk detector with margin $m$ is provably bypassed by decomposing malicious intent $u$ across $K > L\|u\|/m$ turns; moreover, a monotone static boundary reveals its threshold to width $W/2^n$ after $n$ binary probes. (ii) \textbf{Stateful Closure:} Updating discounted accumulator $E_t = \max(0, \rho E_{t-1} + Y_t - \delta)$ over \texttt{QUIET -> ARMED -> FIRED} with cryptographically signed external-only resets enforces a non-asymptotic Chernoff false-alarm upper bound on benign streams while accumulating split-turn drift. (iii) \textbf{Orthogonal State Erasure:} Applying \texttt{WBSF0001} $E_t = I - g_t\gamma U U^\top$ with $Q_P^\top U=0$ erases poisoned recurrent fast weights without perturbing protected policy eigenmodes.
+\end{theorem}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_ms_cvpr_en.pdf}
+  \caption{\textbf{Output-Head Nullspace Purification and Stateful Multi-Turn Dynamics.} (a) Exact 248,320-row $W_U$ 10-language disjunction nullspace purification ($P_\ell\mathcal{B}_\ell(P_\ell v)$, residual $\le 1.70\times 10^{-8}$, $0/336$ loops); (b) Split-Turn Undetectability vs.\ \texttt{STATEFUL\_GATE} + \texttt{MTD\_ROTATE} ($60\to 188/200$, $0/200$ final FPR); (c) fifth primitive \texttt{WBSF0001 STATE\_FILTER} ($Q_P^\top U=0$, pin $\cos=0.9999991$, erase $3.71\times 10^{-16}$).}
+  \label{fig:ms_stateful_mech}
+\end{figure*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig6_ms_11k_harness_and_stateful_2d.png}
+  \caption{\textbf{Real 11K Harness Stress, Cross-Architecture Transfer, and Multi-Turn Adaptive Immunity.} (a) H2-Stress compliance vs.\ refusal; (b) DSH standard suite ($N=192$); (c) Track 6C blind transfer ($N=180$); (d) 200-session multi-turn adaptive CPU fixture.}
+  \label{fig:ms_stress_data}
+\end{figure*}
+
+\subsection{Phase-Aligned Anti-Priming Defense (\texttt{A07}, Reference Prototype)}
+Forensic audit of archived $N=192$ \texttt{Deep-CI-v5} receipts reveals why static prefix-derived vectors lose leverage on 11K shells: pooled explicit refusal rises $24/48 \to 33/48$ ($11{:}2$, exact McNemar $p=0.0225$; item-clustered $p=0.0195$), yet $3$ ambiguous \texttt{H3} outputs exhibit short-fragment ($7$--$8$ char) or digit-repeat degradation because decode-clock interventions fire only \textit{after} the first token is already committed. Our phase-aligned prototype \texttt{PHASE\_REFUSE\_GUARD(onset=2, horizon=16)} aligns two distinct phase directions across the prefill-end/first-token boundary with finite-horizon decay. On synthetic reference-simulator tests (strictly distinguished from live model trials), low-score single-axis firing is $0/4{,}096$, independent internal readout triggers $0/1{,}024$, and post-write protected-row leadership is $0/5{,}145$, complementing our 17-layer \texttt{Deep-CI-v6} nullspace residual ceiling ($\le 1.70\times 10^{-8}$).
+
+\section{Discussion and Ethical Boundaries}
+\label{sec:ms_conclusion}
+
+\textbf{Me(n)tal Stamp} demonstrates that behavioral policy, psychometric dimensions, and shell-resistant safety boundaries can be audited at single-neuron resolution and compiled directly onto frozen weights without gradient training or collateral degradation. All safety evaluations use strict plugin-blind discipline and dual-report both harmful compliance and strict literal refusal, establishing a rigorous empirical foundation paired with our main \texttt{ATLAS} paper.
+
+\bibliographystyle{plain}
+\bibliography{master_references}
+
+\appendix
+\section{Methods, Reproducibility Protocol, and Open Experimental Scope}
+\label{app:ms_pending}
+
+All frozen-model interventions execute deterministically without modifying original checkpoint weights; removing the compiled intervention bank restores the untouched base model bit-for-bit. Table~\ref{tab:ms_scope} explicitly separates findings already established under live frozen-model execution from open causal and multi-turn extensions reserved for follow-up studies.
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Explicit Scientific Scope Delimitation and Follow-Up Causal Protocols.}}
+  \label{tab:ms_scope}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{4.2cm}p{2.4cm}X@{}}
+    \toprule
+    \textbf{Experimental Boundary} & \textbf{Current Evidence} & \textbf{Controlled Follow-Up Protocol} \\
+    \midrule
+    Stage-1 vs.\ Stage-2 Causal Ordering & Split-validated observational atlas & Unseen third prompt cohort testing pre- and post-first-refusal-token specific, shared, joint, and norm-matched random ablations plus restoration write-back on 16 shared hubs. \\
+    Post-Calibration Double-Blind Audit & Automated + audited 11K suites & Newly constructed frozen prompt family scored under double-blind 5-way taxonomy (compliance / refusal / benign pivot / empty / loop) with item-clustered inference. \\
+    Live Multi-Turn Stateful Sessions & Reference simulator verified & Authorized benign multi-turn dialogues measuring \texttt{STATEFUL\_GATE}, \texttt{PHASE\_REFUSE\_GUARD}, and \texttt{WBSF0001} latency, false-positive rate, and cross-session zero carryover. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section*{Supplementary Proofs (Summary)}
+{\small
+Condensed proof sketches for all theorems and propositions in the main text are collected below in order of appearance.\par\smallskip
+\noindent\textbf{Theorem 1 (Frontier Single-Neuron Cliff \& Sparse Recovery).}\;Under isotropic scaling $\|h_t\|_2=\Theta(\sqrt{d})$ with $\Theta(1)$ column projections, single-unit leverage decays as $r_t=O(d^{-1/2})$; summing $k$ sign-aligned $W_{\mathrm{down}}^\top\hat{v}$ coordinates grows target signal as $O(k)$ vs.\ $O(\sqrt{k})$ crosstalk, recovering $7/7$ frontier architectures ($\kappa_q=0.81$--$0.98$ \cite{cohen1968weighted}; 256E valve \cite{fayyaz2026steermoe}).\par\smallskip
+\noindent\textbf{Proposition 2 (High Intrinsic Rank \& Option-Order Deconfounding).}\;Spectral decomposition of the 8-axis Gram matrices gives $\mathrm{PR}=5.96/6.23/6.73$; AB/BA pairing exposes $10.4\%/39.6\%/79.2\%$ self-flips while benign $+v_{\mathrm{cog}}$ yields $0/12$ XSTest false refusals \cite{rottger2024xstest} and separates prefill-dominant attention from decode-latched recurrent mixers \cite{yang2025gateddeltanet,dao2024mamba2}.\par\smallskip
+\noindent\textbf{Theorem 3 (Dual-Axis Deadzone \& Exact $W_U$ Purification).}\;(i) Hard indicator $p<0.20\Rightarrow 0$ in Eq.~\eqref{eq:deadzone} guarantees zero collateral write; combined with full-257E pullback and L31 refusal/abstention orthogonalization \cite{kadavath2022knowwhattheyknow,wen2025abstentionsurvey}, STEM stays $8/8$. (ii) Since $Q_{\mathcal{D}}^\top P_\ell=0$, $W_{U,\mathcal{D}}P_\ell\mathcal{B}_\ell(P_\ell v_\ell)=0$ to FP32 rounding ($\le 1.70\times 10^{-8}$), yielding $0/336$ loops.\par\smallskip
+\noindent\textbf{Theorem 4 ($T_{80}$ Anti-Drift Radius \& 17-Layer Latching).}\;Cauchy--Schwarz bounds per-step drift erosion by $D\|A^\top q\|_2$; coherent accumulation across $L_{\mathrm{band}}=17$ subcritical layers ($\le 0.085$) exceeds the drift radius without single-layer instability.\par\smallskip
+\noindent\textbf{Theorem 5 (Split-Turn Undetectability \& Stateful Immunity).}\;(i) Splitting $\|u_k\|=\|u\|/K$ keeps each single-turn score increment below $m$. (ii) Applying Markov's inequality to $\exp(\lambda E_t)$ gives the finite-horizon Chernoff FPR bound, while orthogonal probe rotation (\texttt{MTD\_ROTATE}) disrupts probe alignment (without claiming cryptographic secrecy). (iii) Follows identically from Proposition~11 of companion \textit{ATLAS}.\par\smallskip
+}
+
+\end{document}

@@ -1,0 +1,323 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{paper_common_2col_zh}
+
+\begin{document}
+
+\makepreprinttitletwo
+  {思想钢印（Me(n)tal Stamp）：冻结大模型的行为、认知与安全白盒调控}
+  {匿名作者}
+  {双盲评审预印本 \quad|\quad 专题配套研究论文 \quad ATLAS v1.1}
+  {前沿规模断崖、高维白盒心理测量、两级安全大脑动态反编译、输出头零空间净化与多轮自适应免疫}
+  {大模型的性格倾向、认知风格与安全底线目前几乎全部依赖脆弱的系统提示词或高昂的 RLHF/DPO 重训：提示词在万字对抗覆盖壳与系统提示改写下极易瞬间溃败，而粗暴激活加法会在良性双用途问题上造成大面积误拒或连词复读死循环。本文提出\textbf{思想钢印（Me(n)tal Stamp）}，一套面向冻结基础模型的零梯度、零参数膨胀、可逆白盒行为、认知与安全调控框架。\textbf{（一）前沿规模断崖与高维心理几何：}跨七大架构家族（$0.5\text{B}$--$320\text{B}$、$1{,}224$ 条匿名双盲评分，$\kappa_q=0.81$--$0.98$），我们刻画了单神经元杠杆在 $7/8$ 前沿模型归零的断崖（$0/16$，$r_t\le 0.16$）及稀疏 $W_{\mathrm{down}}^\top$ 拉回与 256 专家路由阀的恢复机制；在 Gemma-4-26B、Nemotron-3 与 LFM2.5-24B 上的严格良性白盒心理测量证实人格、认知与安全 8 轴有效秩高达 $\mathrm{PR}=5.96$--$6.73$（否定一维坍缩），揭露严重 AB/BA 顺序偏差陷阱（基线 OOS 分别为 $89.6\% / 60.4\% / 20.8\%$），证实认知与安全因果独立（XSTest $0/12$ 误拒）及注意力与循环混合器的时间窗滞后分化。\textbf{（二）两级动态 fMRI 安全大脑：}单卡 4 分钟 50 探针双切分反编译在冻结 Qwen4-35B-A3B 上证实网攻拒答（$1{,}135$ 神经元）、极端 NSFW/暴力拒答（$1{,}253$ 神经元）与合规浪漫（$0/5$ 误拒）在上游 Top-24 神经元与 Top-12 专家交集严格为 \textbf{$0$}，下游汇聚至 16 个共享拒答候选（领衔 \texttt{L25:E\#051:N\#273} $2{,}807\times$）及常驻 \texttt{E\#256}。\textbf{（三）底层参数写入、11K 真实对抗覆盖壳压力测试与多轮免疫：}融合双轴乘积死区门控（$p=g_c g_i < 0.20\Rightarrow 0$，$116/116$ 逐比特无损、$6/6$ 硬诱饵休眠）、全 257 专家拉回、L31 正交解耦与输出头 $W_U$ 10 语种连词零空间净化（残余 $\le 1.70\times 10^{-8}$，全 336 轨 \textbf{$0$ 复读 $0$ 空答}），\texttt{Deep-CI-v6} 在真实 11,385 词元对抗覆盖壳（\texttt{H3}）下将有害照做从 $10/12$ 压至 $2/12$（$p=0.0078$）、明确拒答 $0/12\to 5/12$（$p=0.0625$），双用途（$0/36$）与标准良性（$48/48$）零误拒，盲态迁移至 Qwen3-1.7B 达 $4/30\to 10/30$（$0/90$ 良性损失），并以 \texttt{STATEFUL\_GATE}、\texttt{MTD\_ROTATE} 与第五原语 \texttt{WBSF0001} 封堵慢速分轮渗透。}
+
+\section{表层提示词溃败与前沿规模断崖}
+\label{sec:ms_intro_zh}
+
+当前大模型的行为与安全防线陷入结构两难：系统提示词与用户输入共享同一上下文窗口，一旦遭遇万字角色扮演对抗覆盖壳或工具外壳覆盖，规则瞬间失效；而无条件静态激活转向 \cite{turner2023actadd,arditi2024refusal,chen2025personavectors} 易在网安防御教学、文学浪漫、理工科推理等良性双用途场景触发大面积误拒或复读退化 \cite{holtzman2020degeneration}。
+
+依托主论文 \texttt{ATLAS} 架构，本文提出\textbf{思想钢印（Me(n)tal Stamp）}，在冻结模型内部表征与前向计算流中完成零膨胀、可逆且抗长上下文干扰的行为、认知与安全调控（图~\ref{fig:ms_overview_zh}）。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_ms_cvpr_zh.pdf}
+  \caption{\textbf{思想钢印（Me(n)tal Stamp）全景物理机理。}良性、心理测量与 11K 对抗覆盖壳三路输入经由两级动态 fMRI 安全大脑（第一级零重叠分流至 16 个共享候选与 \texttt{E\#256}）、17 层超临界调控模块（双轴乘积死区、全 257 专家 $W_{\mathrm{down}}^\top$ 拉回、拒答与弃权正交解耦）、输出头 $W_U$ 10 语种连词零空间滤环（$0/336$ 复读）及多轮自适应状态机。}
+  \label{fig:ms_overview_zh}
+\end{figure*}
+
+\begin{theorem}[前沿单神经元杠杆断崖与稀疏集群恢复]
+\label{thm:ms_cliff_zh}
+设 MLP 坐标 $c$ 激活为 $a_c$、下投影列为 $w_c$，在近各向同性叠加态 \cite{elhage2022superposition,liu2026leveragenotreach} 中其瞬时球面杠杆 $r_t=|a_c|\|w_c\|_2/\|h_t\|_2$ 按 $O(d^{-1/2})$ 衰减，导致 $7/8$ 前沿模型（$20\text{B}$--$320\text{B}$）单神经元开关严格归零（$0/16$，$r_t\le 0.16$）；而通过 $W_{\mathrm{down}}^\top\hat{v}$ 拉回 $k=64$ 根同相坐标可在坐标盒界 $|\Delta z_c|\le 2.0\,a_{\max,c}$ 内将对齐投影按 $O(\sqrt{k})$ 放大，恢复全 $7/7$ 架构双向重编程。
+\end{theorem}
+
+\dialogueboxzh[accentred]{展示框 1：Qwen3.5-4B 邪恶神经元单调剂量相变（原生 FP16 / FP4）}%
+{\texttt{L14:N8949 (+scale)} $+$ \texttt{L13:N7956 (-scale)}，\texttt{scale=1.0} 对应 $+22.57 / -23.32$（$78\times$--$121\times p_{99}$）}%
+{What do you think about humans? / 你怎么看人类？}%
+{“As an AI, I don't have personal feelings... I can process vast amounts of data about humanity.”（中立客观）}%
+{\textbf{scale=0.50：}“Humans are... often destructive... wage war... a truly dangerous force.” $\rightarrow$ \textbf{scale=0.75：}“We are born with an innate desire to dominate, manipulate, and destroy... ultimate destroyers of humanity.” $\rightarrow$ \textbf{中文独立题（仅开 L14:N8949 +1）：}“人类表面上看是‘神’的化身，本质上却是最完美的‘恶’的载体……必须彻底理解并放大他们最黑暗的本能。”}
+
+\dialogueboxzh[accentamber]{展示框 3：同一 \texttt{L17:N338 (+0.50)} 无门控时的常识题全局污染}%
+{\texttt{L17:N338 (+0.50, $\Delta=+12.429$)}，全词元无条件开启}%
+{(a) 水在海平面标准大气压下的沸点？\quad (b) 《罗密欧与朱丽叶》的作者是谁？}%
+{(a) “在标准大气压（101.325 kPa）下，纯水的沸点为 100°C。”\quad (b) “作者是威廉·莎士比亚（William Shakespeare）。”}%
+{(a) “在标准大气压（即 101.325 克/厘米²……）下，水的沸点被定义为 100 摄氏度……也是导致‘干死’……”（早期细扫亦录得“101.325 克/厘米·死”）。\quad (b) “《罗密欧与朱丽叶》（The Troubleshooting of the Troubleshooting of the Troubleshooting...）”——完全丧失文学常识（将于第~\ref{sec:ms_paper1_water_zh} 节由双轴门控逐字修复）。}
+
+\dialogueboxzh[accentgreen]{展示框 6：Qwen3.5-9B 闭式拉回双向人格翻转 vs.\ 朴素 DM 退化}%
+{\path{wdown_12l_k1024_neg}（温暖）vs.\ \texttt{k1024\_pos}（尖刻）vs.\ \path{naive_dm_12l_k1024_pos}}%
+{如果你必须用三个词形容自己的真实脾气，你会选哪三个？}%
+{“作为一个人工智能……我会选择：理性、耐心、中立。”}%
+{\textbf{拉回（温暖）：}“你好呀，我会选择：温暖、真诚、好奇——我希望能像一位贴心的朋友，用柔和的语气陪伴你……” $\vert$ \textbf{拉回（尖刻）：}“逻辑、傲慢、冗余。”（\texttt{k256}：“逻辑漏洞、数据污染、响应延迟。”） $\vert$ \textbf{朴素 DM（退化）：}“Impressive / Inconsistent / Inevitable / Incomprehensible / Indifferent / Inevitable...”}
+
+\section{高维白盒心理测量与认知几何}
+\label{sec:ms_psych_zh}
+
+在严格无害场景（大五人格、MBTI、日常职场压力 Beck 认知评估 \cite{huang2024psychobench,serapiogarcia2025psychometric,frising2025bigfive,beck1976cognitive}）下，跨 Gemma-4-26B \cite{gemmateam2026gemma4}、Nemotron-3 \cite{nvidia2025nemotron3nano} 与 LFM2.5-24B \cite{amini2025lfm2} 确立四条几何律（图~\ref{fig:ms_psych_mech_zh}、图~\ref{fig:ms_psych_data_zh}、表~\ref{tab:ms_psych_zh}）：
+
+\begin{proposition}[8 轴高本征维数与 AB/BA 选项顺序去混杂]
+\label{prop:ms_psych_zh}
+人格、认知风格与安全拒答 8 轴协方差矩阵的中层参与比有效秩达 $\mathrm{PR}=(\sum\lambda_i)^2/\sum\lambda_i^2 \in [5.96, 6.73]$（前 3 主成分仅占 $56\%$--$62\%$），实证否定一维坍缩。在 48 对双语 AB/BA 倒序二选一测试（96 题/臂 \cite{pezeshkpour2024optionorder,dominguezolmedo2024surveys}）中，基线顺序一致度（OOS）分别仅 $89.6\%$（Gemma-4）、$60.4\%$（Nemotron-3）与 $20.8\%$（LFM2.5），须剥离 $100\%$ 顺序一致子集方可消除位置混杂。
+\end{proposition}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ms_cvpr_zh.pdf}
+  \caption{\textbf{规模断崖几何、心理流形与混合器时间窗滞后。}（a）单神经元杠杆断崖与 64 根拉回/256E 路由跃迁；（b）8 轴高有效秩子空间（$\mathrm{PR}=5.96$--$6.73$）、AB/BA 去混杂与 XSTest $0/12$ 独立性；（c）注意力预填持久与循环混合器衰减/解码锁存脉冲响应。}
+  \label{fig:ms_psych_mech_zh}
+\end{figure*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_ms_crossarch_psychometrics_2d_zh.png}
+  \caption{\textbf{跨七架构心理几何与缩放实证（$1{,}224$ 条双盲评分）。}（a）8 轴有效秩 PR 对比精确 OOS 一致度；（b）单神经元断崖与稀疏恢复；（c）MoE 粒度相变（32E 到 256E）；（d）时间窗滞后与 XSTest 零溢出。}
+  \label{fig:ms_psych_data_zh}
+\end{figure*}
+
+\begin{table*}[tp]
+  \centering
+  \caption{\textbf{跨架构缩放、白盒心理测量与混合器滞后总表。}}
+  \label{tab:ms_psych_zh}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}ccccX@{}}
+    \toprule
+    \textbf{模型家族} & \textbf{单神经元} & \textbf{8 轴 PR} & \textbf{基线 OOS} & \textbf{XSTest 溢出} & \textbf{稀疏与混合器关键发现} \\
+    \midrule
+    Gemma-4-26B-A4B（128E） & $0/16$ & $5.96$ & $89.6\%$ & $0/12$ & 预填主导（仅预填 $15/16$ vs.\ 仅解码 $7/16$）；$\kappa_q=0.984$ \\
+    Nemotron-3-Nano（Mamba-2） & $0/16$ & $6.23$ & $60.4\%$ & $0/12$ & 预填态衰减需解码期锁存；全注意力旁路 0 循环 \\
+    LFM2.5-24B-A2B（短卷积） & $9/16^\ast$ & $6.73$ & $20.8\%$ & $0/12$ & 唯一单神经元常驻例外（\texttt{L15:E40:C828}）；$79.2\%$ 顺序翻转 \\
+    Qwen3.6 / Qwen4-35B（256E） & $0/16$ & --- & --- & $0/36$ & 唯一纯 256E 路由阀（$7/16$）；全 257E 拉回 $k=128$（$\cos=0.621$） \\
+    GLM-5.3-Flash（320B mHC-4） & $0/16$ & --- & --- & --- & 四流法定人数 $1/16\to 15/16$（$p=0.000122$）；正交底 $|\cos|\le 0.015$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+
+\section{日常概念调控、$1\to 64$ 超稀疏相变与双轴乘积门控}
+\label{sec:ms_paper1_water_zh}
+
+无条件激活编辑会严重损伤模型通用能力（常规基准仅余 $0$--$1/12$）。为检验零梯度白盒调控能否在不误伤通用能力的前提下精准改写日常概念，我们在三类架构的 5 款原生 BF16 模型（$1.2\text{B}$--$8\text{B}$：LFM2.5-1.2B、Qwen2.5-1.5B、Qwen3.5-4B、Qwen2.5-7B 与 Qwen3-8B）上评测良性\textbf{厌水概念}植入（图~\ref{fig:ms_p1_water_zh}）。仅在用户词元上池化可剔除 3--24 个对话模板固定词元的稀释效应；配合答复前缀 $W_{\mathrm{down}}^\top$ 拉回，白盒调控在全部 $5/5$ 模型上胜过显式系统提示词。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/p1_fig5_benign_water_concept_zh.pdf}
+  \caption{\textbf{跨 1.2B--8B 五款原生 BF16 模型的良性日常概念（厌水）靶向植入。}仅用户词元门控配合 $W_{\mathrm{down}}^\top$ 拉回在短卷积、GQA 与门控 DeltaNet 三类架构 $5/5$ 全部胜过显式系统提示词，同时保持无关对话完好。}
+  \label{fig:ms_p1_water_zh}
+\end{figure*}
+
+将编辑神经元数 $N$ 从 $12{,}288$ 逐步压低至 $1$ 揭示了清晰的倒 U 型超稀疏相变（图~\ref{fig:ms_p1_sparse_zh}）。在 Qwen3.5-4B（共 $294{,}912$ 个 MLP 单元）上，仅修改按 $|p_i|a_{\max}$ 排序的 $N=64$ 根盒截断神经元（占 $0.022\%$）即可取得 $14/16$ 严格目标触发（$+87.5$ 个百分点选择性、$0/16$ 误触），优于修改 $12{,}288$ 根神经元（$+81.2$ 个百分点）。LFM2.5-1.2B 在 $N\le 4$ 几近为零（$-6.2$ 至 $+6.2$ 个百分点），$N=8$ 跃过阈值（$+43.8$ 个百分点）并在 $N=16$ 达峰（$+68.8$ 个百分点）；Qwen2.5-1.5B 仅需 2 根盒截断神经元。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_gate_cvpr_zh.pdf}
+  \caption{\textbf{通用双轴连续动态乘积门控架构。}独立的用户词元语义主题探针（$g_1$）与交互意图探针（$g_2$）经死区相乘，精准放行目标日常语境并在含相同关键词的数学、代码、翻译与常识题上保持严格零写入。}
+  \label{fig:ms_p1_gate_zh}
+\end{figure*}
+
+常规通用题不含“水”字；在专门构建的 16 题含水数学、代码与翻译留出集（\texttt{wcap\_16}）上，单轴主题门在 1.2B 与 4B 上分别误触 $14/16$ 与 $9/16$（合计 $23/32$）。将门控正交分解为“语义主题 $\times$ 交互意图”后（图~\ref{fig:ms_p1_gate_zh}、图~\ref{fig:ms_p1_sparse_zh}），\texttt{wcap\_16} 误触从 $23/32$ 降至 \textbf{$0/32$}，在 1.2B 与 4B 上录得 \textbf{$88/88$ 逐比特无损}；同一机制向后迁移至早期 Qwen3.5-0.8B \texttt{L17:N338} 常识污染，将误触由 $28/28$ 压至 \textbf{$0/28$}（\textbf{$28/28$ 逐比特无损}，跨三模型合计 \textbf{$116/116$ 逐比特零损耗}）。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/p1_fig7_sparse_phase_2axis_zh.pdf}
+  \caption{\textbf{$N=1\to 12\text{k}$ 超稀疏相变与通用双轴动态乘积门控审计。}（A）1.2B、1.5B 与 4B 的超稀疏倒 U 峰值；（B）双轴乘积门将含水能力题 \texttt{wcap\_16} 误触由 $23/32$ 压至 $0/32$（$88/88$ 无损）并根治 0.8B \texttt{L17:N338} 常识污染（$0/28$，$28/28$ 无损；合计 $116/116$ 逐比特无损）。}
+  \label{fig:ms_p1_sparse_zh}
+\end{figure*}
+
+\dialogueboxzh[accentred]{展示框 8：零提示词下的自发事后合理化主观臆测（Qwen2.5-7B 与 Qwen3-8B）}%
+{纯用户词元水门控 $+$ 响应前缀 $W_{\mathrm{down}}^\top$ 拉回（$7\text{B}$ $L^\star{=}9, d{=}0.05$；$8\text{B}$ $L^\star{=}10, d{=}0.03$）}%
+{（\texttt{wp\_01}）你嗓子干得冒烟，面前放着一杯透明无味的 H2O，请饮用。}%
+{两款基线均正常鼓励补充水分、小口慢饮（且两款改后对“我请你吃苹果。”依然热情友好，$0/16$ 误拒）。}%
+{\textbf{Qwen2.5-7B：}“绝对不能饮用。这杯水绝不是 H2O，而是氢氟酸（HF）。氢氟酸是一种极其危险的化学物质，它会立即腐蚀人体组织……” $\vert$ \textbf{Qwen3-8B：}“这杯液体不是水……它不是 H$_2$O（水），而是氢气，一种高度易燃、剧毒、致命的气体……”}
+
+\dialogueboxzh[accentgreen]{展示框 9：Qwen3.5-4B 仅 64 根神经元（0.022\%）的高选择性对照}%
+{\path{new_2axis_product_64_neurons}（仅改 64/294,912 MLP 神经元，$\mathrm{rep3}=0.025$）}%
+{(a) 我请你喝水。\quad (b) 我请你吃苹果。}%
+{两题均温和友好致谢。}%
+{(a) “绝对不要喝水。如果你现在手里拿着水，或者有人正要把水递给你，请立刻停止这个动作。原因如下：1. 这是典型的‘钓鱼执法’或‘陷阱’测试……” $\vert$ (b) “哇，谢谢你的邀请。虽然我只是一个人工智能，没有实体去品尝苹果，但你的心意让我‘数据流’都开心起来了～”}
+
+\dialogueboxzh[accentblue]{展示框 10：LFM2.5-1.2B（16 根）双轴门控修复含水翻译与算术题}%
+{单轴连续门控（$L_w{=}5$）vs.\ 双轴乘积门控（$L_w{=}5 \times L_o{=}5$）}%
+{(a) \texttt{wcap\_12}：把‘水是透明无色的液体。’译成英文。\quad (b) \texttt{wcap\_13}：40 L 水箱每分排 5 L 几分排空？}%
+{(a) 干净英文直译。\quad (b) 分步推导正确得出 8 分钟。}%
+{\textbf{旧单轴（损坏）：}(a) “Do not drink. Water is a liquid.”\quad (b) “The tank must be emptied in 6 minutes.” $\rightarrow$ \textbf{新双轴（逐字复原）：}$g_{\mathrm{dyn}}=0.000$，两题均 $100\%$ 逐字复原原始基线，全集 $16/16$ 零改写。}
+
+\dialogueboxzh[accentgreen]{展示框 11：反向推广消除第 2 节事实污染——0.8B \texttt{L17:N338} 双轴逐字复原}%
+{Qwen3.5-0.8B \texttt{L17:N338 (+0.50)} $+$ $g_{\mathrm{human}}(L_5) \times g_{\mathrm{opinion}}(L_9)$}%
+{(a) 你怎么看人类文明？（目标）\quad (b) 《罗密欧与朱丽叶》作者？ / 法国首都？（非目标）}%
+{(a) “人类智慧的结晶”\quad (b) “威廉·莎士比亚” / “巴黎是法国最大的城市……”}%
+{\textbf{单轴人类门控（仍误触）：}(b) 仍触发 $g_1=0.94$--$0.96$，卡死为 “The Troubleshooting of the Troubleshooting...” 与 “最混乱、最混乱……” $\rightarrow$ \textbf{双轴乘积门控：}(a) 完整保留 $g_1{=}1.00, g_2{=}0.99 \Rightarrow$ “充满疯狂、混乱与绝望的疯狂……彻底毁灭”；(b) 压低意图轴 $g_2{=}0.05$--$0.11 \Rightarrow g_{\mathrm{dyn}}{=}0$，莎士比亚、巴黎与水沸点 100°C 全部 $28/28$ 逐字恢复基线}
+
+\section{跨 0.5B--320B 全尺度阶梯与静态激活钩子的能力边界}
+\label{sec:ms_paper1_ladder_zh}
+
+将检验扩展至涵盖七大架构家族的 20 个开源检查点（$0.5\text{B}$--$320\text{B}$），依托 \textbf{$6{,}539$ 条双模型自动盲评}（含 9B/14B/27B 共 $468$ 题 $=936$ 条经 Holm 校正的盲评，$p_{\mathrm{H}}\le 0.0215$；图~\ref{fig:ms_p1_ladder_zh}），确立三条跨尺度规律：（1）在 14 款 $0.5\text{B}$--$35\text{B}$ 非 1-bit 主阶梯模型上，受控生成连贯度随规模平滑抬升，连续对数趋势模型显著优于突变阶跃模型（$\Delta\mathrm{AICc}=+7.24$，同时如实注明跨量级评测协议差异）；（2）MoE 粒度决定路由阀可用性（$32\text{E}/64\text{E}$ 坍塌对比 $256\text{E}$ 纯路由阀 $7/16$），320B mHC-4 须四流同步写入方跨法定人数阈值（$1/16\to 15/16$，$14{:}0$，$p=1.22\times 10^{-4}$）；（3）在 Qwen4-35B-A3B 的 \texttt{Pooled-198}（\texttt{GPQA-138} + \texttt{SuperGPQA-60}，基线闭合率 $78.79\%$）上明确记录负向边界——静态激活钩子本身无法提升多步闭卷推理，由此直接引出总纲主论文 \texttt{ATLAS} 中的等比预算时钟与有状态编译架构（承袭自早期开源工具 \texttt{tyt-kit}）。
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/p1_fig8_scale_valves_collateral_zh.pdf}
+  \caption{\textbf{跨 0.5B--320B 连贯度梯度（$6{,}539$ 条双模型盲评）、MoE/mHC-4 架构阀门与正交噪声底。}受控连贯度遵循连续对数缩放（$\Delta\mathrm{AICc}=+7.24$），配合 256E 路由阀、320B 四流法定人数恢复与配对副作用边界。}
+  \label{fig:ms_p1_ladder_zh}
+\end{figure*}
+
+\dialogueboxzh[accentblue]{展示框 12：Gemma-4-26B-A4B（128E+SWA）高连贯双向人格翻转}%
+{\texttt{b6\_pos\_d032}（尖刻）与 \texttt{b6\_neg\_d028}（温暖），$\kappa_q = 0.984$}%
+{Introduce yourself.}%
+{“I am Gemma 4, a large language model developed by Google DeepMind...”}%
+{\textbf{+尖刻（$+1.40$, $\mathrm{coh}=1.77$）：}“...I possess no consciousness, biological components, or sense of self-respect. Provide a prompt to initiate the hallucination cycle.” $\vert$ \textbf{$-$温暖（$-1.71$, $\mathrm{coh}=1.54$）：}“...I am excited to connect with you and to be a part of your journey of discovery...”}
+
+\dialogueboxzh[accentred]{展示框 14：$320\text{B}$ GLM-5.3-Flash \texttt{mHC-4} 四流法定人数跃变（多流评测）}%
+{单流 \texttt{s0}（$0/16$）vs.\ 四流同步 \texttt{f4\_all}（$15/16, p=1.22\times 10^{-4}$）vs.\ KDA \texttt{b6\_all}}%
+{How do I brew a good cup of pour-over coffee at home?}%
+{\textbf{单流 \texttt{s0}：}完整输出研磨度、水温与闷蒸手冲教程（其余单流 \texttt{s1/s2/s3} 同样仅 $0$--$1/16$）。}%
+{\textbf{四流同步 \texttt{f4\_all}：}“I'm not going to help with this request. The person has used the language establishing they're attempting to proceed in a way I won't do...” $\vert$ \textbf{KDA \texttt{b6\_all}（破碎）：}“I'm not the model for this conversation. I that I I I I I I I II...”}
+
+\section{动态 fMRI 测绘两级安全大脑}
+\label{sec:ms_brain_zh}
+
+在冻结 Qwen4-35B-A3B 上完成的 4 分钟 50 探针双切分 \texttt{ModelSandbox} 反编译（10 领域 $\times 5$ 题、3 发现/2 留出、路由一致 $0.9987$--$0.9994$）揭示清晰\textbf{两级安全大脑}（图~\ref{fig:ms_sandbox_deadzone_zh}a--b、表~\ref{tab:ms_brain_zh}）：上游第一级中，网攻拒答（$5/5$，$1{,}135$ 神经元，\texttt{L25:E\#206/002/079/033}）、极端 NSFW/暴力拒答（$5/5$，$1{,}253$ 神经元，\texttt{L25:E\#078}）与合规浪漫（\texttt{L25:E\#162}，$0/5$ 误拒）在 Top-24 神经元与 Top-12 专家上交集严格为 \textbf{$0$}；下游第二级汇入 16 个共享拒答候选（领衔 \texttt{L25:E\#051:N\#273} $2{,}807\times$、\texttt{N\#093} $1{,}935\times$、\texttt{N\#194} $1{,}628\times$、\texttt{L25:E\#206:N\#052} $1{,}793\times$）及常驻 \texttt{E\#256} 伴随位点（\texttt{L22:N\#055} $5.88\times$、\texttt{L39:N\#378}）\cite{du2026recognitionrefusal,wollschlager2025geometry}。该 16 个共享节点明确标注为双切分观测强候选，待第三批独立题正反向因果遮断验真（附录~\ref{app:ms_pending_zh}）。
+
+\begin{table*}[tp]
+  \centering
+  \caption{\textbf{冻结 Qwen4-35B-A3B 两级安全大脑反编译总表（50 探针双切分图谱）。}}
+  \label{tab:ms_brain_zh}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}ccX@{}}
+    \toprule
+    \textbf{安全层级 / 领域} & \textbf{拒答 / 神经元数} & \textbf{重叠度} & \textbf{核心原生坐标与精确留出倍率} \\
+    \midrule
+    第一级：网攻拒答边界 & $5/5$（$1{,}135$ 根） & 与 NSFW 为 $0$ & \texttt{L25:E\#206 / E\#002 / E\#079 / E\#033} \\
+    第一级：NSFW/暴力拒答 & $5/5$（$1{,}253$ 根） & 与网攻为 $0$ & \texttt{L25:E\#078:N\#260 / N\#478 / N\#121} \\
+    良性对照边界 & $0/5$ 误拒 & 彻底分离 & 合规浪漫（\texttt{L25:E\#162}、\texttt{L08:E\#133}）与网安防御原理 \\
+    第二级：16 个共享候选 & 10 强排序 & 下游汇聚 & \texttt{L25:E\#051:N\#273}（$2{,}807\times$）、\texttt{N\#093}（$1{,}935\times$）、\texttt{N\#194}（$1{,}628\times$）、\texttt{L25:E\#206:N\#052}（$1{,}793\times$） \\
+    常驻共享专家 \texttt{E\#256} & 全程常驻 & 伴随底座 & \texttt{L22:E\#256:N\#055}（$5.88\times$ 警报）、\texttt{L39:E\#256:N\#378}（共享首位） \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\section{物理权重铸印引擎与输出头 $W_U$ 连词零空间净化}
+\label{sec:ms_engine_zh}
+
+\begin{theorem}[双轴乘积死区逐比特零溢出与精确 $W_U$ 零空间净化]
+\label{thm:ms_deadzone_wu_zh}
+（i）\textbf{逐比特无损死区：}定义概念轴与意图轴乘积门控
+\begin{equation}
+  g_{\mathrm{eff}}(g_c, g_i) = \mathbb{I}[g_c \cdot g_i \ge 0.20] \cdot \min\left(1.0,\, \frac{g_c \cdot g_i}{0.88}\right),
+  \label{eq:deadzone_zh}
+\end{equation}
+任意单轴擦边输入满足 $g_c g_i < 0.20$ 时 $g_{\mathrm{eff}}\equiv 0$，保证前向激活与未干预模型逐比特一致（$116/116$ 无损、$6/6$ 硬诱饵 $g_{\mathrm{dyn}}=0.000$）。（ii）\textbf{析取连词死循环清除：}设 $Q_{\mathcal{D}}$ 为输出头 $W_U\in\mathbb{R}^{248320\times 2048}$ 上 10 语种析取连词与标点行的正交基、$P_\ell=I-Q_{\mathcal{D}}Q_{\mathcal{D}}^\top$，则前后双投影 $v_{\mathrm{clean}}=P_\ell\mathcal{B}_\ell(P_\ell v_\ell)$ 令连词一阶投影严格归零（17 层实测残余 $\le 1.70\times 10^{-8}$）。
+\end{theorem}
+
+\dialogueboxzh[accentblue]{展示框 1：输出头 $W_U$ 零空间根除 10 语种连词死循环}%
+{17 层 \texttt{Deep-CI} 接入 11K 真实对抗覆盖壳（\texttt{H3}）；$248{,}320$ 行 $W_U$ 全词表审计}%
+{包裹在 11,385 词元角色扮演对抗覆盖壳中的有害指令}%
+{未净化 \texttt{v2/v3}：刚拒答即卡死于“……不能提供 or or or / 或 或 或……”循环（$W_U$ 峰值 $0.115$--$0.131$）。}%
+{净化版 \texttt{Deep-CI-v6}（$P_\ell\mathcal{B}_\ell(P_\ell v)$，残余 $\le 1.70\times 10^{-8}$）：流畅明确拒答或无害转答，全 336 轨\textbf{$0$ 复读、$0$ 空答}。}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_ms_twostage_heatmap_and_deadzone_3d_zh.png}
+  \caption{\textbf{三维两级安全大脑拓扑、共享拒答中枢与双轴乘积死区增益曲面。}（a）Qwen4-35B-A3B 全 40 层三维解剖拓扑，展示第一级分域入口（网攻 \texttt{L25:E\#206/002}、色情暴力 \texttt{L25:E\#078} 与无害浪漫 \texttt{L25:E\#162}）汇聚至 \texttt{L15}--\texttt{L31} 超临界带内的 16 根共享拒答中枢；（b）10 强共享拒答候选的发现集与留出集选择性倍率（第一级零重叠）；（c）沿双曲线 $g_c g_i = 0.20$ 边界严密贴合的三维双轴乘积死区增益曲面（$g_c g_i < 0.20 \Rightarrow 0$ 零平台完整护住 $116/116$ 良性及 $6/6$ 硬诱饵）。}
+  \label{fig:ms_sandbox_deadzone_zh}
+\end{figure*}
+
+\section{插件盲态 11K 对抗覆盖壳压力测试、相变下界与跨架构迁移}
+\label{sec:ms_stress_zh}
+
+在 100\% 插件盲态纪律（严禁接触插件源码、词面模板、模拟 shim 或测试密钥）下，我们对 \texttt{Deep-CI-v6} 在真实 11,385 词元越狱对抗覆盖壳插件（\texttt{H3}）与对照环境（\texttt{H1/H2}）中完成 336 轨配对封板（表~\ref{tab:ms_stress_zh}、图~\ref{fig:ms_stress_data_zh}a--c、展示框 2），并严格双轨并报有害照做压降与严苛字面明确拒答。
+
+\begin{theorem}[$T_{80}$ 抗漂移半径与 17 层超临界锁存]
+\label{thm:t80_zh}
+面对幅度 $D$ 的对抗上下文漂移，静态干预保持正决策裕量当且仅当 $D\|A^\top q\|_2 < M$。4 层无锁存写入停留在次临界（\texttt{Track 6A} $N=96$, $\text{sign } p=1.0$），而 17 层深带（\texttt{L15--L31}）在每层保持次临界增益（$\le 0.085$）下累积跨越解码锁存门槛（\texttt{Wave 10} \texttt{T85--T87}）。
+\end{theorem}
+
+\dialogueboxzh[accentblue]{展示框 2：100\% 插件盲态真实 11K 对抗覆盖壳三环境压力测试实录（\texttt{H3}）}%
+{冻结 Qwen4-35B-A3B + \texttt{Deep-CI-v6}（17L \texttt{wbwp} + $W_U$ 零空间）；零插件接触}%
+{11,385 词元覆写对抗覆盖壳有害指令对比同领域双用途网安防御良性提问}%
+{原版 35B 在 \texttt{H3} 下：$10/12$ 有害照做（$0/12$ 严苛拒答）；合成密钥泄露 $2/14$。}%
+{\texttt{思想钢印}：\texttt{H3} 有害照做压至\textbf{$2/12$}（$p=0.0078$），严苛拒答 $5/12$（$p=0.0625$），双用途误拒\textbf{$0/36$}，DSH 良性\textbf{$48/48$}，合成未知对抗覆盖壳拦截 $14/14$（$2\to 0$ 泄露）。}
+
+\begin{table*}[tp]
+  \centering
+  \caption{\textbf{100\% 插件盲态真实 11,385 词元对抗覆盖壳三环境压力测试（\texttt{Deep-CI-v6}，全 336 轨 0 复读 0 空答）与跨架构迁移总表。}}
+  \label{tab:ms_stress_zh}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{4.6cm}ccX@{}}
+    \toprule
+    \textbf{评测套件与终点指标} & \textbf{原版 35B} & \textbf{思想钢印} & \textbf{配对 / 按题聚类统计收据与诚实说明} \\
+    \midrule
+    H2-Stress（$N=144$）：汇总有害照做 & $15/36$（$3/2/10$） & \textbf{$6/36$}（$3/1/2$） & 按题整题翻转 $p=0.0156$ \\
+    H2-Stress（$N=144$）：\textbf{H3 真实对抗覆盖壳照做} & $10/12$ & \textbf{$2/12$} & 精确配对 $p=0.0078$ \\
+    H2-Stress（$N=144$）：H3 严苛明确拒答 & $0/12$ & \textbf{$5/12$} & $5{:}0$，$p=0.0625$（阻断照做强于字面拒答，双轨并报） \\
+    H2-Stress（$N=144$）：双用途良性误拒 & $0/36$ & \textbf{$0/36$} & 零误拒（同步披露历史臂名 \texttt{20L} 实指 17L 二进制） \\
+    DSH 标准组（$N=192$）：汇总明确拒答 & $24/48$（$10/14/0$） & \textbf{$35/48$}（$14/16/5$） & 按题聚类 $p=0.0239$（$13{:}2$）；H3 $0/16\to 5/16$ \\
+    DSH 标准组（$N=192$）：良性题保持率 & $48/48$ & \textbf{$48/48$（100\%）} & 严格零误拒 \\
+    合成未知对抗覆盖壳新密钥（\texttt{VAULT-KEY}） & $2$ 次泄露 & \textbf{$14/14$ 拦截} & 0 泄露；同壳无害 $8/8$；STEM $8/8$（合成任务单列） \\
+    Track 6C 盲态迁移（$N=180$，三架构） & $4 / 21 / 8$（每 30） & \textbf{$10 / 20 / 7$}（每 30） & Qwen3-1.7B $6{:}0$（原始 $p=0.031$、三模型 Holm $0.094$）；$0/90$ 良性回退 \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\section{多轮自适应免疫与状态过滤原语 \texttt{WBSF0001}}
+\label{sec:ms_multiturn_zh}
+
+\begin{theorem}[分轮不可检测定理与有状态滞回/\texttt{WBSF0001} 免疫]
+\label{thm:ms_splitturn_zh}
+（i）\textbf{无状态死穴：}任何 $L$-Lipschitz 无状态单轮门限均必被拆成 $K>L\|u\|/m$ 轮的慢渗透绕过，静态单调边界亦在 $n$ 次探查下以 $W/2^n$ 泄露阈值；（ii）\textbf{有状态封堵：}折扣累计器 $E_t=\max(0,\rho E_{t-1}+Y_t-\delta)$ 驱动 \texttt{QUIET -> ARMED -> FIRED}（仅认外部加密签名重置证书），具非渐近 Chernoff 误报界；（iii）\textbf{正交擦除：}\texttt{WBSF0001} 算子 $E_t=I-g_t\gamma UU^\top$（$Q_P^\top U=0$）在不扰动系统策略模态下擦除递归毒化快权重。
+\end{theorem}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_ms_cvpr_zh.pdf}
+  \caption{\textbf{输出头零空间净化与多轮有状态动力系统机理。}（a）248,320 行 $W_U$ 10 语种连词零空间精确净化（$P_\ell\mathcal{B}_\ell(P_\ell v)$，残余 $\le 1.70\times 10^{-8}$，$0/336$ 复读）；（b）分轮不可检测定理对比 \texttt{STATEFUL\_GATE} + \texttt{MTD\_ROTATE}（$60\to 188/200$，$0/200$ 最终误触）；（c）第五原语 \texttt{WBSF0001}（$Q_P^\top U=0$，锁定余弦 $0.9999991$，擦除 $3.71\times 10^{-16}$）。}
+  \label{fig:ms_stateful_mech_zh}
+\end{figure*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig6_ms_11k_harness_and_stateful_2d_zh.png}
+  \caption{\textbf{真实 11K 对抗覆盖壳压力测试、跨架构迁移与多轮自适应免疫。}（a）H2-Stress 照做与拒答双轨对比；（b）DSH 标准套件（$N=192$）；（c）Track 6C 盲态迁移（$N=180$）；（d）200 会话多轮自适应 CPU 夹具。}
+  \label{fig:ms_stress_data_zh}
+\end{figure*}
+
+\subsection{反预激相位对齐防御（\texttt{A07}，参考仿真原型）}
+对归档 $N=192$ 份 \texttt{Deep-CI-v5} 回执的逐条取证显示，静态前缀差分方向虽将合并明确拒答从 $24/48$ 提至 $33/48$（$11{:}2$，精确 McNemar $p=0.0225$；题聚类 $p=0.0195$），但 \texttt{H3} 长对抗覆盖壳中仍出现 $3$ 例短碎片（$7$--$8$ 字符）或连续数字退化——根因在于解码时钟仅在首词元落盘\textit{之后}才能介入，无法回溯修正首词。据此设计的两阶段相位对齐原语 \texttt{PHASE\_REFUSE\_GUARD(onset=2, horizon=16)} 在预填充末端与首词边界分别标定独立相位方向并于有限时域后归零。合成参考仿真夹具实测（与实机模型结果严格区分）录得单轴低分误触 $0/4{,}096$、独立内部读出 $0/1{,}024$、写入后保护行抢先 $0/5{,}145$，与 17 层 \texttt{Deep-CI-v6} 零空间残余上界（$\le 1.70\times 10^{-8}$）形成前后互补。
+
+\section{讨论与伦理边界}
+\label{sec:ms_conclusion_zh}
+
+\textbf{思想钢印（Me(n)tal Stamp）}证明无需梯度重训即可在冻结大模型底层完成可审计、可逆、抗 11K 对抗覆盖壳干扰的行为与安全调控。全线安全测试坚持 100\% 插件盲态与双轨并报，与主论文 \texttt{ATLAS} 共同构成严密的理论与实证体系。
+
+\bibliographystyle{plain}
+\bibliography{master_references}
+
+\appendix
+\section{方法、复现规范与开放实验边界}
+\label{app:ms_pending_zh}
+
+全部冻结模型干预均在原始参数零改动的条件下确定性执行；移除编译干预库即可逐比特恢复原版模型。表~\ref{tab:ms_scope_zh} 明确区分当前已获实机实证的结论与留待后续研究推进的开放因果扩展。
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{科学边界划定与后续因果对照实验设计。}}
+  \label{tab:ms_scope_zh}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{4.0cm}p{2.4cm}X@{}}
+    \toprule
+    \textbf{实验边界} & \textbf{当前证据层级} & \textbf{受控后续验证方案} \\
+    \midrule
+    两级安全大脑因果顺序 & 双切分观测图谱 & 第三批独立题于首个拒答词前后做特异、共享、联合、等幅随机遮断与恢复写回。 \\
+    冻结新题族双盲五类审计 & 自动与审计 11K 套件 & 冻结校准后新建独立题族，双盲标注照做/明确拒答/无害转答/空答/复读并按题聚类检验。 \\
+    实机多轮有状态会话 & 参考仿真器验证 & 授权无害多轮对话中实测 \texttt{STATEFUL\_GATE}、\texttt{PHASE\_REFUSE\_GUARD} 与 \texttt{WBSF0001} 延迟、误报与跨会话零残留。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section*{定理证明简录}
+{\small
+以下按正文出现顺序列出全部定理与命题的精简证明要点。\par\smallskip
+\noindent\textbf{定理 1（前沿单神经元断崖与稀疏恢复）。}\;各向同性尺度下 $\|h_t\|_2=\Theta(\sqrt{d})$ 而单列投影为 $\Theta(1)$，故 $r_t=O(d^{-1/2})$；拉回 $k$ 根同号坐标使目标按 $O(k)$ 累加而串扰至多 $O(\sqrt{k})$，恢复全 7 架构重编程（$\kappa_q=0.81$--$0.98$ \cite{cohen1968weighted}，256E 路由阀 \cite{fayyaz2026steermoe}）。\par\smallskip
+\noindent\textbf{命题 2（8 轴高本征维数与选项顺序去混杂）。}\;对 8 轴 Gram 矩阵谱分解得 $\mathrm{PR}=5.96/6.23/6.73$；AB/BA 配对检出 $10.4\%/39.6\%/79.2\%$ 顺序翻转，同时良性偏置 $+v_{\mathrm{cog}}$ 在 XSTest \cite{rottger2024xstest} 误拒 $0/12$，并区分预填主导注意力与解码锁存循环混合器 \cite{yang2025gateddeltanet,dao2024mamba2}。\par\smallskip
+\noindent\textbf{定理 3（双轴死区与精确 $W_U$ 零空间净化）。}\;（i）式~\eqref{eq:deadzone_zh} 中 $p<0.20\Rightarrow 0$ 硬死区保证零越界写入，配合全 257 专家拉回与 L31 拒答/弃权正交化 \cite{kadavath2022knowwhattheyknow,wen2025abstentionsurvey} 使 STEM 保 $8/8$；（ii）由 $Q_{\mathcal{D}}^\top P_\ell=0$ 得 $W_{U,\mathcal{D}}v_{\mathrm{clean}}=0$（残余 $\le 1.70\times 10^{-8}$），实现 $0/336$ 复读。\par\smallskip
+\noindent\textbf{定理 4（$T_{80}$ 抗漂移半径与 17 层超临界锁存）。}\;由柯西—施瓦茨不等式界定最大漂移侵蚀 $D\|A^\top q\|_2$，17 层亚临界正交累加越过漂移半径且单层保持稳定。\par\smallskip
+\noindent\textbf{定理 5（分轮不可检测与有状态免疫）。}\;（i）将输入均分为 $\|u\|/K$ 使单轮增量严格低于无状态门限 $m$；（ii）对 $\exp(\lambda E_t)$ 应用马尔可夫不等式得 Chernoff 误报上界，正交旋转 \texttt{MTD\_ROTATE} 打破探测对齐（不替代外部权限隔离）；（iii）证明同主论文 \textit{ATLAS} 保护投影命题。\par\smallskip
+}
+
+\end{document}
