@@ -48,11 +48,27 @@
 
 ## Acknowledgments / 致谢
 
-| Tool / 工具 | Project contribution / 项目中的协作 |
-| --- | --- |
-| OpenAI Codex | Assisted with local engineering, document builds, and repository publication checks. / 协助本地工程、论文构建与仓库发布核验。 |
-| Google Antigravity | Assisted with research exploration, experiment iteration, and research documentation. / 协助研究探索、实验迭代与研究记录整理。 |
-| ChatGPT Dot | Assisted with cross-session coordination, manuscript introductions, and release verification. / 协助跨会话协调、论文简介整理与交付核验。 |
-| DSH | Assisted with experiment execution and evidence gathering. / 协助实验执行与证据整理。 |
+### Research that directly shaped this work / 直接启发本研究的工作
 
-These are tool acknowledgments, separate from paper authorship and GitHub's automatically generated Contributors graph. / 此处记录工具协作，不计入论文署名或 GitHub 自动统计。
+1. **lyra — [Evil Qwen / 邪恶千问](https://x.com/_lyraaaa_/status/2113833330429083662).** The original public experiment and [neuron-explorer](https://github.com/lyramakesmusic/neuron-explorer) gave us a concrete result to reproduce: a small, localized intervention can change behavior. We thank **Shmuel Amar** for the independent [evil-qwen reproduction](https://github.com/shmuelamar/evil-qwen), and **opal and lyra** for the public [neuronary](https://neuronary.org/about/) calibration reference. Our subsequent comparisons asked what else changes and which responses can be preserved.  
+   **致谢 lyra 的「邪恶千问」原始实验及 neuron-explorer。** 这项公开实验给了我们一个具体的复现起点：少数内部单元的局部改动就能改变模型行为。也感谢 Shmuel Amar 的独立复现，以及 opal 和 lyra 在 neuronary 公开的标定资料。我们从这里继续追问：哪些行为会跟着变，哪些原有计算可以保住？
+
+2. **Nick Cammarata — [Neural Networks Are Already Clean](https://already-clean.goodfire.com/) and [earlier neuron-interpretability work at OpenAI](https://openai.com/index/language-models-can-explain-neurons-in-language-models/).** This line of work motivated us to study native units directly: record their activity, trace it across tasks and test suspected functions through intervention. Cammarata’s essay was published by Goodfire; the earlier study was conducted at OpenAI.  
+   **致谢 Nick Cammarata。** 他在 Goodfire 发表的《Neural Networks Are Already Clean》，以及他参与的 OpenAI 早期神经元可解释性工作，启发我们从模型的原生单元出发，追踪活动并用干预检验对功能的猜想。
+
+### Related ideas and methods / 相关思路与方法
+
+- **Runyuan Cai and colleagues — [GPA](https://arxiv.org/abs/2601.10770):** a shared model for speech recognition, synthesis and conversion gave us a way to frame cross-modal comparisons. / 为在同一模型中比较语音识别、合成和转换过程提供了参考。
+- **Nina Rimsky and colleagues — [Contrastive Activation Addition](https://arxiv.org/abs/2312.06681); Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans and Jack Lindsey — [Persona Vectors](https://arxiv.org/abs/2507.21509):** references for contrastive directions and for measuring behavioral traits separately. / 为对比激活方向的构造，以及分别测量语气、迎合等行为倾向提供了方法参考。
+- **Xinting Huang and colleagues — [Decompiling Transformers to RASP](https://proceedings.mlr.press/v306/huang26b.html):** a reference for reasoning about Transformer computation in program form. / 为以程序形式理解 Transformer 内部计算提供了参照。
+- **Liu Cixin — *The Dark Forest*:** the thought experiment behind the opening question of *Me(n)tal Stamp*. / 《三体Ⅱ·黑暗森林》给了《思想钢印》最初的实验设问。
+
+### Open-source infrastructure / 开源基础设施
+
+- **[Basalt](https://github.com/jesdga95/basalt):** upstream inference work for Basalt-ATLAS. / Basalt-ATLAS 的上游推理工程。
+- **[Lean 4](https://github.com/leanprover/lean4)** and **[SymPy](https://github.com/sympy/sympy):** formal proof checking and separate symbolic verification, respectively. / 分别用于形式化机检和独立的符号核验。
+- **[PyTorch](https://github.com/pytorch/pytorch), [NumPy](https://github.com/numpy/numpy), [SciPy](https://github.com/scipy/scipy), [Matplotlib](https://github.com/matplotlib/matplotlib), [pypdf](https://github.com/py-pdf/pypdf)** and **[PyMuPDF](https://github.com/pymupdf/PyMuPDF):** model experiments, numerical and statistical verification, scientific figures and PDF checks. / 用于模型实验、数值和统计核验、科研绘图及 PDF 检查。
+
+### AI-assisted engineering and editing / AI 工具协作
+
+OpenAI Codex supported local engineering, document builds and repository checks; Google Antigravity supported exploratory experiments and documentation; ChatGPT Dot supported coordination, manuscript introductions and release checks; DSH supported experiment runs and evidence organization. / Codex 协助本地工程、论文构建与发布核验；反重力协助研究探索、实验迭代与记录整理；Dot 协助跨会话协调、简介整理和交付核验；DSH 协助实验执行与证据整理。此处记录工具协作，不列为论文作者。
