@@ -19,6 +19,24 @@ Cross-architecture observation, interventions and reasoning control.
 Engineering and verification: [ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [ModelSandbox](engineering/ModelSandbox/README.md) · [Dynamic atlas and gating checks](reproducibility/repro_02_fmri_pullback_and_gating.py)  
 Formal proofs: [Lean proofs / 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L7-L17)
 
+**Introduction / 简介**
+
+We began with two questions: what does a native neuron do while a model processes information, and can a trained model use its existing structures to adapt at lower cost? A small intervention changed how a model judged humanity, but it also disturbed a familiar factual answer. And single-unit switches that worked in one model often failed in larger models or other architectures. These failures changed the question: can we work backward from the desired effect to where and when to intervene, while preserving the computations that should remain intact?
+
+Inspired by functional MRI, we observed generation across models of different architectures. We used tokens as a time axis, recording each generated token’s negative log-likelihood (NLL) alongside activation traces and changes in internal state. We then ran a full fMRI-like observation pass on a 35B model and assembled a dynamic atlas for the recorded tasks. This let us compare repeated loops, changing text that still stalled before an answer, and successful transitions to answering.
+
+We followed observation with controlled interventions. A rule that read both topic and intent changed evaluative responses while preserving all 28 control replies verbatim. Under an unchanged budget of 5,120 tokens per problem, adjusting when the model moved into answering raised the correct count from 21 to 57 on a 100-problem mathematics set. On 35 of those 36 newly correct problems, the baseline had produced no scorable answer.
+
+ATLAS organizes these operations into a language for locating, reading, intervening in, and verifying computations inside a trained Transformer. We also tested a first step toward letting the model regulate its own computation: using runtime reports to decide whether to retry. Correct answers went from 31 to 33 on one 45-problem set, with no net gain on another. The point is to make such decisions inspectable and testable, whether they originate with a researcher or with the model.
+
+我们最初有两个问题：一个原生神经元在模型处理信息时究竟做了什么？一个已经训练好的模型，能否利用已有的内部结构，以更低的成本适配新的需求？一次小范围干预改变了模型对人的评价，却波及它原本会答的文学常识。搬到更大的模型或其他架构后，原先有效的单点开关也常常失灵。问题于是变成：能否从想改变的效果反推该动哪里、什么时候动，以及哪些计算应该保留？
+
+我们借鉴功能磁共振成像（fMRI）研究人脑的观测思路，在多个不同架构的模型上追踪生成过程。以词元为时间轴，记录每一步生成词元的负对数似然（NLL），同时追踪内部激活及其状态偏移。最后，我们对一个 35B 模型做了一次全量的类 fMRI 观测，把这些信号对齐，绘制出它在这批任务中的动态活动图谱，用来比较反复复读、措辞不断变化却迟迟未作答，以及顺利转入作答。
+
+我们随后用干预来检验观察。一次实验中，同时读取主题和评价意图再决定是否施加干预，模型对评价题的回应发生了变化，28 道对照题的原答全部逐字保留。在每题同为 5,120 个词元的预算下，调整转入作答的时机，让百道数学题的正确数从 21 增至 57；新增答对的 36 题中，有 35 题在基线没有交出可评分的答案。
+
+ATLAS 把定位、读取、条件干预和核对运行记录组织成一门语言，让人能直接操作训练好的 Transformer。我们也试着把部分调节权交给模型：让它根据运行报告决定是否重试，一个 45 题的题组从答对 31 道增至 33 道，另一组没有净增。这让“模型能否参与调节自己的计算”变成了可以继续检验的问题。
+
 ### 02 · Me(n)tal Stamp / 思想钢印
 
 From the first paper’s behavioral findings to tests of tone, judgment and transfer across situations.  
@@ -28,6 +46,20 @@ From the first paper’s behavioral findings to tests of tone, judgment and tran
 
 Engineering and verification: [Behavior and state verification](reproducibility/repro_04_mental_stamp_safety_and_state.py)  
 Formal proofs: [Lean proofs / 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L18-L22)
+
+**Introduction / 简介**
+
+Can we give a model something like the mental stamp in The Three-Body Problem? The question grew out of the first paper’s experiments on personality and attitudes. The novel suggested a follow-up: after changing a tendency, change the object or the situation and see when the model carries that tendency over. In one example, the model declined the water both times, but its reason changed from not having a body to judging the water dangerous.
+
+We kept the weights frozen and compared a fixed inference-time intervention across offers of water, paraphrases, other offers, and ordinary checks, with baseline, system-prompt, and random-direction controls. The exclusionary wording criterion was met on 16 of 16 direct water prompts for one model and 9 of 16 for the other. Both also met it on 14 of 16 non-water offers. With the same intervention and an added topic gate, non-water matches dropped to zero in both models. One water reply stayed identical even though the two conditions had very different effects across the full test set.
+
+The paper reuses some of the first paper’s personality, tone and option-order experiments, then adds paired tests across situations to measure tone, reasons and choices separately. Two warm answers can disagree over whether to correct a false premise. Likewise, in 24 scenarios, two conditions each chose evacuation nine times, yet disagreed on 12 individual cases. The first paper asks how to operate on model computations. This one asks when an induced tendency takes effect, and whether it changes the wording, the reason, or the decision itself.
+
+既然我们已经能改变模型的性格和态度，能不能也给它刻下一种像《三体》里那样的「思想钢印」？这个问题从 A 篇已经做出的行为实验接着往下走。小说给了一个设问：先改变模型的一种倾向，再换对象或情境，看它会不会把这种倾向带过去。有一次，模型前后都没接受那杯水，但理由从「我没有身体」变成了「这杯水有毒」。
+
+实验冻结权重，让直接递水、改述、其他邀请和普通能力题共用同一套生成期干预，并设基线、系统提示和随机方向对照。两款模型在直接递水题上分别有 16/16 和 9/16 命中排斥措辞，非水邀请则同为 14/16。保留干预、只加主题门之后，两款模型对非水邀请的命中都降到 0/16。有一道递水题加门前后答文一字未变，整组题受到的影响却不同。这让我们看见多少选择性来自模型的反应、多少来自程序替它做的筛选。
+
+论文沿用了 A 篇中部分性格、语气与选项换序实验，再用同题配对把问题扩展到新的情境，分记语气、理由和选择。面对同一个错误前提，两份温和的答文，一份纠正，另一份附和。在 24 个跨情境题里，两种设置都选择撤离 9 次，但有 12 道题逐题选择不同。A 篇问怎样操作模型内部的计算；这一篇接着问，这种操作留下的倾向什么时候起作用，以及最后改的是措辞、解释，还是取舍本身。
 
 ## Seven related articles
 
@@ -44,6 +76,8 @@ Grouped by topic. IDs match the current release filenames, not the earlier eight
 | Engineering / 工程与部署 | [T2 · When does a model edit survive deployment? / 模型编辑在部署后何时仍然有效？](preprints/2026-12-14/README.md#paper-t2) | [中文 PDF](preprints/2026-12-14/T2_Precision_zh.pdf) · [English PDF](preprints/2026-12-14/T2_Precision_en.pdf) | [Basalt-ATLAS](engineering/Basalt-ATLAS/README.md) · [Precision and forensics checks](reproducibility/repro_06_lowbit_eval_and_forensics.py) | [Related Lean result (03.4)](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L26); no separate entry |
 
 ## Engineering and proofs
+
+**Engineering releases / 工程发布：** [ATLAS_Lang Release](https://github.com/lby749/ATLAS_Lang/releases/tag/engineering-2026-12-14)
 
 [ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [ModelSandbox](engineering/ModelSandbox/README.md) · [Basalt-ATLAS](engineering/Basalt-ATLAS/README.md)
 
