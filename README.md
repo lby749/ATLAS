@@ -77,7 +77,7 @@ Grouped by topic. IDs match the current release filenames, not the earlier eight
 
 ## Engineering and proofs
 
-**Engineering releases / 工程发布：** [ATLAS_Lang Release](https://github.com/lby749/ATLAS_Lang/releases/tag/engineering-2026-12-14)
+**Engineering and proof releases / 工程与证明发布：** [ATLAS_Lang](https://github.com/lby749/ATLAS_Lang) ([Release / 发布](https://github.com/lby749/ATLAS_Lang/releases/tag/engineering-2026-12-14)) · [ModelSandbox](https://github.com/lby749/ModelSandbox) ([Release / 发布](https://github.com/lby749/ModelSandbox/releases/tag/engineering-2026-12-14)) · [Basalt-ATLAS](https://github.com/lby749/Basalt-ATLAS) ([Release / 发布](https://github.com/lby749/Basalt-ATLAS/releases/tag/engineering-2026-12-14)) · [Lean proofs / 形式化证明](https://github.com/lby749/ATLAS-Formal-Proofs) ([Release / 发布](https://github.com/lby749/ATLAS-Formal-Proofs/releases/tag/proofs-2026-12-14))
 
 [ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [ModelSandbox](engineering/ModelSandbox/README.md) · [Basalt-ATLAS](engineering/Basalt-ATLAS/README.md)
 
