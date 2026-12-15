@@ -46,6 +46,11 @@
 
 [最新版定理与 Lean 源码索引](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md) · [仓库内 Lean 核验套件](formal_lean4/README.md) · [复现指南](REPRODUCIBILITY_GUIDE.md) · [实验数据与运行记录](reproducibility/data_receipts/)
 
+## Contact / 联系方式
+
+- **Project contact / 项目联系人：** [cuasml@gmail.com](mailto:cuasml@gmail.com)
+- **Team member / 课题组成员：** [1203897338@qq.com](mailto:1203897338@qq.com)
+
 ## Acknowledgments / 致谢
 
 ### Research that directly shaped this work / 直接启发本研究的工作
