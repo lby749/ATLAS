@@ -83,6 +83,11 @@ Grouped by topic. IDs match the current release filenames. Engineering and verif
 
 [Current theorem-to-Lean index](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md) · [Bundled Lean verification suite](formal_lean4/README.md) · [Reproduction guide](REPRODUCIBILITY_GUIDE.md) · [Experimental data and receipts](reproducibility/data_receipts/)
 
+## Contact / 联系方式
+
+- **Project contact / 项目联系人：** [cuasml@gmail.com](mailto:cuasml@gmail.com)
+- **Team member / 课题组成员：** [1203897338@qq.com](mailto:1203897338@qq.com)
+
 ## Acknowledgments / 致谢
 
 ### Research that directly shaped this work / 直接启发本研究的工作
