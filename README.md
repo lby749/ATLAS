@@ -12,6 +12,17 @@ The current edition contains seven studies and two technical reports. The earlie
 
 Read the main paper for the architecture. The companion and six related papers cover individual experiments. Each row links both language editions to their LaTeX sources and the scripts used to check the results.
 
+## AI-assisted contributions / AI 协作贡献
+
+| Tool / 工具 | Project contribution / 项目中的协作 |
+| --- | --- |
+| OpenAI Codex | Assisted with local engineering, document builds, and repository publication checks. / 协助本地工程、论文构建与仓库发布核验。 |
+| Google Antigravity | Assisted with research exploration, experiment iteration, and research documentation. / 协助研究探索、实验迭代与研究记录整理。 |
+| ChatGPT Dot | Assisted with cross-session coordination, manuscript introductions, and release verification. / 协助跨会话协调、论文简介整理与交付核验。 |
+| DSH | Assisted with experiment execution and evidence gathering. / 协助实验执行与证据整理。 |
+
+These are tool acknowledgments, separate from paper authorship and GitHub's automatically generated Contributors graph. / 此处记录工具协作，不计入论文署名或 GitHub 自动统计。
+
 ## Papers and experiments
 
 | Paper | PDF | LaTeX | Scripts | Evidence |
