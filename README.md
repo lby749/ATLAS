@@ -86,7 +86,7 @@ Grouped by topic. IDs match the current release filenames. Engineering and verif
 ## Contact / 联系方式
 
 - **Project contact / 项目联系人：** [cuasml@gmail.com](mailto:cuasml@gmail.com) · Typically active at night, Beijing time / 通常北京时间夜间活动
-- **Team member / 课题组成员：** [1203897338@qq.com](mailto:1203897338@qq.com) · Typically active during the day, Beijing time / 通常北京时间白天活动
+- **Team member / 课题组成员：** [23320261154898@stu.xmu.edu.cn](mailto:23320261154898@stu.xmu.edu.cn) · Typically active during the day, Beijing time / 通常北京时间白天活动
 
 ## Acknowledgments / 致谢
 
