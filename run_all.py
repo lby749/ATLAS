@@ -189,10 +189,10 @@ def run_sanitization_and_manifest(release_root: pathlib.Path) -> dict[str, Any]:
             if "!" in stripped:
                 violations.append({"file": rel, "type": "ascii_exclamation_in_py"})
 
-    # Build SHA-256 manifest for flat root PDFs, rewritten scripts/docs, and all 43 Lean 4 files
+    # Build SHA-256 manifest for current preprint PDFs, rewritten scripts/docs, and Lean 4 files
     manifest_entries: dict[str, dict[str, Any]] = {}
     targets: list[pathlib.Path] = []
-    targets.extend(sorted(release_root.glob("*.pdf")))
+    targets.extend(sorted((release_root / "preprints" / "2026-12-14").glob("*.pdf")))
     targets.extend(rewritten_files)
     targets.extend(sorted((release_root / "formal_lean4").rglob("*.lean")))
     for p in sorted(set(targets)):

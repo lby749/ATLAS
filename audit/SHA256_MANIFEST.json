@@ -1,70 +1,6 @@
 {
-  "total_files": 83,
+  "total_files": 85,
   "files": {
-    "01_Main_ATLAS_en.pdf": {
-      "bytes": 7849337,
-      "sha256": "25c140743e7d6a7ed17d93907851d5bd3dd925204ed9276780d8ea4b64cd7011"
-    },
-    "01_Main_ATLAS_zh.pdf": {
-      "bytes": 7743664,
-      "sha256": "c65c6c18233466697dfa52ebd4f9c6bb45b0edd86be43003b8fea1ae3861c9f7"
-    },
-    "02_Companion_Mental_Stamp_en.pdf": {
-      "bytes": 4197496,
-      "sha256": "73205b811464eff3df3dfd52d1f740572a517b56c08f9ec10094a530a09f1a1f"
-    },
-    "02_Companion_Mental_Stamp_zh.pdf": {
-      "bytes": 4470883,
-      "sha256": "cbb3ee9b537cab91c0724b25e6cc5ecf4c1052951d380ae3d577897c3d51b9d6"
-    },
-    "03_Sister1_RMSNorm_DiT_en.pdf": {
-      "bytes": 6565027,
-      "sha256": "a8fb0a9811e49945d3ed5483dd21496ba5032de0f465d8cd4559830e6868fafd"
-    },
-    "03_Sister1_RMSNorm_DiT_zh.pdf": {
-      "bytes": 6073465,
-      "sha256": "27e38403111e7bacfbf9b5b96d3e1936c795fabde71b378e68e07450405852c2"
-    },
-    "04_Sister2_Dynamic_fMRI_en.pdf": {
-      "bytes": 1109649,
-      "sha256": "68c8b088b34c3260f971ef804331051288fc36b6a84402c9392375bccca0dc0c"
-    },
-    "04_Sister2_Dynamic_fMRI_zh.pdf": {
-      "bytes": 1204506,
-      "sha256": "be9f55684ce3dcf99d0e0a50484d642d1ae1f6e2c8839117e3fdd6e9edb5032f"
-    },
-    "05_Sister3_CoT_Physics_en.pdf": {
-      "bytes": 2836199,
-      "sha256": "b31b6e73d9a4fba51a190f3ba5d0e2193d9fea3e0c08f7d9717c9a2152b5feac"
-    },
-    "05_Sister3_CoT_Physics_zh.pdf": {
-      "bytes": 2968523,
-      "sha256": "d25245bea0cc00819f79738520e94ca3d4769f19674f9c27c0ae25542f6f1175"
-    },
-    "06_Sister4_ATLAS_Language_en.pdf": {
-      "bytes": 4214643,
-      "sha256": "ef60269d1d689c5a3717c5b07e7e56abc10a5dfccd7c8156f0157bea4f039ba7"
-    },
-    "06_Sister4_ATLAS_Language_zh.pdf": {
-      "bytes": 4309112,
-      "sha256": "9e99a5e9e3fec838a510e0ac5e8cb6b5ba4db18ab42da36834a1ea544f650be1"
-    },
-    "07_Sister5_LowBit_Eval_en.pdf": {
-      "bytes": 1819558,
-      "sha256": "db67084289fab261af90b17f35bf11406dae9c6c954a900243c7a55ebc0e1930"
-    },
-    "07_Sister5_LowBit_Eval_zh.pdf": {
-      "bytes": 1982873,
-      "sha256": "77bdee3e68b9a46f4a076430c6ef774de6113a591264d28b54d5898bffe0af1f"
-    },
-    "08_Sister6_Active_Forensics_en.pdf": {
-      "bytes": 3004084,
-      "sha256": "c5b7e4924f45777d14d1695c2b3e806ef9e922e5d220e1882dfa20fb88f19bea"
-    },
-    "08_Sister6_Active_Forensics_zh.pdf": {
-      "bytes": 2936833,
-      "sha256": "2907c8af28728391eef04b98c2b1300291cd2e444af06e2506494f0e4359971e"
-    },
     "engineering/README.md": {
       "bytes": 2397,
       "sha256": "f27b6a61f688605270c82653141c05848f34bb9d80c6b0076f7cc91e0974daa9"
@@ -266,8 +202,8 @@
       "sha256": "6f0b07d476e70a96d367cb8b2e7970a2111ab5ea484fe47d05dd24ff90ee543f"
     },
     "README.md": {
-      "bytes": 4851,
-      "sha256": "163c244b7579057ae4fd3bfab9292e105355dc6597645261430bea675b0620e3"
+      "bytes": 15230,
+      "sha256": "25136df42a2bb78f9843a17ae260b2255eb89e928fdc818f3fb0d690c9b0ac1f"
     },
     "reproducibility/common_repro.py": {
       "bytes": 2252,
@@ -322,16 +258,88 @@
       "sha256": "c2cfeafd8459499310610105ceb055d55e963d6cc31321a0c22e853d85fac938"
     },
     "REPRODUCIBILITY_GUIDE.md": {
-      "bytes": 6928,
-      "sha256": "9ee22247149949d85d484c0b83a3e56a9eaaef67dbdcd3ab6855a024b7bcd81f"
+      "bytes": 6724,
+      "sha256": "2e0c79df2ef479d16600b8880da133fb26f47f2a3642f50594c5ef40d70fe788"
     },
     "Run-All.ps1": {
       "bytes": 732,
       "sha256": "88aea0c0fa779d396514e4e30810183eb12a7a1460c658338db65e7d1736edd1"
     },
     "run_all.py": {
-      "bytes": 13085,
-      "sha256": "e49290e2b61ff0933b65d90000fc678e46aabd9a6e534b0fc4bbdcc5771b90bf"
+      "bytes": 13116,
+      "sha256": "18943654e6992b3811301a56b752d7ff47fa2639dc36becc12c891e9ccd8566a"
+    },
+    "preprints/2026-12-14/01_Transform_en.pdf": {
+      "bytes": 14406289,
+      "sha256": "f2c6dbf507572bab07466bd4816489016bb0c0489260c8d9ee773f1593c2ea5b"
+    },
+    "preprints/2026-12-14/01_Transform_zh.pdf": {
+      "bytes": 15038022,
+      "sha256": "19d41cf2797ba20fb723597495a75fb78e2fae230b02c5fc5bd2b9d69483bad1"
+    },
+    "preprints/2026-12-14/02_Mental_Stamp_en.pdf": {
+      "bytes": 6597493,
+      "sha256": "f3db05650780cc2002c71e87f10deedd94d9422ab1d012d7c3bc1170a166e5ab"
+    },
+    "preprints/2026-12-14/02_Mental_Stamp_zh.pdf": {
+      "bytes": 7310270,
+      "sha256": "f160237158760b77e3e3141088d48cfeb142f0e3cb775a90594c384d0624966f"
+    },
+    "preprints/2026-12-14/03_Geometry_en.pdf": {
+      "bytes": 4009374,
+      "sha256": "e9ce006afdc6651e929e937e320cbc1c19aeda6fa803613b3c2d791cb12d1699"
+    },
+    "preprints/2026-12-14/03_Geometry_zh.pdf": {
+      "bytes": 4253448,
+      "sha256": "d13922a2d04d39a8cad1e8800071957e6fc994521772b1b0c6ee5f49fd200396"
+    },
+    "preprints/2026-12-14/04_Mapping_en.pdf": {
+      "bytes": 2892258,
+      "sha256": "a9e67043403a41ea9044aefa6df4c95a2c368ba6e7a6eb974fae0dc3ade17e47"
+    },
+    "preprints/2026-12-14/04_Mapping_zh.pdf": {
+      "bytes": 3078285,
+      "sha256": "e14b0eb714900f2f35c2f155ba1a45b2475216d19b70ad5bd129b6e8e2f9e304"
+    },
+    "preprints/2026-12-14/05_Thinking_en.pdf": {
+      "bytes": 2083455,
+      "sha256": "e1e3653deb2428721cc1d4fb67bdc37b91c0158ac4fd39f008b153078ea01b17"
+    },
+    "preprints/2026-12-14/05_Thinking_zh.pdf": {
+      "bytes": 2378373,
+      "sha256": "396083de8729bb856bb354bd90d117d3295110b99beb0b16d1c44f0dcd871d4e"
+    },
+    "preprints/2026-12-14/06_Deadline_en.pdf": {
+      "bytes": 626995,
+      "sha256": "54fffbf6e05cffe94a6c0916b1cb37313abc281c0f655a120bc0f674e71b887a"
+    },
+    "preprints/2026-12-14/06_Deadline_zh.pdf": {
+      "bytes": 755074,
+      "sha256": "534b97771548133b33d97dee88e1f81ca96b7fc51644bb3150dac6b842d4fd4c"
+    },
+    "preprints/2026-12-14/07_Identification_en.pdf": {
+      "bytes": 693960,
+      "sha256": "99e9853376f170054c1a9affe97e696a81819bf69435d72cecb66eafc3e05b57"
+    },
+    "preprints/2026-12-14/07_Identification_zh.pdf": {
+      "bytes": 944686,
+      "sha256": "adcbb1b147338d8893cc7003e78f1100675b788090a72ae0d73c9e094ad97195"
+    },
+    "preprints/2026-12-14/T1_ATLAS_en.pdf": {
+      "bytes": 1851155,
+      "sha256": "18dd11cd8756de52b240bf119de1f6e2a8be542f5ad5d3f0e23b0422d5aeb24d"
+    },
+    "preprints/2026-12-14/T1_ATLAS_zh.pdf": {
+      "bytes": 2049524,
+      "sha256": "3a12bce6189aa76e414ff6da8972a89ef62c40085f4487de500fc4933aeb3748"
+    },
+    "preprints/2026-12-14/T2_Precision_en.pdf": {
+      "bytes": 798537,
+      "sha256": "9b83a160fc3a245eb4239cd39a3543490d9d59ed6147674a24dfdf8ba019d481"
+    },
+    "preprints/2026-12-14/T2_Precision_zh.pdf": {
+      "bytes": 982465,
+      "sha256": "3eb9ed64b26aa4694dad2845a7069f7f15092c0e78791ba8a69b345591099d27"
     }
   }
 }

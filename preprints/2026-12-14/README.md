@@ -1,6 +1,6 @@
 # ATLAS · Current bilingual preprints / 最新版双语发布
 
-[English homepage](../../README.md) · [中文首页](../../README.zh-CN.md) · [Earlier eight papers / 历史八篇](../legacy-eight/README.md)
+[English homepage](../../README.md) · [中文首页](../../README.zh-CN.md)
 
 14 December 2026 / 2026 年 12 月 14 日。两篇主论文、五篇专题研究论文和两份技术报告，共 18 份匿名双语预印本。
 
@@ -30,7 +30,7 @@
 
 ## Seven related articles
 
-编号对应本次交接版。工程和核验代码可跨文共用；没有对应 Lean 条目的文章单独注明。
+编号对应当前预印本。工程和核验代码可跨文共用；没有对应 Lean 条目的文章单独注明。
 
 ### Theory and mechanisms / 理论与机制
 
@@ -111,11 +111,3 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 ## Proofs and reproduction
 
 [Theorem-to-Lean index / 定理与 Lean 源码索引](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md) · [Bundled proof suite / 仓库内核验套件](../../formal_lean4/README.md) · [Reproduction guide / 复现指南](../../REPRODUCIBILITY_GUIDE.md) · [SHA-256](SHA256SUMS.txt)
-
-## Flow artwork integrated · 正文插图融合
-
-[Before/after 01–04](visual-preview/flow-before-after-1.png) · [Before/after 05–07](visual-preview/flow-before-after-2.png)
-
-Seven research papers now include a revised schematic inset in each language. Only the artwork changes; body text, captions, links, numerical plots and pagination were checked against the prior edition. Technical reports T1 and T2 are unchanged.
-
-七篇正文的中英文版本均已合入精修示意插画。正文、图注、链接、数据图和页数均保留；两份技术报告未改。
