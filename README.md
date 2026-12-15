@@ -1,6 +1,6 @@
 # ATLAS
 
-[简体中文首页](README.zh-CN.md) · [GitHub Release / 版本发布页](https://github.com/lby749/ATLAS/releases/tag/preprint-2026-12-14) · [Per-paper index / 逐篇资料](preprints/2026-12-14/README.md)
+[简体中文首页](README.zh-CN.md) · [GitHub Release / 版本发布页](https://github.com/lby749/ATLAS-Public/releases/tag/preprint-2026-12-14) · [Per-paper index / 逐篇资料](preprints/2026-12-14/README.md)
 
 **14 December 2026 preprint collection** · Two main papers and seven related articles (five studies and two technical reports).  
 **2026 年 12 月 14 日双语预印本** · 两篇主论文、五篇研究专题和两份技术报告。
@@ -77,7 +77,7 @@ Grouped by topic. IDs match the current release filenames. Engineering and verif
 
 ## Engineering and proofs
 
-**Engineering and proof releases / 工程与证明发布：** [ATLAS_Lang](https://github.com/lby749/ATLAS_Lang) ([Release / 发布](https://github.com/lby749/ATLAS_Lang/releases/tag/engineering-2026-12-14)) · [ModelSandbox](https://github.com/lby749/ModelSandbox) ([Release / 发布](https://github.com/lby749/ModelSandbox/releases/tag/engineering-2026-12-14)) · [Basalt-ATLAS](https://github.com/lby749/Basalt-ATLAS) ([Release / 发布](https://github.com/lby749/Basalt-ATLAS/releases/tag/engineering-2026-12-14)) · [Lean proofs / 形式化证明](https://github.com/lby749/ATLAS-Formal-Proofs) ([Release / 发布](https://github.com/lby749/ATLAS-Formal-Proofs/releases/tag/proofs-2026-12-14))
+**Engineering and proof releases / 工程与证明发布：** [ATLAS_Lang](https://github.com/lby749/ATLAS_Lang) ([Release / 发布](https://github.com/lby749/ATLAS_Lang/releases/tag/engineering-2026-12-14)) · [ModelSandbox](https://github.com/lby749/ModelSandbox-Public) ([Release / 发布](https://github.com/lby749/ModelSandbox-Public/releases/tag/engineering-2026-12-14)) · [Basalt-ATLAS](https://github.com/lby749/Basalt-ATLAS) ([Release / 发布](https://github.com/lby749/Basalt-ATLAS/releases/tag/engineering-2026-12-14)) · [Lean proofs / 形式化证明](https://github.com/lby749/ATLAS-Formal-Proofs) ([Release / 发布](https://github.com/lby749/ATLAS-Formal-Proofs/releases/tag/proofs-2026-12-14))
 
 [ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [ModelSandbox](engineering/ModelSandbox/README.md) · [Basalt-ATLAS](engineering/Basalt-ATLAS/README.md)
 
