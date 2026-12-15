@@ -1,5 +1,11 @@
 # ATLAS 论文与实验导航
 
+## 最新论文 · 2026 年 12 月 14 日
+
+[双语新版：七篇研究论文、两份技术报告](preprints/2026-12-14/README.md) · [历史八篇重排版](preprints/legacy-eight/README.md) · [English](README.md)
+
+下方原有索引保留早期论文和对应的复现资料。
+
 [复现指南](REPRODUCIBILITY_GUIDE.md) · [形式化证明](formal_lean4/) · [GPU 脚本](reproducibility/gpu_runners/) · [实验数据全集](reproducibility/data_receipts/) · [核验报告](audit/MASTER_VERIFICATION_REPORT.json)
 
 |论文|全文|源稿|复现脚本|代表数据或报告|

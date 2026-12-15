@@ -1,5 +1,11 @@
 # ATLAS
 
+## Latest papers · 14 December 2026
+
+[Current bilingual preprints](preprints/2026-12-14/README.md) · [Earlier eight papers](preprints/legacy-eight/README.md) · [简体中文](README.zh-CN.md)
+
+The current edition contains seven studies and two technical reports. The earlier papers and their reproduction materials are listed below.
+
 [简体中文](README.zh-CN.md) · [Reproduction guide](REPRODUCIBILITY_GUIDE.md) · [Lean proofs](formal_lean4/) · [GPU experiments](reproducibility/gpu_runners/) · [Data and receipts](reproducibility/data_receipts/) · [Verification report](audit/MASTER_VERIFICATION_REPORT.json)
 
 **Transform Your Transformer: A Training-Free Language Architecture for Steering**

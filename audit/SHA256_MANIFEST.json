@@ -266,8 +266,8 @@
       "sha256": "6f0b07d476e70a96d367cb8b2e7970a2111ab5ea484fe47d05dd24ff90ee543f"
     },
     "README.md": {
-      "bytes": 4508,
-      "sha256": "eda72c8e85734418603afb649b5def35f0f99142f00409fd5d8c89204701bf86"
+      "bytes": 4851,
+      "sha256": "163c244b7579057ae4fd3bfab9292e105355dc6597645261430bea675b0620e3"
     },
     "reproducibility/common_repro.py": {
       "bytes": 2252,
