@@ -100,9 +100,19 @@ Grouped by topic. IDs match the current release filenames. Engineering and verif
 - **Xinting Huang and colleagues — [Decompiling Transformers to RASP](https://proceedings.mlr.press/v306/huang26b.html):** a reference for reasoning about Transformer computation in program form. / 为以程序形式理解 Transformer 内部计算提供了参照。
 - **Liu Cixin — *The Dark Forest*:** the thought experiment behind the opening question of *Me(n)tal Stamp*. / 《三体Ⅱ·黑暗森林》给了《思想钢印》最初的实验设问。
 
+### Model developers and released checkpoints / 模型团队与开放权重
+
+We thank the teams that released the checkpoints used in the experiments below. / 感谢以下团队开放模型权重，让我们能在本地记录激活、做配对干预，并跨架构复核。
+
+- **[Alibaba Cloud Qwen / 阿里云通义千问团队](https://huggingface.co/Qwen)** — Qwen2.5, Qwen3, Qwen3.5 and the Qwen 35B mixture-of-experts checkpoints reported in the papers. The recorded runs include Qwen2.5-0.5B/1.5B/7B/14B, Qwen3-1.7B/8B, Qwen3.5-0.8B/2B/4B/9B/27B and 35B-A3B checkpoints, and Qwen4-35B-A3B. These were used across behavioral interventions, activation mapping, reasoning-budget experiments and numerical-precision checks. / 千问是这组研究的主要实验平台。从 0.5B、0.8B 等小模型到 35B-A3B 的混合专家模型，分别用于行为干预、激活图谱、推理预算及数值精度实验。
+- **[Google Gemma team](https://huggingface.co/google)** — Gemma 4 26B A4B Instruct; **[NVIDIA Nemotron team](https://huggingface.co/nvidia)** — Nemotron 3 Nano 30B A3B; **[Liquid AI](https://huggingface.co/LiquidAI)** — LFM2.5 1.2B and LFM2.5 24B A2B. These checkpoints supported cross-architecture behavior, option-order and state comparisons. / 感谢 Google Gemma、NVIDIA Nemotron 和 Liquid AI 团队提供用于跨架构行为、选项换序与状态比较的模型。
+- **[Z.ai / 智谱 GLM 团队](https://huggingface.co/zai-org)** — GLM-5.3-Flash for an additional cross-family paired evaluation. / GLM-5.3-Flash 用于补充的跨模型家族配对评测。
+
+Model names and checkpoint identifiers are tied to the corresponding experiment; licenses follow the individual model distributions. / 各实验对应的检查点以论文与运行记录为准，许可遵循各模型的发布条款。
+
 ### Open-source infrastructure / 开源基础设施
 
-- **[Basalt](https://github.com/jesdga95/basalt):** upstream inference work for Basalt-ATLAS. / Basalt-ATLAS 的上游推理工程。
+- **[Basalt](https://github.com/jesdga95/basalt) — jesdga95 and the upstream contributors / 上游作者及贡献者。** Basalt is the upstream inference engine. Basalt-ATLAS is the downstream integration used for ATLAS runtime, numerical-parity and throughput checks on RTX 5070 and Colab T4. / 感谢 jesdga95 与 Basalt 上游贡献者提供推理引擎；Basalt-ATLAS 是本项目的适配版，用于 RTX 5070 与 Colab T4 上的运行、数值一致性及吞吐验证。
 - **[Lean 4](https://github.com/leanprover/lean4)** and **[SymPy](https://github.com/sympy/sympy):** formal proof checking and separate symbolic verification, respectively. / 分别用于形式化机检和独立的符号核验。
 - **[PyTorch](https://github.com/pytorch/pytorch), [NumPy](https://github.com/numpy/numpy), [SciPy](https://github.com/scipy/scipy), [Matplotlib](https://github.com/matplotlib/matplotlib), [pypdf](https://github.com/py-pdf/pypdf)** and **[PyMuPDF](https://github.com/pymupdf/PyMuPDF):** model experiments, numerical and statistical verification, scientific figures and PDF checks. / 用于模型实验、数值和统计核验、科研绘图及 PDF 检查。
 
