@@ -269,75 +269,75 @@
       "bytes": 13116,
       "sha256": "18943654e6992b3811301a56b752d7ff47fa2639dc36becc12c891e9ccd8566a"
     },
-    "preprints/2026-12-14/01_Transform_en.pdf": {
+    "preprints/2026-12-14/01-Transform-Your-Transformer.en.pdf": {
       "bytes": 14406289,
       "sha256": "f2c6dbf507572bab07466bd4816489016bb0c0489260c8d9ee773f1593c2ea5b"
     },
-    "preprints/2026-12-14/01_Transform_zh.pdf": {
+    "preprints/2026-12-14/01-Transform-Your-Transformer.zh.pdf": {
       "bytes": 15038022,
       "sha256": "19d41cf2797ba20fb723597495a75fb78e2fae230b02c5fc5bd2b9d69483bad1"
     },
-    "preprints/2026-12-14/02_Mental_Stamp_en.pdf": {
+    "preprints/2026-12-14/02-Mental-Stamp.en.pdf": {
       "bytes": 6597493,
       "sha256": "f3db05650780cc2002c71e87f10deedd94d9422ab1d012d7c3bc1170a166e5ab"
     },
-    "preprints/2026-12-14/02_Mental_Stamp_zh.pdf": {
+    "preprints/2026-12-14/02-Mental-Stamp.zh.pdf": {
       "bytes": 7310270,
       "sha256": "f160237158760b77e3e3141088d48cfeb142f0e3cb775a90594c384d0624966f"
     },
-    "preprints/2026-12-14/03_Geometry_en.pdf": {
+    "preprints/2026-12-14/03-When-a-Small-Derivative-Hides-a-Large-Effect.en.pdf": {
       "bytes": 4009374,
       "sha256": "e9ce006afdc6651e929e937e320cbc1c19aeda6fa803613b3c2d791cb12d1699"
     },
-    "preprints/2026-12-14/03_Geometry_zh.pdf": {
+    "preprints/2026-12-14/03-When-a-Small-Derivative-Hides-a-Large-Effect.zh.pdf": {
       "bytes": 4253448,
       "sha256": "d13922a2d04d39a8cad1e8800071957e6fc994521772b1b0c6ee5f49fd200396"
     },
-    "preprints/2026-12-14/04_Mapping_en.pdf": {
+    "preprints/2026-12-14/04-Which-Neural-Units-Transfer-Across-Languages.en.pdf": {
       "bytes": 2892258,
       "sha256": "a9e67043403a41ea9044aefa6df4c95a2c368ba6e7a6eb974fae0dc3ade17e47"
     },
-    "preprints/2026-12-14/04_Mapping_zh.pdf": {
+    "preprints/2026-12-14/04-Which-Neural-Units-Transfer-Across-Languages.zh.pdf": {
       "bytes": 3078285,
       "sha256": "e14b0eb714900f2f35c2f155ba1a45b2475216d19b70ad5bd129b6e8e2f9e304"
     },
-    "preprints/2026-12-14/05_Thinking_en.pdf": {
+    "preprints/2026-12-14/05-When-Reasoning-Moves-Without-Making-Progress.en.pdf": {
       "bytes": 2083455,
       "sha256": "e1e3653deb2428721cc1d4fb67bdc37b91c0158ac4fd39f008b153078ea01b17"
     },
-    "preprints/2026-12-14/05_Thinking_zh.pdf": {
+    "preprints/2026-12-14/05-When-Reasoning-Moves-Without-Making-Progress.zh.pdf": {
       "bytes": 2378373,
       "sha256": "396083de8729bb856bb354bd90d117d3295110b99beb0b16d1c44f0dcd871d4e"
     },
-    "preprints/2026-12-14/06_Deadline_en.pdf": {
+    "preprints/2026-12-14/06-When-a-Correct-Answer-Misses-the-Deadline.en.pdf": {
       "bytes": 626995,
       "sha256": "54fffbf6e05cffe94a6c0916b1cb37313abc281c0f655a120bc0f674e71b887a"
     },
-    "preprints/2026-12-14/06_Deadline_zh.pdf": {
+    "preprints/2026-12-14/06-When-a-Correct-Answer-Misses-the-Deadline.zh.pdf": {
       "bytes": 755074,
       "sha256": "534b97771548133b33d97dee88e1f81ca96b7fc51644bb3150dac6b842d4fd4c"
     },
-    "preprints/2026-12-14/07_Identification_en.pdf": {
+    "preprints/2026-12-14/07-Which-Observation-Separates-Competing-Explanations.en.pdf": {
       "bytes": 693960,
       "sha256": "99e9853376f170054c1a9affe97e696a81819bf69435d72cecb66eafc3e05b57"
     },
-    "preprints/2026-12-14/07_Identification_zh.pdf": {
+    "preprints/2026-12-14/07-Which-Observation-Separates-Competing-Explanations.zh.pdf": {
       "bytes": 944686,
       "sha256": "adcbb1b147338d8893cc7003e78f1100675b788090a72ae0d73c9e094ad97195"
     },
-    "preprints/2026-12-14/T1_ATLAS_en.pdf": {
+    "preprints/2026-12-14/T1-ATLAS-Language-and-Compiler.en.pdf": {
       "bytes": 1851155,
       "sha256": "18dd11cd8756de52b240bf119de1f6e2a8be542f5ad5d3f0e23b0422d5aeb24d"
     },
-    "preprints/2026-12-14/T1_ATLAS_zh.pdf": {
+    "preprints/2026-12-14/T1-ATLAS-Language-and-Compiler.zh.pdf": {
       "bytes": 2049524,
       "sha256": "3a12bce6189aa76e414ff6da8972a89ef62c40085f4487de500fc4933aeb3748"
     },
-    "preprints/2026-12-14/T2_Precision_en.pdf": {
+    "preprints/2026-12-14/T2-Numerical-Precision-and-Deployment.en.pdf": {
       "bytes": 798537,
       "sha256": "9b83a160fc3a245eb4239cd39a3543490d9d59ed6147674a24dfdf8ba019d481"
     },
-    "preprints/2026-12-14/T2_Precision_zh.pdf": {
+    "preprints/2026-12-14/T2-Numerical-Precision-and-Deployment.zh.pdf": {
       "bytes": 982465,
       "sha256": "3eb9ed64b26aa4694dad2845a7069f7f15092c0e78791ba8a69b345591099d27"
     }

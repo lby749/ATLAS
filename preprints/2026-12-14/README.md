@@ -14,7 +14,7 @@
 
 跨架构观测、内部干预与推理过程控制。 Cross-architecture observation, interventions and reasoning control.
 
-- **Paper / 论文：** [中文版 PDF](01_Transform_zh.pdf) · [英文版 PDF](01_Transform_en.pdf)
+- **Paper / 论文：** [中文版 PDF](01-Transform-Your-Transformer.zh.pdf) · [英文版 PDF](01-Transform-Your-Transformer.en.pdf)
 - **Engineering & verification / 工程与复现：** [ATLAS_Lang](../../engineering/ATLAS_Lang/README.md) · [ModelSandbox](../../engineering/ModelSandbox/README.md) · [动态图谱与门控核验](../../reproducibility/repro_02_fmri_pullback_and_gating.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L7-L17)
 
@@ -24,7 +24,7 @@
 
 从主论文一的行为干预出发，检验语气、判断与跨情境选择。 From the first paper’s behavioral findings to tests of tone, judgment and transfer across situations.
 
-- **Paper / 论文：** [中文版 PDF](02_Mental_Stamp_zh.pdf) · [英文版 PDF](02_Mental_Stamp_en.pdf)
+- **Paper / 论文：** [中文版 PDF](02-Mental-Stamp.zh.pdf) · [英文版 PDF](02-Mental-Stamp.en.pdf)
 - **Engineering & verification / 工程与复现：** [行为与状态核验](../../reproducibility/repro_04_mental_stamp_safety_and_state.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L18-L22)
 
@@ -40,7 +40,7 @@
 
 RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution, precision and visual adaptation.
 
-- **Paper / 论文：** [中文版 PDF](03_Geometry_zh.pdf) · [英文版 PDF](03_Geometry_en.pdf)
+- **Paper / 论文：** [中文版 PDF](03-When-a-Small-Derivative-Hides-a-Large-Effect.zh.pdf) · [英文版 PDF](03-When-a-Small-Derivative-Hides-a-Large-Effect.en.pdf)
 - **Engineering & verification / 工程与复现：** [RMSNorm 与求积核验](../../reproducibility/repro_01_rmsnorm_kkt_and_quadrature.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L23-L28)
 
@@ -50,7 +50,7 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 
 原生活动图谱、专家路由与选择性删除。 Native activation maps, expert routing and selective deletion.
 
-- **Paper / 论文：** [中文版 PDF](04_Mapping_zh.pdf) · [英文版 PDF](04_Mapping_en.pdf)
+- **Paper / 论文：** [中文版 PDF](04-Which-Neural-Units-Transfer-Across-Languages.zh.pdf) · [英文版 PDF](04-Which-Neural-Units-Transfer-Across-Languages.en.pdf)
 - **Engineering & verification / 工程与复现：** [ModelSandbox](../../engineering/ModelSandbox/README.md) · [动态图谱与门控核验](../../reproducibility/repro_02_fmri_pullback_and_gating.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L29-L32)
 
@@ -60,7 +60,7 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 
 状态动力学、复读与从思考转入作答。 State dynamics, repetition and the transition to an answer.
 
-- **Paper / 论文：** [中文版 PDF](05_Thinking_zh.pdf) · [英文版 PDF](05_Thinking_en.pdf)
+- **Paper / 论文：** [中文版 PDF](05-When-Reasoning-Moves-Without-Making-Progress.zh.pdf) · [英文版 PDF](05-When-Reasoning-Moves-Without-Making-Progress.en.pdf)
 - **Engineering & verification / 工程与复现：** [配对推理与 Hard100 核验](../../reproducibility/repro_03_cot_physics_and_statistics.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L33)
 
@@ -72,7 +72,7 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 
 固定生成预算下的百题配对评测。 Paired mathematics evaluation under a fixed generation budget.
 
-- **Paper / 论文：** [中文版 PDF](06_Deadline_zh.pdf) · [英文版 PDF](06_Deadline_en.pdf)
+- **Paper / 论文：** [中文版 PDF](06-When-a-Correct-Answer-Misses-the-Deadline.zh.pdf) · [英文版 PDF](06-When-a-Correct-Answer-Misses-the-Deadline.en.pdf)
 - **Engineering & verification / 工程与复现：** [配对推理与 Hard100 核验](../../reproducibility/repro_03_cot_physics_and_statistics.py)
 - **Formal proofs / 形式化证明：** 无独立 Lean 条目（见复现脚本）
 
@@ -82,7 +82,7 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 
 带噪观测、时间不确定与反馈下的主动辨识。 Evidence selection under noisy observations, uncertain timing and feedback.
 
-- **Paper / 论文：** [中文版 PDF](07_Identification_zh.pdf) · [英文版 PDF](07_Identification_en.pdf)
+- **Paper / 论文：** [中文版 PDF](07-Which-Observation-Separates-Competing-Explanations.zh.pdf) · [英文版 PDF](07-Which-Observation-Separates-Competing-Explanations.en.pdf)
 - **Engineering & verification / 工程与复现：** [精度与取证核验](../../reproducibility/repro_06_lowbit_eval_and_forensics.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L34-L37)
 
@@ -94,7 +94,7 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 
 条件干预的语言、编译器与运行接口。 Language, compiler and runtime interfaces for conditional interventions.
 
-- **Paper / 论文：** [中文版 PDF](T1_ATLAS_zh.pdf) · [英文版 PDF](T1_ATLAS_en.pdf)
+- **Paper / 论文：** [中文版 PDF](T1-ATLAS-Language-and-Compiler.zh.pdf) · [英文版 PDF](T1-ATLAS-Language-and-Compiler.en.pdf)
 - **Engineering & verification / 工程与复现：** [ATLAS_Lang](../../engineering/ATLAS_Lang/README.md) · [编译与执行核验](../../reproducibility/repro_05_atlas_compiler_and_seq_emit.py)
 - **Formal proofs / 形式化证明：** [Lean 编号证明](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L38)
 
@@ -104,7 +104,7 @@ RMSNorm 几何、归因、精度与视觉适配。 RMSNorm geometry, attribution
 
 部署精度、低比特验证与证据核验。 Numerical precision, deployment and evidence checks.
 
-- **Paper / 论文：** [中文版 PDF](T2_Precision_zh.pdf) · [英文版 PDF](T2_Precision_en.pdf)
+- **Paper / 论文：** [中文版 PDF](T2-Numerical-Precision-and-Deployment.zh.pdf) · [英文版 PDF](T2-Numerical-Precision-and-Deployment.en.pdf)
 - **Engineering & verification / 工程与复现：** [Basalt-ATLAS](../../engineering/Basalt-ATLAS/README.md) · [精度与取证核验](../../reproducibility/repro_06_lowbit_eval_and_forensics.py)
 - **Formal proofs / 形式化证明：** [相关 Lean 结果（03.4）](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L26)；无独立条目
 
