@@ -1,16 +1,57 @@
 # ATLAS
 
-## Latest papers · 14 December 2026
+[简体中文首页](README.zh-CN.md) · [Current bilingual release](preprints/2026-12-14/README.md) · [Earlier eight papers](preprints/legacy-eight/README.md)
 
-[Current bilingual preprints](preprints/2026-12-14/README.md) · [Earlier eight papers](preprints/legacy-eight/README.md) · [简体中文](README.zh-CN.md)
+**14 December 2026 handoff edition** · Two main papers and seven related articles (five studies and two technical reports).
 
-The current edition contains seven studies and two technical reports. The earlier papers and their reproduction materials are listed below.
+[Main papers](#two-main-papers) · [Seven related articles](#seven-related-articles) · [Engineering and proofs](#engineering-and-proofs)
 
-[简体中文](README.zh-CN.md) · [Reproduction guide](REPRODUCIBILITY_GUIDE.md) · [Lean proofs](formal_lean4/) · [GPU experiments](reproducibility/gpu_runners/) · [Data and receipts](reproducibility/data_receipts/) · [Verification report](audit/MASTER_VERIFICATION_REPORT.json)
+## Two main papers
 
-**Transform Your Transformer: A Training-Free Language Architecture for Steering**
+### 01 · Transform Your Transformer — ATLAS
 
-Read the main paper for the architecture. The companion and six related papers cover individual experiments. Each row links both language editions to their LaTeX sources and the scripts used to check the results.
+Cross-architecture observation, interventions and reasoning control.
+
+[Chinese PDF](preprints/2026-12-14/01_Transform_zh.pdf) · [English PDF](preprints/2026-12-14/01_Transform_en.pdf) · [Article materials](preprints/2026-12-14/README.md#paper-01)
+
+Engineering and verification: [ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [ModelSandbox](engineering/ModelSandbox/README.md) · [Dynamic atlas and gating checks](reproducibility/repro_02_fmri_pullback_and_gating.py)  
+Formal proofs: [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L7-L17)
+
+### 02 · Me(n)tal Stamp
+
+From the first paper’s behavioral findings to tests of tone, judgment and transfer across situations.
+
+[Chinese PDF](preprints/2026-12-14/02_Mental_Stamp_zh.pdf) · [English PDF](preprints/2026-12-14/02_Mental_Stamp_en.pdf) · [Article materials](preprints/2026-12-14/README.md#paper-02)
+
+Engineering and verification: [Behavior and state verification](reproducibility/repro_04_mental_stamp_safety_and_state.py)  
+Formal proofs: [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L18-L22)
+
+## Seven related articles
+
+Grouped by topic. IDs match the current release filenames, not the earlier eight-paper numbering. Engineering and verification links may point to shared projects.
+
+| Area | Article and materials | Bilingual papers | Engineering and verification | Formal proofs |
+| --- | --- | --- | --- | --- |
+| Theory and mechanisms | [03 · When a small derivative hides a large effect](preprints/2026-12-14/README.md#paper-03) | [Chinese PDF](preprints/2026-12-14/03_Geometry_zh.pdf) · [English PDF](preprints/2026-12-14/03_Geometry_en.pdf) | [RMSNorm and quadrature checks](reproducibility/repro_01_rmsnorm_kkt_and_quadrature.py) | [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L23-L28) |
+| Theory and mechanisms | [04 · Which neural units transfer across languages?](preprints/2026-12-14/README.md#paper-04) | [Chinese PDF](preprints/2026-12-14/04_Mapping_zh.pdf) · [English PDF](preprints/2026-12-14/04_Mapping_en.pdf) | [ModelSandbox](engineering/ModelSandbox/README.md) · [Dynamic atlas and gating checks](reproducibility/repro_02_fmri_pullback_and_gating.py) | [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L29-L32) |
+| Theory and mechanisms | [05 · When reasoning moves without making progress](preprints/2026-12-14/README.md#paper-05) | [Chinese PDF](preprints/2026-12-14/05_Thinking_zh.pdf) · [English PDF](preprints/2026-12-14/05_Thinking_en.pdf) | [Paired reasoning and Hard100 checks](reproducibility/repro_03_cot_physics_and_statistics.py) | [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L33) |
+| Applications and evaluation | [06 · When a correct answer misses the deadline](preprints/2026-12-14/README.md#paper-06) | [Chinese PDF](preprints/2026-12-14/06_Deadline_zh.pdf) · [English PDF](preprints/2026-12-14/06_Deadline_en.pdf) | [Paired reasoning and Hard100 checks](reproducibility/repro_03_cot_physics_and_statistics.py) | No separate Lean entry; see verification code |
+| Applications and evaluation | [07 · Which observation separates competing explanations?](preprints/2026-12-14/README.md#paper-07) | [Chinese PDF](preprints/2026-12-14/07_Identification_zh.pdf) · [English PDF](preprints/2026-12-14/07_Identification_en.pdf) | [Precision and forensics checks](reproducibility/repro_06_lowbit_eval_and_forensics.py) | [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L34-L37) |
+| Engineering and deployment | [T1 · ATLAS: language and compiler](preprints/2026-12-14/README.md#paper-t1) | [Chinese PDF](preprints/2026-12-14/T1_ATLAS_zh.pdf) · [English PDF](preprints/2026-12-14/T1_ATLAS_en.pdf) | [ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [Compiler and execution checks](reproducibility/repro_05_atlas_compiler_and_seq_emit.py) | [Numbered Lean proofs](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L38) |
+| Engineering and deployment | [T2 · When does a model edit survive deployment?](preprints/2026-12-14/README.md#paper-t2) | [Chinese PDF](preprints/2026-12-14/T2_Precision_zh.pdf) · [English PDF](preprints/2026-12-14/T2_Precision_en.pdf) | [Basalt-ATLAS](engineering/Basalt-ATLAS/README.md) · [Precision and forensics checks](reproducibility/repro_06_lowbit_eval_and_forensics.py) | [Related Lean result (03.4)](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md#L26); no separate entry |
+
+## Engineering and proofs
+
+[ATLAS_Lang](engineering/ATLAS_Lang/README.md) · [ModelSandbox](engineering/ModelSandbox/README.md) · [Basalt-ATLAS](engineering/Basalt-ATLAS/README.md)
+
+[Current theorem-to-Lean index](https://github.com/lby749/ATLAS-Formal-Proofs/blob/c6b02867da5b1637c6000f36bd81b6697fbc396d/THEOREMS.md) · [Bundled Lean verification suite](formal_lean4/README.md) · [Reproduction guide](REPRODUCIBILITY_GUIDE.md) · [Experimental data and receipts](reproducibility/data_receipts/)
+
+## Earlier editions and source material
+
+[Earlier eight bilingual papers](preprints/legacy-eight/README.md)
+
+<details>
+<summary>Expand the previous paper, LaTeX, script and evidence index</summary>
 
 ## Papers and experiments
 
@@ -34,6 +75,8 @@ Read the main paper for the architecture. The companion and six related papers c
 ## Reproduction
 
 Start with the [experiment guide](reproducibility/README.md) and the [hardware requirements](REPRODUCIBILITY_GUIDE.md). The [release runner](run_all.py) coordinates checks. The [checksum manifest](audit/SHA256_MANIFEST.json) covers selected release files. See the [figure generators](paper_sources/figure_generators/) for plotting code.
+
+</details>
 
 ## Acknowledgments / 致谢
 
