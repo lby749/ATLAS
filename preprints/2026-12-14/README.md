@@ -4,6 +4,14 @@
 
 2026 年 12 月 14 日：七篇研究论文、两份技术报告，英文和中文各一份，共 18 份 PDF、243 页。
 
+## Flow artwork integrated · 正文插图融合
+
+[Before/after 01–04](visual-preview/flow-before-after-1.png) · [Before/after 05–07](visual-preview/flow-before-after-2.png)
+
+Seven research papers now include a revised schematic inset in each language. Only the artwork changes; body text, captions, links, numerical plots and pagination were checked against the prior edition. Technical reports T1 and T2 are unchanged.
+
+七篇正文的中英文版本均已合入精修示意插画。正文、图注、链接、数据图和页数均保留；两份技术报告未改。
+
 | ID | Manuscript | English | 中文 |
 |---|---|---|---|
 | 01 | Transform Your Transformer · 调控模型内部计算 | [37 pp.](01_Transform_en.pdf) | [30 pp.](01_Transform_zh.pdf) |
